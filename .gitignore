@@ -14,6 +14,9 @@ build/
 !.env.example
 .DS_Store
 
+# Local Yjs proof document store (issue #20; development data, never committed)
+backend/.yjs-store/
+
 # Browser test artifacts
 frontend/test-results/
 frontend/playwright-report/

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Home } from "../features/home/Home";
 import { ServiceStatus } from "../features/status/ServiceStatus";
+import { SharedEditorProof } from "../features/shared-editor/SharedEditorProof";
 import { WhiteboardPreview } from "../features/whiteboard/WhiteboardPreview";
 
 export function App() {
@@ -13,6 +14,7 @@ export function App() {
       "/": "Welcome",
       "/status": "Service status",
       "/whiteboard-preview": "Whiteboard preview",
+      "/shared-editor-proof": "Shared editing proof",
     };
     document.title = `${titles[pathname] ?? "Page not found"} | InSync`;
     if (previous.current !== pathname) content.current?.focus();
@@ -36,6 +38,7 @@ export function App() {
           </NavLink>
           <NavLink to="/status">Service status</NavLink>
           <NavLink to="/whiteboard-preview">Whiteboard preview</NavLink>
+          <NavLink to="/shared-editor-proof">Shared editing proof</NavLink>
         </nav>
       </header>
       <main ref={content} tabIndex={-1} id="main-content">
@@ -43,6 +46,7 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/status" element={<ServiceStatus />} />
           <Route path="/whiteboard-preview" element={<WhiteboardPreview />} />
+          <Route path="/shared-editor-proof" element={<SharedEditorProof />} />
           <Route
             path="*"
             element={
