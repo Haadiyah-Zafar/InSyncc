@@ -32,6 +32,12 @@ startup; it does not prove authentication, database, or AI-service availability.
 
 ## Whiteboard preview
 
+The four-screen session walkthrough is available at `/whiteboard`, or through
+**Learning whiteboard** in navigation. Start a session, select a sample topic and
+open the tutor. Topic work and chat survive switching topics and exit/resume while
+the route stays mounted. Sample replies, reload limits, code changes and remaining
+integration are documented in [the session guide](../docs/issue-69-session-whiteboard.md).
+
 Open **Whiteboard preview** in navigation. This page works without a backend or API
 key: it is an interactive frontend preview with sample tutor responses.
 
