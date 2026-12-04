@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useReducer,
   useRef,
   useState,
@@ -29,7 +30,7 @@ type Message = {
   proposalId?: string;
 };
 type Gesture =
-  | { kind: "circle"; pointerId: number; points: Point[] }
+  | { kind: "circle" | "draw"; pointerId: number; points: Point[] }
   | {
       kind: "move";
       pointerId: number;
@@ -43,9 +44,24 @@ const names: Record<ObjectKind, string> = {
   code: "Python code",
   rectangle: "Rectangle",
   ellipse: "Ellipse",
+  stroke: "Drawing",
 };
 
 function ObjectContent({ object }: { object: BoardObject }) {
+  if (object.kind === "stroke")
+    return (
+      <svg
+        className="drawing-content"
+        viewBox={`0 0 ${object.width} ${object.height}`}
+        aria-label="Freehand drawing"
+      >
+        <polyline
+          points={object.points
+            ?.map((point) => `${point.x},${point.y}`)
+            .join(" ")}
+        />
+      </svg>
+    );
   return object.kind === "code" ? (
     <pre>{object.content}</pre>
   ) : (
@@ -60,6 +76,7 @@ function ObjectEditor({
   object: BoardObject;
   onSave: (content: string) => void;
 }) {
+  const editorId = useId();
   const [draft, setDraft] = useState(object.content);
   return (
     <form
@@ -69,11 +86,11 @@ function ObjectEditor({
         onSave(draft);
       }}
     >
-      <label htmlFor="object-content">
+      <label htmlFor={editorId}>
         Edit selected {names[object.kind].toLowerCase()}
       </label>
       <textarea
-        id="object-content"
+        id={editorId}
         value={draft}
         maxLength={4000}
         rows={4}
@@ -125,18 +142,55 @@ function ProposalReview({
   );
 }
 
-export function WhiteboardPreview() {
-  const [state, dispatch] = useReducer(boardReducer, initialBoard);
-  const [tool, setTool] = useState<"select" | "ask">("select");
+export type LessonPreview = {
+  title: string;
+  heading: string;
+  description: string;
+  objects: BoardObject[];
+  explanation: string;
+  connections?: [string, string][];
+};
+
+export function WhiteboardPreview({
+  lesson,
+  sessionView = false,
+  tutorOpen = true,
+  onOpenTutor,
+  onCloseTutor,
+}: {
+  lesson?: LessonPreview;
+  sessionView?: boolean;
+  tutorOpen?: boolean;
+  onOpenTutor?: () => void;
+  onCloseTutor?: () => void;
+} = {}) {
+  const componentId = useId();
+  const tutorHeadingId = `${componentId}-tutor`;
+  const questionId = `${componentId}-question`;
+  const boardHelpId = `${componentId}-help`;
+  const [state, dispatch] = useReducer(boardReducer, {
+    ...initialBoard,
+    objects: lesson?.objects ?? [],
+  });
+  const [tool, setTool] = useState<"select" | "ask" | "pen">("select");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [gesture, setGesture] = useState<Gesture | null>(null);
   const gestureRef = useRef<Gesture | null>(null);
   const surface = useRef<HTMLDivElement>(null);
   const conversation = useRef<HTMLDivElement>(null);
+  const composer = useRef<HTMLTextAreaElement>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => {
+    if (sessionView && tutorOpen) composer.current?.focus();
+  }, [sessionView, tutorOpen]);
   const [notice, setNotice] = useState(
-    "Add your own objects, or start the sample activity in the tutor panel.",
+    sessionView
+      ? lesson
+        ? "Select a lesson object, add a note, or use Ask + circle."
+        : "Choose a topic above, or work on this scratch board."
+      : "Add your own objects, or start the sample activity in the tutor panel.",
   );
   useEffect(() => {
     // Keep the latest reply visible without moving keyboard focus or the page.
@@ -158,7 +212,10 @@ export function WhiteboardPreview() {
   }
   function coordinates(event: PointerEvent): Point {
     const rect = surface.current!.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    return {
+      x: (event.clientX - rect.left) / zoom,
+      y: (event.clientY - rect.top) / zoom,
+    };
   }
   function makeObject(
     kind: ObjectKind,
@@ -200,6 +257,7 @@ export function WhiteboardPreview() {
     selection?: BoardObject[],
     request?: string,
   ) {
+    onOpenTutor?.();
     const id = crypto.randomUUID();
     dispatch({
       type: "propose",
@@ -224,6 +282,12 @@ export function WhiteboardPreview() {
     );
   }
   function ask(objects: BoardObject[]) {
+    if (objects.some((object) => object.kind === "stroke")) {
+      setNotice(
+        "Handwriting is not interpreted. Select text, code, or labeled shapes to ask for help.",
+      );
+      return;
+    }
     if (!objects.length) {
       setNotice(
         "No object selected. Circle an object’s center, or use the object list below the board.",
@@ -231,7 +295,16 @@ export function WhiteboardPreview() {
       return;
     }
     setSelectedIds(objects.map((o) => o.id));
-    const text = sampleExplanation(objects);
+    const text =
+      lesson &&
+      objects.every((object) =>
+        lesson.objects.some(
+          (source) =>
+            source.id === object.id && source.content === object.content,
+        ),
+      )
+        ? lesson.explanation
+        : sampleExplanation(objects);
     propose(
       text,
       makeObject("text", text, "sample-tutor", objects[0]),
@@ -242,7 +315,7 @@ export function WhiteboardPreview() {
   }
   function startCircle(event: PointerEvent<HTMLDivElement>) {
     if (
-      tool !== "ask" ||
+      (tool !== "ask" && tool !== "pen") ||
       event.button !== 0 ||
       !event.isPrimary ||
       gestureRef.current
@@ -251,7 +324,7 @@ export function WhiteboardPreview() {
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     updateGesture({
-      kind: "circle",
+      kind: tool === "pen" ? "draw" : "circle",
       pointerId: event.pointerId,
       points: [coordinates(event)],
     });
@@ -285,7 +358,7 @@ export function WhiteboardPreview() {
     const current = gestureRef.current;
     if (!current || current.pointerId !== event.pointerId) return;
     const point = coordinates(event);
-    if (current.kind === "circle") {
+    if (current.kind !== "move") {
       // Bound preview rendering work during very long gestures.
       const points =
         current.points.length >= 1000
@@ -299,7 +372,9 @@ export function WhiteboardPreview() {
           x: Math.max(
             0,
             Math.min(
-              BOARD_WIDTH - 340,
+              BOARD_WIDTH -
+                (state.objects.find((object) => object.id === current.id)
+                  ?.width ?? 340),
               current.origin.x + point.x - current.start.x,
             ),
           ),
@@ -314,7 +389,35 @@ export function WhiteboardPreview() {
     updateGesture(null);
     if (current.kind === "move")
       dispatch({ type: "move", id: current.id, point: current.point });
-    else {
+    else if (current.kind === "draw") {
+      const points = [...current.points, coordinates(event)].map((point) => ({
+        x: Math.max(0, Math.min(BOARD_WIDTH - 8, point.x)),
+        y: Math.max(0, point.y),
+      }));
+      if (points.length < 3) return;
+      const x = Math.min(...points.map((point) => point.x));
+      const y = Math.min(...points.map((point) => point.y));
+      dispatch({
+        type: "add",
+        object: {
+          id: crypto.randomUUID(),
+          kind: "stroke",
+          author: "learner",
+          content: "Freehand drawing",
+          x,
+          y,
+          width: Math.max(4, ...points.map((point) => point.x - x)) + 4,
+          height: Math.max(4, ...points.map((point) => point.y - y)) + 4,
+          points: points.map((point) => ({
+            x: point.x - x + 2,
+            y: point.y - y + 2,
+          })),
+        },
+      });
+      setNotice(
+        "Drawing added. Use Undo or select it in the object list to delete it.",
+      );
+    } else {
       const points = [...current.points, coordinates(event)];
       if (!isClosedCircle(points)) {
         setNotice(
@@ -327,21 +430,25 @@ export function WhiteboardPreview() {
   }
 
   return (
-    <div className="whiteboard-page">
-      <header className="whiteboard-heading">
-        <div>
-          <p className="eyebrow">Your space to understand</p>
-          <h1>Think it through.</h1>
-          <p>
-            A whiteboard for ideas, questions, and the next small discovery.
+    <div className={`whiteboard-page ${sessionView ? "session-board" : ""}`}>
+      {!sessionView && (
+        <>
+          <header className="whiteboard-heading">
+            <div>
+              <p className="eyebrow">Your space to understand</p>
+              <h1>Think it through.</h1>
+              <p>
+                A whiteboard for ideas, questions, and the next small discovery.
+              </p>
+            </div>
+            <span className="preview-tag">Interactive preview</span>
+          </header>
+          <p className="preview-notice">
+            Sample tutor responses · No live AI or course retrieval · Work lasts
+            until you leave or reload this page.
           </p>
-        </div>
-        <span className="preview-tag">Interactive preview</span>
-      </header>
-      <p className="preview-notice">
-        Sample tutor responses · No live AI or course retrieval · Work lasts
-        until you leave or reload this page.
-      </p>
+        </>
+      )}
       <div className="learning-workspace">
         <section className="board-workspace" aria-label="Personal whiteboard">
           <div
@@ -371,6 +478,20 @@ export function WhiteboardPreview() {
               >
                 Ask + circle
               </Button>
+              {sessionView && (
+                <Button
+                  aria-pressed={tool === "pen"}
+                  onClick={() => {
+                    setTool("pen");
+                    updateGesture(null);
+                    setNotice(
+                      "PEN MODE · Draw on the board. Drawing does not request tutoring.",
+                    );
+                  }}
+                >
+                  Pen
+                </Button>
+              )}
             </div>
             <div className="tool-group">
               <Button onClick={() => addObject("text")}>+ Note</Button>
@@ -404,21 +525,24 @@ export function WhiteboardPreview() {
               </Button>
             </div>
           </div>
-          <p id="board-help" className="board-help">
+          <p id={boardHelpId} className="board-help">
             {tool === "ask"
               ? "ASK MODE · Circle object centers, then release. Images and handwriting are not interpreted."
-              : "SELECT MODE · Drag an object’s header to move it. Focus a header and use arrow keys for keyboard movement."}
+              : tool === "pen"
+                ? "PEN MODE · Draw freely. Use Ask + circle for tutoring about structured objects."
+                : "SELECT MODE · Drag an object’s header to move it. Focus a header and use arrow keys for keyboard movement."}
           </p>
           <div
             className="board-scroll"
+            role="region"
             tabIndex={0}
             aria-label="Scrollable whiteboard"
-            aria-describedby="board-help"
+            aria-describedby={boardHelpId}
           >
             <div
               ref={surface}
-              className={`board-surface ${tool === "ask" ? "asking" : ""}`}
-              style={{ width: BOARD_WIDTH, height: canvasHeight }}
+              className={`board-surface ${tool === "ask" || tool === "pen" ? "asking" : ""}`}
+              style={{ width: BOARD_WIDTH, height: canvasHeight, zoom }}
               onPointerDown={startCircle}
               onPointerMove={movePointer}
               onPointerUp={endPointer}
@@ -431,7 +555,49 @@ export function WhiteboardPreview() {
                 }
               }}
             >
-              {!state.objects.length && (
+              {lesson && (
+                <div className="lesson-heading">
+                  <p>{lesson.title}</p>
+                  <h1>{lesson.heading}</h1>
+                  <p>{lesson.description}</p>
+                </div>
+              )}
+              {lesson?.connections && (
+                <svg
+                  className="lesson-connections"
+                  width={BOARD_WIDTH}
+                  height={canvasHeight}
+                  aria-hidden="true"
+                >
+                  {lesson.connections.map(([fromId, toId]) => {
+                    const from = state.objects.find(
+                      (object) => object.id === fromId,
+                    );
+                    const to = state.objects.find(
+                      (object) => object.id === toId,
+                    );
+                    if (!from || !to) return null;
+                    const start =
+                      gesture?.kind === "move" && gesture.id === fromId
+                        ? gesture.point
+                        : from;
+                    const end =
+                      gesture?.kind === "move" && gesture.id === toId
+                        ? gesture.point
+                        : to;
+                    return (
+                      <line
+                        key={`${fromId}-${toId}`}
+                        x1={start.x + from.width / 2}
+                        y1={start.y + from.height / 2}
+                        x2={end.x + to.width / 2}
+                        y2={end.y + to.height / 2}
+                      />
+                    );
+                  })}
+                </svg>
+              )}
+              {!state.objects.length && !sessionView && (
                 <div className="board-empty">
                   <span aria-hidden="true">✦</span>
                   <h2>A little room for a big idea.</h2>
@@ -492,7 +658,9 @@ export function WhiteboardPreview() {
                           ? object.editedByLearner
                             ? "Sample · edited by you"
                             : "Sample tutor"
-                          : "You"}{" "}
+                          : object.author === "lesson"
+                            ? "Lesson example"
+                            : "You"}{" "}
                         <span aria-hidden="true">⠿</span>
                       </span>
                     </button>
@@ -510,7 +678,7 @@ export function WhiteboardPreview() {
               {tool === "ask" && (
                 <div className="ask-overlay" aria-hidden="true" />
               )}
-              {gesture?.kind === "circle" && (
+              {(gesture?.kind === "circle" || gesture?.kind === "draw") && (
                 <svg
                   className="circle-overlay"
                   width={BOARD_WIDTH}
@@ -529,6 +697,31 @@ export function WhiteboardPreview() {
           <p className="board-status" role="status">
             {notice}
           </p>
+          {sessionView && (
+            <div className="canvas-zoom" role="group" aria-label="Canvas zoom">
+              <Button
+                aria-label="Zoom out"
+                disabled={zoom <= 0.5}
+                onClick={() => {
+                  updateGesture(null);
+                  setZoom((value) => value - 0.25);
+                }}
+              >
+                −
+              </Button>
+              <output aria-label="Zoom level">{zoom * 100}%</output>
+              <Button
+                aria-label="Zoom in"
+                disabled={zoom >= 1.5}
+                onClick={() => {
+                  updateGesture(null);
+                  setZoom((value) => value + 0.25);
+                }}
+              >
+                +
+              </Button>
+            </div>
+          )}
           <div className="board-details">
             <section aria-label="Object selection" className="object-list">
               <h2>
@@ -559,7 +752,7 @@ export function WhiteboardPreview() {
                 ))
               )}
             </section>
-            {selected.length === 1 && (
+            {selected.length === 1 && selected[0].kind !== "stroke" && (
               <ObjectEditor
                 key={`${selected[0].id}:${selected[0].content}`}
                 object={selected[0]}
@@ -573,32 +766,48 @@ export function WhiteboardPreview() {
             )}
           </div>
         </section>
-        <aside className="tutor-panel" aria-labelledby="tutor-heading">
+        <aside
+          hidden={!tutorOpen}
+          className="tutor-panel"
+          aria-labelledby={tutorHeadingId}
+        >
           <header className="tutor-heading">
             <span className="tutor-mark" aria-hidden="true">
               ✦
             </span>
             <div>
-              <h2 id="tutor-heading">Tutor panel</h2>
+              <h2 id={tutorHeadingId}>Tutor panel</h2>
               <p>Sample conversation</p>
             </div>
+            {onCloseTutor && (
+              <Button
+                className="close-tutor"
+                aria-label="Close tutor"
+                onClick={onCloseTutor}
+              >
+                ×
+              </Button>
+            )}
           </header>
           <div className="tutor-intro">
-            <h3>One idea at a time.</h3>
+            <h3>{lesson?.title ?? "One idea at a time."}</h3>
             <p>
-              Try a Python loops activity. Sample responses let you explore the
-              interaction before live tutoring is connected.
+              {lesson
+                ? "Ask about this sample lesson or circle an object. Replies are prepared examples; live AI is awaiting integration."
+                : "Try a Python loops activity. Sample responses let you explore the interaction before live tutoring is connected."}
             </p>
-            <Button
-              onClick={() =>
-                propose(
-                  SAMPLE_ACTIVITY,
-                  makeObject("code", SAMPLE_CODE, "sample-tutor"),
-                )
-              }
-            >
-              Start sample activity
-            </Button>
+            {!sessionView && (
+              <Button
+                onClick={() =>
+                  propose(
+                    SAMPLE_ACTIVITY,
+                    makeObject("code", SAMPLE_CODE, "sample-tutor"),
+                  )
+                }
+              >
+                Start sample activity
+              </Button>
+            )}
           </div>
           <div
             ref={conversation}
@@ -657,22 +866,44 @@ export function WhiteboardPreview() {
             className="ask-form"
             onSubmit={(event) => {
               event.preventDefault();
-              ask(selected);
+              if (selected.length) ask(selected);
+              else if (sessionView && question.trim()) {
+                setMessages((previous) => [
+                  ...previous,
+                  {
+                    id: crypto.randomUUID(),
+                    from: "you",
+                    text: question.trim(),
+                  },
+                  {
+                    id: crypto.randomUUID(),
+                    from: "sample",
+                    text: "Your question is recorded in this preview conversation. Live course-grounded replies are awaiting Tutor integration. Select an unedited lesson object to explore its prepared explanation.",
+                  },
+                ]);
+                setQuestion("");
+              }
             }}
           >
-            <label htmlFor="tutor-question">
+            <label htmlFor={questionId}>
               What feels unclear? <span>(optional)</span>
             </label>
             <textarea
-              id="tutor-question"
+              ref={composer}
+              id={questionId}
               rows={3}
               maxLength={1000}
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               placeholder="Add a question about your selection…"
             />
-            <Button type="submit" disabled={!selected.length}>
-              Ask about selection ({selected.length})
+            <Button
+              type="submit"
+              disabled={!selected.length && !(sessionView && question.trim())}
+            >
+              {selected.length || !sessionView
+                ? `Ask about selection (${selected.length})`
+                : "Send question"}
             </Button>
             <p>
               Circle with Ask, or select objects using the list. Every tutor

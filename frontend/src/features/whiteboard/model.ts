@@ -1,5 +1,5 @@
 // Local preview state only. These types are not approved API/persistence contracts.
-export type ObjectKind = "text" | "code" | "rectangle" | "ellipse";
+export type ObjectKind = "text" | "code" | "rectangle" | "ellipse" | "stroke";
 export type Point = { x: number; y: number };
 export type BoardObject = Point & {
   id: string;
@@ -7,7 +7,8 @@ export type BoardObject = Point & {
   content: string;
   width: number;
   height: number;
-  author: "learner" | "sample-tutor";
+  author: "learner" | "sample-tutor" | "lesson";
+  points?: Point[];
   editedByLearner?: boolean;
   anchorId?: string;
 };
