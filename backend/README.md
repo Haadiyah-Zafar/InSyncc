@@ -28,6 +28,11 @@ The server runs in the foreground. Stop it with Ctrl+C. No database, Redis, or A
 credentials are required by this application foundation. For restricted cloud
 cache directories, use the environment variables documented in the root README.
 
+Local Redis and Supabase services are started with `npm run services:up` (see the
+[root README](../README.md#local-services)). The `INSYNC_REDIS_URL` and `INSYNC_SUPABASE_*`
+entries in `.env.example` are documentation only: the application does not read them yet.
+Keep real keys in your own `backend/.env`, never in this file.
+
 `backend/.env` is resolved relative to the source directory, independent of the
 shell's current directory. Process environment variables take precedence.
 `INSYNC_ENVIRONMENT` is required and accepts only `development`, `test`, or
