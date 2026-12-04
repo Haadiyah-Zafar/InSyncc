@@ -1,0 +1,22 @@
+# Local development services for InSync (issue #14).
+#
+# PostgreSQL 17 with pgvector and the Supabase Auth/Storage APIs come from the
+# Supabase CLI local stack (`supabase start`, see supabase/config.toml), so this
+# file only adds Redis. Redis holds temporary presence/control state; it is not a
+# system of record, so it has no volume and starts empty after `down`.
+#
+# Ports are bound to 127.0.0.1 only. No credentials are defined here.
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: insync-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    restart: unless-stopped

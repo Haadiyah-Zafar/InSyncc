@@ -23,9 +23,15 @@
     "build:frontend": "npm run build --workspace @insync/frontend",
     "typecheck:frontend": "npm run typecheck --workspace @insync/frontend",
     "test:frontend": "npm run test --workspace @insync/frontend",
-    "test:frontend:e2e": "npm run test:e2e --workspace @insync/frontend"
+    "test:frontend:e2e": "npm run test:e2e --workspace @insync/frontend",
+    "services:up": "bash scripts/services.sh up",
+    "services:down": "bash scripts/services.sh down",
+    "services:status": "bash scripts/services.sh status",
+    "services:smoke": "bash scripts/services.sh smoke",
+    "services:reset": "bash scripts/services.sh reset"
   },
   "devDependencies": {
-    "prettier": "3.9.10"
+    "prettier": "3.9.10",
+    "supabase": "3.0.0"
   }
 }
