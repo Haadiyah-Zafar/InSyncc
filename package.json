@@ -28,6 +28,7 @@
     "services:down": "bash scripts/services.sh down",
     "services:status": "bash scripts/services.sh status",
     "services:smoke": "bash scripts/services.sh smoke",
+    "services:hosted-smoke": "bash scripts/services.sh hosted-smoke",
     "services:reset": "bash scripts/services.sh reset"
   },
   "devDependencies": {
