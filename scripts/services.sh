@@ -153,6 +153,72 @@ cmd_smoke() {
   echo "All service checks passed."
 }
 
+# Reads one value from backend/.env without echoing it or sourcing the file. Strips Windows CR endings.
+read_env_value() {
+  local key="$1" line
+  [ -f "$ROOT/backend/.env" ] || return 1
+  line="$(grep -m1 "^${key}=" "$ROOT/backend/.env" || true)"
+  [ -n "$line" ] || return 1
+  printf '%s' "${line#*=}" | tr -d '\r'
+}
+
+skip() { # skip "<label>" <missing name>
+  echo "SKIP: $1 (set $2 in backend/.env)"
+  skipped=$((skipped + 1))
+}
+
+hosted_db_select() { psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -tA -c "select 1" | tail -n 1 | grep -qx 1; }
+
+# pgvector inside a transaction that is rolled back, so nothing is left on the hosted project.
+hosted_pgvector() {
+  psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -tA -c \
+    "begin; create extension if not exists vector; select '[1,2,3]'::vector <-> '[1,2,4]'::vector; rollback;" \
+    | tail -n 1 | grep -qx 1
+}
+
+# Hosted checks: same behaviour as the local smoke, against the project in backend/.env.
+# Secrets are read into shell variables only; nothing is printed.
+cmd_hosted_smoke() {
+  failures=0
+  skipped=0
+  API_URL="$(read_env_value INSYNC_SUPABASE_URL || true)"
+  ANON_KEY="$(read_env_value INSYNC_SUPABASE_ANON_KEY || true)"
+  SERVICE_ROLE_KEY="$(read_env_value INSYNC_SUPABASE_SERVICE_ROLE_KEY || true)"
+  DATABASE_URL="$(read_env_value INSYNC_DATABASE_URL || true)"
+
+  if [ -n "$API_URL" ] && [ -n "$ANON_KEY" ]; then
+    check "Hosted Supabase Auth health (anon key)" bash -c "
+      curl -fsS -H \"apikey: $ANON_KEY\" '$API_URL/auth/v1/health' | grep -q '\"version\"'"
+  else
+    skip "Hosted Supabase Auth health" "INSYNC_SUPABASE_URL and INSYNC_SUPABASE_ANON_KEY"
+  fi
+
+  if [ -n "$API_URL" ] && [ -n "$SERVICE_ROLE_KEY" ]; then
+    check "Hosted Supabase Storage bucket listing (service key)" bash -c "
+      curl -fsS -H \"apikey: $SERVICE_ROLE_KEY\" -H \"Authorization: Bearer $SERVICE_ROLE_KEY\" '$API_URL/storage/v1/bucket' >/dev/null"
+    check "Hosted Supabase Auth sign-up and password sign-in (synthetic user, removed afterwards)" check_auth_roundtrip
+    check "Hosted Supabase Storage upload/download, anon denied (synthetic private bucket, removed afterwards)" check_storage_roundtrip
+  else
+    skip "Hosted Supabase Storage and Auth round trips" "INSYNC_SUPABASE_URL and INSYNC_SUPABASE_SERVICE_ROLE_KEY"
+  fi
+
+  if [ -n "$DATABASE_URL" ] && command -v psql >/dev/null 2>&1; then
+    check "Hosted PostgreSQL answers" hosted_db_select
+    check "Hosted pgvector enables and returns the expected distance (rolled back)" hosted_pgvector
+  elif [ -z "$DATABASE_URL" ]; then
+    skip "Hosted PostgreSQL and pgvector" "INSYNC_DATABASE_URL"
+  else
+    echo "FAIL: psql is not on PATH; hosted PostgreSQL checks cannot run"
+    failures=$((failures + 1))
+  fi
+
+  if [ "$failures" -ne 0 ]; then
+    echo "$failures check(s) failed, $skipped skipped."
+    exit 1
+  fi
+  echo "Hosted checks passed; $skipped skipped (missing values)."
+}
+
 cmd_reset() {
   docker exec "$DB_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 -q \
     -c "DROP DATABASE IF EXISTS $TEST_DB WITH (FORCE)" \
@@ -168,9 +234,10 @@ case "${1:-}" in
   down) cmd_down ;;
   status) cmd_status ;;
   smoke) cmd_smoke ;;
+  hosted-smoke) cmd_hosted_smoke ;;
   reset) cmd_reset ;;
   *)
-    echo "Usage: scripts/services.sh {up|down|status|smoke|reset}" >&2
+    echo "Usage: scripts/services.sh {up|down|status|smoke|hosted-smoke|reset}" >&2
     exit 2
     ;;
 esac

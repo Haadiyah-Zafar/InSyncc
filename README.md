@@ -54,6 +54,7 @@ running. Use `scripts/services.sh` through npm:
 npm run services:up      # start Redis and the Supabase local stack
 npm run services:status  # container status
 npm run services:smoke   # real checks: Postgres/pgvector, Redis, Supabase Auth and Storage
+npm run services:hosted-smoke  # the same Supabase checks against the hosted project in backend/.env
 npm run services:reset   # recreate the empty insync_test database (pgvector on) and clear Redis DB 15
 npm run services:down    # stop both
 ```
@@ -82,6 +83,10 @@ Storage check proves anonymous reads of the private bucket are denied.
 
 The background worker (Postgres job table and worker, decisions S7/S10) is not part of this
 stack yet. It belongs to #19, which will add its worker start and stop to `services:up` and `services:down`.
+
+`services:hosted-smoke` reads the hosted project's URL, keys and `INSYNC_DATABASE_URL` from your
+own `backend/.env`. It creates and removes synthetic data only, and the pgvector check runs in a
+transaction that is rolled back. A check whose value is missing is reported as SKIP, not PASS.
 
 Credentials are never printed by these commands. Get the local keys with
 `npx --no-install supabase status -o env` and copy them into your own `backend/.env`.
