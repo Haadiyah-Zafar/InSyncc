@@ -4,6 +4,7 @@ import { Home } from "../features/home/Home";
 import { ServiceStatus } from "../features/status/ServiceStatus";
 import { SharedEditorProof } from "../features/shared-editor/SharedEditorProof";
 import { GroupingPreview } from "../features/grouping-preview/GroupingPreview";
+import { QuizPreview } from "../features/quiz-preview/QuizPreview";
 import { WhiteboardPreview } from "../features/whiteboard/WhiteboardPreview";
 
 export function App() {
@@ -17,6 +18,7 @@ export function App() {
       "/whiteboard-preview": "Whiteboard preview",
       "/shared-editor-proof": "Shared editing proof",
       "/grouping-preview": "Grouping preview",
+      "/quiz-preview": "Quiz preview",
     };
     document.title = `${titles[pathname] ?? "Page not found"} | InSync`;
     if (previous.current !== pathname) content.current?.focus();
@@ -42,6 +44,7 @@ export function App() {
           <NavLink to="/whiteboard-preview">Whiteboard preview</NavLink>
           <NavLink to="/shared-editor-proof">Shared editing proof</NavLink>
           <NavLink to="/grouping-preview">Grouping preview</NavLink>
+          <NavLink to="/quiz-preview">Quiz preview</NavLink>
         </nav>
       </header>
       <main ref={content} tabIndex={-1} id="main-content">
@@ -51,6 +54,7 @@ export function App() {
           <Route path="/whiteboard-preview" element={<WhiteboardPreview />} />
           <Route path="/shared-editor-proof" element={<SharedEditorProof />} />
           <Route path="/grouping-preview" element={<GroupingPreview />} />
+          <Route path="/quiz-preview" element={<QuizPreview />} />
           <Route
             path="*"
             element={
