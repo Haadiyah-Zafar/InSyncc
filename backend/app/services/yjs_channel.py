@@ -52,7 +52,13 @@ class _Inner(Protocol):
 
 
 class ControlledChannel:
-    """Wraps a transport channel and filters document writes by control holder."""
+    """Wraps a transport channel and filters document writes by control holder.
+
+    ``on_reject(held_on_connection)`` is called for each refused write. ``held_on_connection`` says
+    whether this connection has ever held control, which decides between ``stale_control`` and
+    ``reconnect_required``. ``on_accept(message)`` is awaited for each accepted write, before the
+    message is returned to the room.
+    """
 
     def __init__(
         self,
@@ -60,7 +66,7 @@ class ControlledChannel:
         user: str,
         surface: str,
         registry: ControlRegistry,
-        on_reject: Callable[[], Awaitable[None]] | None = None,
+        on_reject: Callable[[bool], Awaitable[None]] | None = None,
         on_accept: Callable[[bytes], Awaitable[None]] | None = None,
     ) -> None:
         self._inner = inner
@@ -69,6 +75,7 @@ class ControlledChannel:
         self._registry = registry
         self._on_reject = on_reject
         self._on_accept = on_accept
+        self._held_on_connection = False
 
     @property
     def path(self) -> str:
@@ -89,20 +96,15 @@ class ControlledChannel:
     async def recv(self) -> bytes:
         while True:
             message = await self._inner.recv()
-            if (
-                is_document_write(message)
-                and not is_empty_write(message)
-                and not self._registry.holds(self._surface, self._user)
-            ):
-                self._registry.record_rejected_write(self._surface)
+            holds = await self._registry.holds(self._surface, self._user)
+            if holds:
+                self._held_on_connection = True
+            is_write = is_document_write(message) and not is_empty_write(message)
+            if is_write and not holds:
+                await self._registry.record_rejected_write(self._surface)
                 if self._on_reject is not None:
-                    await self._on_reject()
+                    await self._on_reject(self._held_on_connection)
                 continue
-            if (
-                self._on_accept is not None
-                and is_document_write(message)
-                and not is_empty_write(message)
-            ):
-                # Awaited before the message is returned, so an accepted change is saved before the room applies it.
+            if is_write and self._on_accept is not None:
                 await self._on_accept(message)
             return message

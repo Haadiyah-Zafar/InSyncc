@@ -1,11 +1,15 @@
-"""Two-client proof of Yjs synchronization with server-enforced control (issue #20).
+"""Shared editing with server-enforced control (issue #20).
 
-Endpoints (development proof, not the production workspace):
+Endpoints (development only; never mounted in test or production):
 - ``/ws/proof/yjs/{user}/{surface}``: Yjs sync and awareness for one surface, through pycrdt-websocket.
   Document writes are filtered by the control holder before they reach the document. Accepted
   updates are saved to a local SQLite store, so the document survives a server restart.
 - ``/ws/proof/control``: JSON control requests (request, release, pass, take), broadcasts of the
-  control state to every open window, and a ``rejected`` notice to the user whose write was refused.
+  control state to every open window, and a ``rejected`` notice with a stable code to the user
+  whose edit was refused.
+
+Control state is temporary and lives in Redis; the durable document lives in SQLite. Awareness
+(presence) is passed between clients and is never saved.
 
 Identity comes from the ``user`` path or query parameter and teacher status from ``teacher=1``. Both
 are placeholders until authentication (#21) exists, so this is not an authorization boundary.
@@ -20,6 +24,7 @@ from dataclasses import dataclass, field
 from functools import partial
 from pathlib import Path
 
+import anyio
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pycrdt import Doc, read_message
 from pycrdt.websocket import WebsocketServer, YRoom
@@ -37,9 +42,9 @@ DEFAULT_STORE = Path(__file__).resolve().parents[2] / ".yjs-store" / "proof.sqli
 class ProofStore:
     """Accepted Yjs updates for each surface, kept in one SQLite file.
 
-    Writes are made directly by the channel, before the room applies the change, so an accepted
-    change is saved even if the server stops straight after. (pycrdt's own store writes in a background
-    task that a shutdown can cancel before it runs.)
+    Writes are made by the channel, before the room applies the change, so an accepted change is
+    saved even if the server stops straight after. (pycrdt's own store writes in a background task
+    that a shutdown can cancel before it runs.)
     """
 
     def __init__(self, path: Path) -> None:
@@ -108,11 +113,15 @@ class PersistentWebsocketServer(WebsocketServer):
 
 @dataclass
 class CollaborationHub:
-    """Per-application state: the Yjs room server, control registry and open control windows."""
+    """Per-application state: Yjs room server, control registry and open control windows.
+
+    ``registry`` is set when the application starts, because its Redis connection must be opened
+    on the application's event loop.
+    """
 
     store_path: Path = DEFAULT_STORE
     server: PersistentWebsocketServer = field(init=False)
-    registry: ControlRegistry = field(default_factory=ControlRegistry)
+    registry: ControlRegistry | None = None
     subscribers: dict[WebSocket, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -120,8 +129,16 @@ class CollaborationHub:
             ProofStore(self.store_path), auto_clean_rooms=False
         )
 
+    def control(self) -> ControlRegistry:
+        if self.registry is None:
+            raise RuntimeError("the control registry is not started")
+        return self.registry
+
+    async def snapshot_message(self) -> dict[str, object]:
+        return {"type": "control", "surfaces": await self.control().snapshot()}
+
     async def broadcast(self) -> None:
-        await self._send_all({"type": "control", "surfaces": self.registry.snapshot()})
+        await self._send_all(await self.snapshot_message())
 
     async def notify_user(self, user: str, payload: dict[str, object]) -> None:
         await self._send_all(payload, only_user=user)
@@ -153,25 +170,27 @@ async def yjs_surface(websocket: WebSocket, user: str, surface: str) -> None:
         await websocket.close(code=1008)
         return
     await websocket.accept()
+    registry = hub.control()
 
-    async def on_reject() -> None:
-        await hub.notify_user(user, {"type": "rejected", "surface": surface})
+    async def on_reject(held_on_connection: bool) -> None:
+        code = await registry.refusal_code(surface, user, held_on_connection)
+        await hub.notify_user(
+            user, {"type": "rejected", "surface": surface, "code": code}
+        )
         await hub.broadcast()  # every open window shows the new rejected-write count
 
     channel = ControlledChannel(
         HttpxWebsocket(websocket, surface),
         user,
         surface,
-        hub.registry,
+        registry,
         on_reject=on_reject,
         on_accept=partial(_persist_accepted, hub.server.store, surface),
     )
     try:
         await hub.server.serve(channel)
     finally:
-        if hub.registry.holds(surface, user):
-            hub.registry.release(surface, user)
-            await hub.broadcast()
+        await _release_on_disconnect(hub, user, only=surface)
 
 
 @router.websocket("/ws/proof/control")
@@ -185,9 +204,7 @@ async def control(websocket: WebSocket) -> None:
     await websocket.accept()
     hub.subscribers[websocket] = user
     try:
-        await websocket.send_json(
-            {"type": "control", "surfaces": hub.registry.snapshot()}
-        )
+        await websocket.send_json(await hub.snapshot_message())
         while True:
             try:
                 message = await websocket.receive_json()
@@ -199,7 +216,15 @@ async def control(websocket: WebSocket) -> None:
         pass
     finally:
         hub.subscribers.pop(websocket, None)
-        if hub.registry.release_for_user(user):
+        await _release_on_disconnect(hub, user)
+
+
+async def _release_on_disconnect(
+    hub: CollaborationHub, user: str, only: str | None = None
+) -> None:
+    # Shielded: the connection is being torn down, and the release must still reach Redis.
+    with anyio.CancelScope(shield=True):
+        if await hub.control().release_for_user(user, only=only):
             await hub.broadcast()
 
 
@@ -219,18 +244,19 @@ async def _apply(
     if revision is not None and not isinstance(revision, int):
         await websocket.send_json({"type": "error", "code": "bad_message"})
         return
+    registry = hub.control()
     try:
         if op == "request":
-            hub.registry.request(surface, user, revision)
+            await registry.request(surface, user, revision)
         elif op == "release":
-            hub.registry.release(surface, user, revision)
+            await registry.release(surface, user, revision)
         elif op == "pass":
             target = message.get("target", "")
             if not isinstance(target, str) or not _USER_PATTERN.match(target):
                 raise ControlError("invalid_target")
-            hub.registry.pass_to(surface, user, target, revision)
+            await registry.pass_to(surface, user, target, revision)
         elif op == "take":
-            hub.registry.take(surface, user, is_teacher, revision)
+            await registry.take(surface, user, is_teacher, revision)
         else:
             raise ControlError("unknown_operation")
     except ControlError as error:

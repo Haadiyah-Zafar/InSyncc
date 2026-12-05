@@ -39,6 +39,16 @@ const ERROR_MESSAGES: Record<string, string> = {
   bad_message: "The server could not read that request.",
 };
 
+// Shown when the server refuses an edit. The codes are the approved contract (P0-09 C3).
+const REJECTION_MESSAGES: Record<string, string> = {
+  unauthorized:
+    "Your edit was not saved: you do not hold control of this surface. Your copy has been rebuilt from the shared document.",
+  stale_control:
+    "Your edit was not saved: your control ended before the edit was sent. Your copy has been rebuilt from the shared document.",
+  reconnect_required:
+    "Your edit was not saved: you reconnected after losing control, so offline edits were discarded. Your copy has been rebuilt from the shared document.",
+};
+
 type Session = { user: string; teacher: boolean };
 
 export function SharedEditorProof() {
@@ -104,10 +114,11 @@ export function SharedEditorProof() {
           ERROR_MESSAGES[message.code ?? ""] ?? "The request was refused.",
         );
       } else if (message.type === "rejected") {
-        // The server refused an edit from this window (it held no control). Its copy is now ahead of
-        // the shared document, so rebuild it from the server.
+        // The server refused an edit from this window. Its copy is now ahead of the shared
+        // document, so discard it and rebuild from the server (P0-06 I).
         setNotice(
-          "Your edit was not saved: you did not hold control. Your copy has been rebuilt from the shared document.",
+          REJECTION_MESSAGES[message.code ?? ""] ??
+            REJECTION_MESSAGES.unauthorized,
         );
         setGeneration((value) => value + 1);
       }
