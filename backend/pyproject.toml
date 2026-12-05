@@ -8,6 +8,7 @@ dependencies = [
     "pycrdt-websocket==0.16.9",
     "pydantic==2.14.0",
     "pydantic-settings==2.15.0",
+    "redis==8.2.0",
     "uvicorn==0.54.0",
     "websockets==17.4",
 ]

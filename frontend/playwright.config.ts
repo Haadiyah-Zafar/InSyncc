@@ -21,7 +21,9 @@ export default defineConfig({
       command:
         "uv run --project ../backend --locked uvicorn app.main:create_app --factory --app-dir ../backend --host 127.0.0.1 --port 8000 --no-access-log",
       url: "http://127.0.0.1:8000/ready",
-      env: { INSYNC_ENVIRONMENT: "test" },
+      // Development, so the issue #20 shared-editing routes exist (they are never mounted in test).
+      // Development also connects to Redis at startup: run `scripts/services.sh up` first.
+      env: { INSYNC_ENVIRONMENT: "development" },
       reuseExistingServer: false,
     },
   ],

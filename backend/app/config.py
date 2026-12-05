@@ -17,6 +17,8 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
     environment: Literal["development", "test", "production"]
+    # Temporary real-time state (issue #20 proof, development only). Not a system of record.
+    redis_url: str = "redis://127.0.0.1:6379/0"
 
 
 class ConfigurationError(RuntimeError):
