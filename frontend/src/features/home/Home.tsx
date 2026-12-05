@@ -29,16 +29,16 @@ export function Home() {
             Space to connect.
           </h2>
           <p>
-            InSync is taking shape. Sign-in and learning activities are not
-            available yet.
+            InSync is taking shape. You can sign in or create a student account.
+            Learning activities are not available yet.
           </p>
           <span className="badge">Early development</span>
         </aside>
       </section>
       <EmptyState title="Try a little of what’s next">
         The interactive whiteboard preview supports notes, code, shapes, and a
-        sample tutor conversation. Live tutoring and account access are still
-        being built. Preview work is not saved after you leave the page.
+        sample tutor conversation. Live tutoring is still being built. Preview
+        work is not saved after you leave the page.
       </EmptyState>
     </div>
   );
