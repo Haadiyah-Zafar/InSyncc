@@ -16,9 +16,7 @@ it("shows honest unauthenticated content and recovers from unknown routes", asyn
     screen.getByRole("heading", { name: "Page not found" }),
   ).toBeInTheDocument();
   await user.click(screen.getByRole("link", { name: "Return home" }));
-  expect(
-    screen.getByText(/Sign-in and learning activities are not available yet/),
-  ).toBeInTheDocument();
+  expect(screen.getByText(/Learning activities are not/)).toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: /sign in/i }),
   ).not.toBeInTheDocument();

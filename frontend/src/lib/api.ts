@@ -1,3 +1,5 @@
+import { authorizationHeader } from "./supabase";
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -21,10 +23,17 @@ export async function getJson<T>(
   if (signal?.aborted) cancel();
   const timer = setTimeout(cancel, 10_000);
   try {
+    // Signed-in requests carry the Supabase access token; FastAPI verifies it (#21).
+    const headers = {
+      Accept: "application/json",
+      ...(await authorizationHeader()),
+    };
+    if (controller.signal.aborted)
+      throw new DOMException("Request cancelled", "AbortError");
     const response = await fetch(`/api${path}`, {
       signal: controller.signal,
       credentials: "omit",
-      headers: { Accept: "application/json" },
+      headers,
     });
     const rawId = response.headers.get("X-Request-ID");
     const requestId =
