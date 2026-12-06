@@ -50,3 +50,24 @@ it("renders loading, failure, retry, and actual ready states", async () => {
   ).toBeInTheDocument();
   await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
 });
+
+it("keeps every preview page reachable from the navigation and its route", async () => {
+  const user = userEvent.setup();
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  const nav = screen.getByRole("navigation", { name: "Main" });
+  for (const name of [
+    "Whiteboard preview",
+    "Quiz preview",
+    "Grouping preview",
+  ]) {
+    expect(nav).toContainElement(screen.getByRole("link", { name }));
+  }
+  await user.click(screen.getByRole("link", { name: "Quiz preview" }));
+  expect(document.title).toBe("Quiz preview | InSync");
+  await user.click(screen.getByRole("link", { name: "Grouping preview" }));
+  expect(document.title).toBe("Grouping preview | InSync");
+});
