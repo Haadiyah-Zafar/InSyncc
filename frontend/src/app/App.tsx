@@ -5,6 +5,8 @@ import { Home } from "../features/home/Home";
 import { ServiceStatus } from "../features/status/ServiceStatus";
 import { SharedEditorProof } from "../features/shared-editor/SharedEditorProof";
 import { WhiteboardPreview } from "../features/whiteboard/WhiteboardPreview";
+import { GroupingPreview } from "../features/grouping-preview/GroupingPreview";
+import { QuizPreview } from "../features/quiz-preview/QuizPreview";
 import { AuthProvider, useAuth } from "../features/auth/AuthContext";
 import {
   LoginPage,
@@ -57,6 +59,8 @@ function AppShell() {
       "/status": "Service status",
       "/whiteboard-preview": "Whiteboard preview",
       "/shared-editor-proof": "Shared editing proof",
+      "/grouping-preview": "Grouping preview",
+      "/quiz-preview": "Quiz preview",
       "/login": "Sign in",
       "/signup": "Create account",
       "/reset-password": "Reset password",
@@ -87,6 +91,8 @@ function AppShell() {
           <NavLink to="/status">Service status</NavLink>
           <NavLink to="/whiteboard-preview">Whiteboard preview</NavLink>
           <NavLink to="/shared-editor-proof">Shared editing proof</NavLink>
+          <NavLink to="/grouping-preview">Grouping preview</NavLink>
+          <NavLink to="/quiz-preview">Quiz preview</NavLink>
           <AccountNav />
         </nav>
       </header>
@@ -96,6 +102,8 @@ function AppShell() {
           <Route path="/status" element={<ServiceStatus />} />
           <Route path="/whiteboard-preview" element={<WhiteboardPreview />} />
           <Route path="/shared-editor-proof" element={<SharedEditorProof />} />
+          <Route path="/grouping-preview" element={<GroupingPreview />} />
+          <Route path="/quiz-preview" element={<QuizPreview />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/reset-password" element={<ResetRequestPage />} />
