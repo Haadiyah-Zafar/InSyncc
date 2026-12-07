@@ -1,0 +1,134 @@
+# Text-generation routes and failover policy (issue #18). Non-secret: model IDs
+# and numbers only. The OpenRouter key is read from OPENROUTER_API_KEY and never
+# appears here.
+#
+# Sources: planning/decisions/P0-07-service-choices.md
+#   S2 / section 4  free model pool (9 working on 5 Nov 2026)
+#   S8              20 s per attempt, 2 retries, max 3 models per operation
+#   S8a             45 s interactive, 5 min background deadlines
+#   S9              1 validation regeneration, inside the S8 cap
+#   S18             budget $0: free models only, no paid fallback
+#
+# PROVISIONAL (#18 choice, approved as provisional on 8 Dec 2026; change here,
+# not in code): cooldown_default_s, breaker_failure_threshold, probe_interval_s,
+# the global rank order and the per-operation orders below.
+#
+# Pool size: 9 verified models. The 10-15 model requirement is NOT met (P0-07
+# section 4.5). The two busy Google Gemma models are deliberately left out until
+# a re-test passes or the requirement changes.
+
+[policy]
+attempt_timeout_s = 20.0
+max_models_per_operation = 3
+max_regenerations = 1
+interactive_deadline_s = 45.0
+background_deadline_s = 300.0
+cooldown_default_s = 60.0
+breaker_failure_threshold = 3
+probe_interval_s = 300.0
+minimum_pool_size = 10
+
+[quota_domains.openrouter-free]
+# One OpenRouter account serves every free route: one daily cap for all of them.
+description = "OpenRouter free models on the project's single account"
+requests_per_minute = 20
+requests_per_day = 50
+
+# Global rank: lower is tried first. Ordered by the 3 Nov / 5 Nov live checks
+# (reply time and JSON correctness), larger general models first.
+# allow_provider_fallbacks = false keeps each attempt to one upstream call, so the
+# application's attempt count is the real count (no hidden OpenRouter retries).
+
+[[routes]]
+model = "nvidia/nemotron-3.5-super-vl:free"
+rank = 1
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+rank = 2
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+model = "cohere/north-mini-code:free"
+rank = 3
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+model = "liquid/lfm-2.5-2.6b:free"
+rank = 4
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+rank = 5
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+model = "dots-studio/dots-3-note-preview:free"
+rank = 6
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+model = "xingchen-agi/xing4.0-29b-a4b:free"
+rank = 7
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+model = "recursive/flint-v1.0:free"
+rank = 8
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+# Slowest in the live check (20.5 s): last, so it is rarely reached.
+model = "nvidia/nemotron-3.5-lightning:free"
+rank = 9
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+# Operations follow the P0-05 Decision A matrix: the model writes words only.
+# Each operation may list `prefer` (tried first, in this order) and `exclude`.
+# Every other route follows the global rank. max_output_tokens and
+# max_prompt_chars bound cost and keep context to what the operation needs.
+
+[operations.tutor_reply]
+max_output_tokens = 1200
+max_prompt_chars = 24000
+
+[operations.tutor_topic_check]
+max_output_tokens = 200
+max_prompt_chars = 4000
+
+[operations.tutor_relevance_check]
+max_output_tokens = 200
+max_prompt_chars = 24000
+
+[operations.quiz_draft]
+prefer = ["cohere/north-mini-code:free"]
+max_output_tokens = 2000
+max_prompt_chars = 24000
+
+[operations.mistake_normalization]
+max_output_tokens = 200
+max_prompt_chars = 4000
+
+[operations.progress_narrative]
+max_output_tokens = 600
+max_prompt_chars = 8000
+
+[operations.recommendation_wording]
+max_output_tokens = 400
+max_prompt_chars = 4000
+
+[operations.discussion_hint]
+prefer = ["cohere/north-mini-code:free"]
+max_output_tokens = 400
+max_prompt_chars = 12000
