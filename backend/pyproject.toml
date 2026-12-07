@@ -3,12 +3,15 @@ name = "insync-backend"
 version = "0.0.0"
 requires-python = "==3.12.14"
 dependencies = [
+    "alembic==1.20.1",
     "fastapi==0.143.0",
+    "psycopg[binary]==3.3.9",
     "pycrdt==0.14.13",
     "pycrdt-websocket==0.16.9",
     "pydantic==2.14.0",
     "pydantic-settings==2.15.0",
     "redis==8.2.0",
+    "sqlalchemy==2.1.9",
     "uvicorn==0.54.0",
     "websockets==17.4",
 ]
@@ -35,3 +38,6 @@ dev = [
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra"
+markers = [
+    "db: needs a disposable PostgreSQL test server (INSYNC_TEST_DATABASE_URL)",
+]

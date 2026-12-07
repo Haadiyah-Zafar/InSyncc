@@ -19,6 +19,8 @@
     "check": "npm run check:toolchain && npm run format:check && npm run lint:python && npm run format:python:check",
     "dev:backend": "uv run --project backend --locked uvicorn app.main:create_app --factory --app-dir backend --host 127.0.0.1 --port 8000 --no-access-log",
     "test:backend": "uv run --project backend --locked pytest -c backend/pyproject.toml backend/tests",
+    "db:migrate": "uv run --project backend --locked alembic -c backend/alembic.ini upgrade head",
+    "db:revision": "uv run --project backend --locked alembic -c backend/alembic.ini revision",
     "dev:frontend": "npm run dev --workspace @insync/frontend",
     "build:frontend": "npm run build --workspace @insync/frontend",
     "typecheck:frontend": "npm run typecheck --workspace @insync/frontend",
