@@ -63,6 +63,7 @@ it("keeps every preview page reachable from the navigation and its route", async
     "Whiteboard preview",
     "Quiz preview",
     "Grouping preview",
+    "Progress preview",
   ]) {
     expect(nav).toContainElement(screen.getByRole("link", { name }));
   }
@@ -70,4 +71,6 @@ it("keeps every preview page reachable from the navigation and its route", async
   expect(document.title).toBe("Quiz preview | InSync");
   await user.click(screen.getByRole("link", { name: "Grouping preview" }));
   expect(document.title).toBe("Grouping preview | InSync");
+  await user.click(screen.getByRole("link", { name: "Progress preview" }));
+  expect(document.title).toBe("Progress preview | InSync");
 });
