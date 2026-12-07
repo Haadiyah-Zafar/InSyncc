@@ -13,6 +13,7 @@ from app.api import yjs_proof
 from app.api.health import router
 from app.api.yjs_proof import CollaborationHub
 from app.config import Settings, load_settings
+from app.db.session import Database, create_database_engine
 from app.errors import http_error, validation_error
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
@@ -29,6 +30,13 @@ def create_app(
     settings = settings if settings is not None else load_settings()
     configure_logging()
     readiness = Readiness()
+    # Database access (issue #16). The engine connects lazily, so this neither requires
+    # nor proves a reachable database; readiness does not claim database health.
+    database = (
+        Database(create_database_engine(settings.database_url.get_secret_value()))
+        if settings.database_url is not None
+        else None
+    )
     collaboration = (
         CollaborationHub(store_path=collaboration_store)
         if collaboration_store is not None
@@ -57,6 +65,8 @@ def create_app(
         finally:
             if redis is not None:
                 await redis.aclose()
+            if database is not None:
+                database.dispose()
 
     app = FastAPI(
         title="InSync API",
@@ -69,6 +79,7 @@ def create_app(
     )
     app.state.readiness = readiness
     app.state.collaboration = collaboration
+    app.state.database = database
     app.add_middleware(RequestContextMiddleware)
     app.add_exception_handler(HTTPException, http_error)
     app.add_exception_handler(RequestValidationError, validation_error)

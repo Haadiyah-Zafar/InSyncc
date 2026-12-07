@@ -31,6 +31,7 @@ cache directories, use the environment variables documented in the root README.
 Local Redis and Supabase services are started with `npm run services:up` (see the
 [root README](../README.md#local-services)). The `INSYNC_REDIS_URL` and `INSYNC_SUPABASE_*`
 entries in `.env.example` are documentation only: the application does not read them yet.
+`INSYNC_DATABASE_URL` is read (see [Database and migrations](#database-and-migrations)).
 Keep real keys in your own `backend/.env`, never in this file.
 
 `backend/.env` is resolved relative to the source directory, independent of the
@@ -95,6 +96,69 @@ not implement those integrations or promise to sanitize arbitrary third-party lo
 A failure after streaming headers were sent aborts with a sanitized exception;
 it cannot change an already-sent status into a JSON 500 response.
 
+## Database and migrations
+
+Issue #16 adds SQLAlchemy 2 models (`app/db/models.py`), Alembic revisions
+(`migrations/versions/`) and row-level security for the core tables approved in #9:
+`user`, `class`, `class_member`, `topic`, `concept` and `learning_session`.
+`user` is a reserved word in PostgreSQL: always write `public."user"` in raw SQL.
+
+With the local stack running (`npm run services:up`) and `INSYNC_DATABASE_URL` set,
+apply all revisions from the repository root:
+
+```bash
+npm run db:migrate
+# Review the SQL without a database:
+uv run --project backend --locked alembic -c backend/alembic.ini upgrade head --sql
+```
+
+`INSYNC_DATABASE_URL` accepts Supabase `postgres://`/`postgresql://` URIs; psycopg 3
+is selected automatically. Without it the HTTP foundation still starts, and the
+`get_db_session` dependency answers 503. The engine connects lazily, so `/ready`
+makes no database claim. Errors name the setting, never its value.
+
+**Access model (P0-03 D2).** The backend connects with owner/service rights, which
+bypass RLS on purpose: route and service code must enforce the P0-03 matrix itself.
+RLS is the second layer for client-reachable queries. `anon` has no access;
+`authenticated` may only read, as follows. Users read their own profile; teachers
+also read profiles of students they invited. Teachers read their own classes and
+those classes' memberships, topics, concepts and sessions. Students read their own
+membership rows, the class while pending or enrolled, and topics, concepts and
+sessions only while enrolled. All writes go through the backend.
+`app.db.access.act_as_user` runs statements under a user's database rights
+inside the current transaction, for defence in depth. Pass only an ID from a
+verified token (#21), never a client-supplied field.
+
+**Integrity rules.** Class owners must be teachers and class members students; a
+role cannot change while it would break that. `joined_at` is set exactly when a
+membership is enrolled; `ended_at` exactly when a session has ended, never before
+its start. Dissolving a class deletes its memberships, topics, concepts and
+sessions and keeps the teacher (P0-07 S15). Deleting a user who still owns a class
+or has a membership is refused until user deletion is specified.
+
+**Conventions for feature migrations.**
+
+- One linear history. Revision IDs are `NNNN_short_name` (next number, snake case),
+  and the file name equals the ID. Create one with
+  `npm run db:revision -- --rev-id 0003_short_name -m "..."` and write the
+  operations by hand; autogenerate output must be reviewed, never committed as is.
+- A revision belongs to the issue that owns its tables, named in the docstring.
+  Never edit a revision that has been merged; add a new one. If two branches add
+  the same number, the later one renumbers before merge. The test suite rejects
+  parallel heads.
+- Every new table starts deny-by-default in the revision that creates it: revoke
+  client grants, `GRANT ALL ... TO service_role` and enable RLS. Add only the
+  policies its approved access rule allows.
+- Run SQL scripts with `app.db.sql_script.execute_script`: psycopg 3 accepts one
+  statement per call. Use `CAST(x AS type)` or `::type`, never `:name` text.
+- Keep models and revisions in step; `test_models_match_migrated_schema` compares
+  them. Provide a working `downgrade()`.
+- Database helpers that bypass RLS go in the unexposed `insync_private` schema
+  with `SECURITY DEFINER` and `SET search_path = ''`.
+
+User profiles are not yet linked to `auth.users` by a foreign key or a sign-up
+trigger: that synchronization belongs to #21.
+
 ## Tests
 
 From the repository root:
@@ -105,6 +169,16 @@ npm run check
 ```
 
 Or from `backend/`: `uv run --locked pytest`.
+
+Database tests in `tests/db/` (marker `db`) run only when
+`INSYNC_TEST_DATABASE_URL` is set, and are otherwise reported as skipped. The URL's
+database must be named `insync_test*`: it and `<name>_migrations` are dropped and
+recreated on each run, then receive `tests/db/supabase_compat.sql` (test-only
+Supabase roles and `auth.uid()`) and the real revisions. They cover integrity
+rules, own versus foreign class/student reads, client write denial, `anon` and
+`service_role`, model/migration agreement, step-wise upgrade/downgrade and
+upgrading a database that already holds data. Run only them with
+`npm run test:backend -- -m db`.
 Tests use an explicit test configuration and in-process HTTP fixtures with lifespan
 startup/shutdown. They cover readiness, config validation, error redaction, protocol
 headers, docs exposure, malformed input, request-ID validation/concurrency, and

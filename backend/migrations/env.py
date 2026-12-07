@@ -1,0 +1,75 @@
+"""Alembic environment for the InSync backend.
+
+Connection sources, in order:
+1. ``config.attributes["connection"]``: supplied by the test fixtures.
+2. ``INSYNC_DATABASE_URL`` via ``app.config`` (``backend/.env`` or the process env).
+
+Offline mode (``alembic upgrade head --sql``) needs no database and prints the
+PostgreSQL statements for review.
+"""
+
+from logging.config import fileConfig
+
+import app.db.models  # noqa: F401  (registers the tables on Base.metadata)
+from alembic import context
+from app.config import ConfigurationError, load_settings
+from app.db.base import Base
+from app.db.session import to_sqlalchemy_url
+from sqlalchemy import Connection, create_engine, pool
+
+config = context.config
+target_metadata = Base.metadata
+
+
+def _configure_and_run(connection: Connection) -> None:
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        compare_type=True,
+        # One transaction per revision, so a failure leaves the database at the last
+        # fully applied revision instead of a partly applied one.
+        transaction_per_migration=True,
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+
+def run_migrations_offline() -> None:
+    context.configure(
+        dialect_name="postgresql",
+        target_metadata=target_metadata,
+        literal_binds=True,
+        transaction_per_migration=True,
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+
+def run_migrations_online() -> None:
+    connection = config.attributes.get("connection")
+    if connection is not None:
+        _configure_and_run(connection)
+        return
+
+    if config.config_file_name is not None:
+        fileConfig(config.config_file_name, disable_existing_loggers=False)
+    settings = load_settings()
+    if settings.database_url is None:
+        raise ConfigurationError(
+            "Missing or invalid configuration: INSYNC_DATABASE_URL"
+        )
+    engine = create_engine(
+        to_sqlalchemy_url(settings.database_url.get_secret_value()),
+        poolclass=pool.NullPool,
+    )
+    try:
+        with engine.connect() as connection:
+            _configure_and_run(connection)
+    finally:
+        engine.dispose()
+
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()

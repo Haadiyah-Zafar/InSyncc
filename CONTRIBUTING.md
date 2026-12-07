@@ -90,7 +90,8 @@ for this tooling issue; development services are #14.
 
 These are coordination roles, not exclusive code ownership. Name real people in the
 issue/PR when known; no accounts or CODEOWNERS entries are invented. B coordinates
-migration ordering under approved #9/#16 conventions. Never independently edit the
+migration ordering under approved #9/#16 conventions (see
+[backend/README.md](backend/README.md#database-and-migrations)). Never independently edit the
 same migration revision, modify an applied migration, or invent ordering/schema
 before those decisions. Agree sequencing and review conflicts before merge.
 

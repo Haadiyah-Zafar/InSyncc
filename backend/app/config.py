@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     environment: Literal["development", "test", "production"]
     # Temporary real-time state (issue #20 proof, development only). Not a system of record.
     redis_url: str = "redis://127.0.0.1:6379/0"
+    # PostgreSQL connection for migrations and database access (issue #16). Optional so
+    # the HTTP foundation still starts without a database; secret because it can carry
+    # a password.
+    database_url: SecretStr | None = None
 
 
 class ConfigurationError(RuntimeError):

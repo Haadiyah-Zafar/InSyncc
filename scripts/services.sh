@@ -9,7 +9,8 @@
 #
 # Credentials come from `supabase status -o env` into shell variables only. They are never printed.
 # The reset command touches only the insync_test database and Redis DB 15, never the development database.
-# No application schema exists yet, so reset creates an empty database; seed data arrives with #16.
+# Reset creates an empty database. The #16 database tests recreate insync_test themselves and
+# apply the Alembic revisions; `npm run db:migrate` applies them to the development database.
 
 set -euo pipefail
 
