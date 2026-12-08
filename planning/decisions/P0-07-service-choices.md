@@ -1,7 +1,7 @@
 # P0-07: Service choices, background execution, operations
 
 **Issue:** [#8](https://github.com/Haadiyah-Zafar/InSyncc/issues/8) · **Prepared:** 3 Nov 2026 · **Start after:** none
-**Status:** Approved by Anum on 3 Nov 2026 (see §1). Not yet built. Pool size (S2) still needs 10 working models before the demo.
+**Status:** Approved by Anum on 3 Nov 2026 (see §1). **Amended 8 Dec 2026 (§10):** Groq added as a second text gateway, new pool, and embedding model `nvidia/nemotron-3.5-embed-1b:free`.
 
 ---
 
@@ -267,3 +267,20 @@ Saved work (answers, notes, chat) is never lost during a failure.
 | Quality and failure UX (S22–S23) | Evaluation test set (#2 targets), failure messages in the UI (#22, #25) |
 
 Any schema change (job table, vector size) goes through #9 before a migration. Nothing here authorises a migration.
+
+---
+
+## 10. Amendment, 8 Dec 2026: pool, second gateway, embedding model
+
+**Status: approved by Anum (relayed in the #18 implementation session on 8 Dec 2026).** It replaces S1, S2 and S3 where they conflict. The evidence is the live checks of 8 Dec 2026, recorded in `docs/issue-18-pr.md`.
+
+**Why.** On 8 Dec 2026, only 3 of the 9 pool models still worked. Five had been withdrawn from OpenRouter's free list. `nemotron-3.5-lightning` replied without JSON. The S3 embedding model `nvidia/nemotron-3-embed-1b:free` was no longer listed. No other free OpenRouter text models could bring the pool to 10.
+
+| ID | Amended decision |
+|---|---|
+| S1a | **Groq's free plan is added as a second text gateway**, beside OpenRouter, behind the same adapter. Embeddings stay on OpenRouter, because Groq has none. Secret: `GROQ_API_KEY`, kept outside the project like `OPENROUTER_API_KEY`. Budget stays $0. |
+| S2a | **Pool:** OpenRouter `nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-super-vl:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `liquid/lfm-3-1.7b:free`, `recursive/flint-v1.1:free`, `nvidia/nemotron-3.5-lightning:free` (last); Groq `llama-3.3-70b-versatile`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b` (preview), `llama-3.1-8b-instant`. That is 11 distinct models across 2 independent accounts. Each Groq model still needs a passing live check before it counts as verified. The busy models (2 Gemma, `particle-ai/particle-1`) join only after a re-test passes. S8 is unchanged: at most 3 models per request. |
+| S3a | **Embedding model: `nvidia/nemotron-3.5-embed-1b:free`, 2048 dimensions** (live check, 8 Dec 2026). `vector(2048)` with no index (option B) is unchanged. No vectors were stored yet, so nothing needs re-embedding. |
+| — | Rejected: the Kimi (Moonshot) API is pay-as-you-go only, which breaks S18. |
+
+Groq limits, from Groq's rate-limit page on 8 Dec 2026, still to be confirmed for the free plan in the console: about 30 requests a minute and 1,000 a day per main text model. Groq says it keeps no inference request data by default.

@@ -156,7 +156,7 @@ R Figures 4.1–4.17 include extra controls not fully specified elsewhere: role 
 
 ## Q14 — Providers, storage, retrieval configuration and upload limits
 
-**Status: decided for #8 items on 3 Nov 2026** (see planning/decisions/P0-07-service-choices.md): Supabase Storage; free embedding model nvidia/nemotron-3-embed-1b:free at 2048 dimensions, no vector index for the pilot; PDF, DOCX, Markdown and TXT up to 10 MB; about 500-token chunks with 50 overlap; top 3 chunks. Extraction libraries and re-upload/versioning detail remain open.
+**Status: decided for #8 items on 3 Nov 2026** (see planning/decisions/P0-07-service-choices.md): Supabase Storage; free embedding model nvidia/nemotron-3.5-embed-1b:free at 2048 dimensions (amended 8 Dec 2026, P0-07 §10), no vector index for the pilot; PDF, DOCX, Markdown and TXT up to 10 MB; about 500-token chunks with 50 overlap; top 3 chunks. Extraction libraries and re-upload/versioning detail remain open.
 
 PostgreSQL/Supabase and pgvector are selected. The report alternatively specifies Supabase Storage or compatible storage, and no concrete LLM/embedding model. The dictionary gives 1536 embedding dimensions. Upload validation requires file-size/type limits without values. Retrieval specifies three chunks without chunking/relevance details.
 

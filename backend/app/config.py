@@ -30,8 +30,12 @@ class Settings(BaseSettings):
     openrouter_api_key: SecretStr | None = Field(
         default=None, validation_alias="OPENROUTER_API_KEY"
     )
+    # Second text gateway (P0-07 section 10, approved 8 Dec 2026); same rules.
+    groq_api_key: SecretStr | None = Field(
+        default=None, validation_alias="GROQ_API_KEY"
+    )
     embedding_model: str = Field(
-        default="nvidia/nemotron-3-embed-1b:free", validation_alias="EMBEDDING_MODEL"
+        default="nvidia/nemotron-3.5-embed-1b:free", validation_alias="EMBEDDING_MODEL"
     )
     # Non-secret route registry; defaults to backend/config/model_routes.toml.
     llm_routes_file: Path | None = None
@@ -42,7 +46,8 @@ class ConfigurationError(RuntimeError):
 
 
 def _env_name(location: str) -> str:
-    # Aliased fields (OPENROUTER_API_KEY, EMBEDDING_MODEL) report their own name.
+    # Aliased fields (OPENROUTER_API_KEY, GROQ_API_KEY, EMBEDDING_MODEL) report
+    # their own name.
     return location if location.isupper() else "INSYNC_" + location.upper()
 
 

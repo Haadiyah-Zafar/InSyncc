@@ -1,21 +1,22 @@
 # Text-generation routes and failover policy (issue #18). Non-secret: model IDs
-# and numbers only. The OpenRouter key is read from OPENROUTER_API_KEY and never
-# appears here.
+# and numbers only. Keys are read from OPENROUTER_API_KEY and GROQ_API_KEY and
+# never appear here. Routes of a gateway whose key is not set are skipped.
 #
 # Sources: planning/decisions/P0-07-service-choices.md
-#   S2 / section 4  free model pool (9 working on 5 Nov 2026)
 #   S8              20 s per attempt, 2 retries, max 3 models per operation
 #   S8a             45 s interactive, 5 min background deadlines
 #   S9              1 validation regeneration, inside the S8 cap
 #   S18             budget $0: free models only, no paid fallback
+#   section 10      (8 Dec 2026, approved by Anum) Groq as second gateway and
+#                   this 11-model pool; replaces the S2 pool
 #
 # PROVISIONAL (#18 choice, approved as provisional on 8 Dec 2026; change here,
-# not in code): cooldown_default_s, breaker_failure_threshold, probe_interval_s,
-# the global rank order and the per-operation orders below.
+# not in code): cooldown_default_s, breaker_failure_threshold, probe_interval_s
+# and the rank order below.
 #
-# Pool size: 9 verified models. The 10-15 model requirement is NOT met (P0-07
-# section 4.5). The two busy Google Gemma models are deliberately left out until
-# a re-test passes or the requirement changes.
+# Not configured until a re-test passes: google/gemma-4-31b-it:free,
+# google/gemma-4-26b-a4b-it:free, particle-ai/particle-1:free (upstream 429 on
+# 8 Dec 2026).
 
 [policy]
 attempt_timeout_s = 20.0
@@ -29,68 +30,95 @@ probe_interval_s = 300.0
 minimum_pool_size = 10
 
 [quota_domains.openrouter-free]
-# One OpenRouter account serves every free route: one daily cap for all of them.
+# One OpenRouter account serves every OpenRouter route: one daily cap for all.
 description = "OpenRouter free models on the project's single account"
 requests_per_minute = 20
 requests_per_day = 50
 
-# Global rank: lower is tried first. Ordered by the 3 Nov / 5 Nov live checks
-# (reply time and JSON correctness), larger general models first.
-# allow_provider_fallbacks = false keeps each attempt to one upstream call, so the
-# application's attempt count is the real count (no hidden OpenRouter retries).
+[quota_domains.groq-free]
+# A separate Groq account: its own key and limits, independent of OpenRouter.
+# Groq limits are per model (about 30/min and 1,000/day per main text model on
+# 8 Dec 2026; confirm the free plan in the console), so a 429 cools that model
+# only. A rejected key blocks every Groq route.
+description = "Groq free plan on the project's single Groq account"
+
+# Global rank: lower is tried first. The two gateways alternate, so the three
+# attempts of one request (S8) normally reach both accounts. Groq goes first
+# because its daily allowance is far larger than OpenRouter's 50.
+# allow_provider_fallbacks = false keeps each OpenRouter attempt to one upstream
+# call, so the application's attempt count is the real count.
 
 [[routes]]
-model = "nvidia/nemotron-3.5-super-vl:free"
+model = "llama-3.3-70b-versatile"
 rank = 1
-quota_domain = "openrouter-free"
-allow_provider_fallbacks = false
+gateway = "groq"
+quota_domain = "groq-free"
 
 [[routes]]
 model = "nvidia/nemotron-3-ultra-550b-a55b:free"
 rank = 2
+gateway = "openrouter"
 quota_domain = "openrouter-free"
 allow_provider_fallbacks = false
 
 [[routes]]
-model = "cohere/north-mini-code:free"
+model = "openai/gpt-oss-120b"
 rank = 3
+gateway = "groq"
+quota_domain = "groq-free"
+
+[[routes]]
+model = "nvidia/nemotron-3.5-super-vl:free"
+rank = 4
+gateway = "openrouter"
 quota_domain = "openrouter-free"
 allow_provider_fallbacks = false
 
 [[routes]]
-model = "liquid/lfm-2.5-2.6b:free"
-rank = 4
-quota_domain = "openrouter-free"
-allow_provider_fallbacks = false
+model = "openai/gpt-oss-20b"
+rank = 5
+gateway = "groq"
+quota_domain = "groq-free"
 
 [[routes]]
 model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-rank = 5
-quota_domain = "openrouter-free"
-allow_provider_fallbacks = false
-
-[[routes]]
-model = "dots-studio/dots-3-note-preview:free"
 rank = 6
+gateway = "openrouter"
 quota_domain = "openrouter-free"
 allow_provider_fallbacks = false
 
 [[routes]]
-model = "xingchen-agi/xing4.0-29b-a4b:free"
+# Groq preview model: may be withdrawn at short notice.
+model = "qwen/qwen3.8-27b"
 rank = 7
-quota_domain = "openrouter-free"
-allow_provider_fallbacks = false
+gateway = "groq"
+quota_domain = "groq-free"
 
 [[routes]]
-model = "recursive/flint-v1.0:free"
+model = "recursive/flint-v1.1:free"
 rank = 8
+gateway = "openrouter"
 quota_domain = "openrouter-free"
 allow_provider_fallbacks = false
 
 [[routes]]
-# Slowest in the live check (20.5 s): last, so it is rarely reached.
-model = "nvidia/nemotron-3.5-lightning:free"
+model = "llama-3.1-8b-instant"
 rank = 9
+gateway = "groq"
+quota_domain = "groq-free"
+
+[[routes]]
+model = "liquid/lfm-3-1.7b:free"
+rank = 10
+gateway = "openrouter"
+quota_domain = "openrouter-free"
+allow_provider_fallbacks = false
+
+[[routes]]
+# Replied without JSON on 8 Dec 2026 and was slowest on 3 Nov: last.
+model = "nvidia/nemotron-3.5-lightning:free"
+rank = 11
+gateway = "openrouter"
 quota_domain = "openrouter-free"
 allow_provider_fallbacks = false
 
@@ -112,7 +140,6 @@ max_output_tokens = 200
 max_prompt_chars = 24000
 
 [operations.quiz_draft]
-prefer = ["cohere/north-mini-code:free"]
 max_output_tokens = 2000
 max_prompt_chars = 24000
 
@@ -129,6 +156,5 @@ max_output_tokens = 400
 max_prompt_chars = 4000
 
 [operations.discussion_hint]
-prefer = ["cohere/north-mini-code:free"]
 max_output_tokens = 400
 max_prompt_chars = 12000

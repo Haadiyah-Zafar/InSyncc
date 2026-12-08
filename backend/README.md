@@ -162,17 +162,27 @@ trigger: that synchronization belongs to #21.
 ## Model gateway (issue #18)
 
 Agents get text and embeddings from `app.state.llm` (`app/llm/`). They never call a
-provider directly. OpenRouter is the only implemented gateway, behind the
-`ChatTransport` and `EmbeddingTransport` protocols in `app/llm/transport.py`.
+provider directly. There are two text gateways, OpenRouter and Groq (Groq added by
+P0-07 section 10, approved 8 Dec 2026). Each is a separate account with its own
+limits. Both sit behind the `ChatTransport` protocol in `app/llm/transport.py`.
+Embeddings use OpenRouter only, because Groq has no embedding models.
 
 **Configuration.** Routes and failover numbers are non-secret and live in
 [`config/model_routes.toml`](config/model_routes.toml). They are validated at startup:
-a broken file stops the app. The key is read from `OPENROUTER_API_KEY` (P0-07
-S17: no `INSYNC_` prefix). Set it in your Windows User environment, never in a
-project file. Without a key the app still starts; `app.state.llm.configured` is
-false and using `.text` or `.embeddings` raises `LLMConfigurationError`.
-`EMBEDDING_MODEL` must stay `nvidia/nemotron-3-embed-1b:free`. Any other value
-stops startup, because stored `vector(2048)` rows would no longer match.
+a broken file stops the app. Keys are read from `OPENROUTER_API_KEY` and
+`GROQ_API_KEY` (P0-07 S17: no `INSYNC_` prefix). Set them in your Windows User
+environment (preferred, P0-07 section 3) or in your own gitignored `backend/.env`.
+Never put them in `.env.example` or any committed file.
+
+- Each gateway is used only when its key is set. Routes of a gateway without a
+  key are skipped.
+- Embeddings need `OPENROUTER_API_KEY`.
+- With no key at all the app still starts: `app.state.llm.configured` is false,
+  and using `.text` or `.embeddings` raises `LLMConfigurationError`.
+
+`EMBEDDING_MODEL` must stay `nvidia/nemotron-3.5-embed-1b:free` (P0-07 section
+10; it replaced the withdrawn `nemotron-3-embed-1b`). Any other value stops
+startup, because stored `vector(2048)` rows would no longer match.
 
 **Calling it.**
 
@@ -205,10 +215,14 @@ Agent).
 - Deadlines are 45 s interactive and 5 min background (S8a).
 - Streaming is off. Callers get only complete, validated results.
 
-Retries go to the next eligible route on 429, timeout, connection failure, 5xx or
-an empty reply. Other failures are handled separately:
+Retries go to the next eligible route on 429, timeout, connection failure, 5xx
+(and Groq's 498 capacity error) or an empty reply. When Groq's JSON mode rejects a
+model's invalid JSON, that counts as invalid output, so the one regeneration
+applies. Other failures are handled separately:
 
-- 401 stops the request as a configuration error.
+- 401 blocks every route of that gateway's account, and the request moves to the
+  other gateway. If every attempt was rejected for credentials, it fails as a
+  configuration error.
 - 400 stops it as a request error.
 - 403/404 take that one route out until a recovery probe.
 - The account-wide free limits (`free-models-per-day`/`-per-min`, 402) block
@@ -219,15 +233,23 @@ Some numbers are provisional (#18 choice) and can be changed in the TOML file:
 - 60 s cooldown when there is no `Retry-After`.
 - A route's breaker opens after 3 consecutive failures.
 - A 5-minute probe interval, after which one real request may test the route.
-- The per-operation preferences (the code model goes first for quiz drafts and
-  discussion hints).
+- The rank order. The gateways alternate, Groq first, so one request's 3 attempts
+  normally reach both accounts.
 
 Route health is per process and resets on restart.
 
-**Pool.** Nine verified free models are configured. That is below the 10-15
-requirement (P0-07 section 4.5), and startup logs `llm_pool_below_minimum`. The
-two busy Gemma models are not configured until a re-test passes or the
-requirement changes.
+**Pool** (P0-07 section 10). Eleven distinct free models are configured, which
+meets the 10-15 requirement:
+
+- **OpenRouter (6):** `nemotron-3-ultra-550b-a55b`, `nemotron-3.5-super-vl`,
+  `nemotron-3-nano-omni-30b-a3b-reasoning`, `flint-v1.1`, `lfm-3-1.7b` and
+  `nemotron-3.5-lightning` (last).
+- **Groq (5):** `llama-3.3-70b-versatile`, `openai/gpt-oss-120b`,
+  `openai/gpt-oss-20b`, `qwen/qwen3.8-27b` (preview) and `llama-3.1-8b-instant`.
+
+A model counts as verified only after it passes `npm run llm:smoke`. The two
+Gemma models and `particle-1` join only after a re-test passes. Startup logs
+`llm_pool_below_minimum` if the file ever drops below 10 routes.
 
 **Logs** (`insync.llm`): one `llm_attempt` line per attempt and one
 `llm_request` line per request. Each has the request ID, operation, model,
@@ -239,13 +261,14 @@ prove the logic only, not that a hosted model works. To check real routes:
 
 ```bash
 npm run llm:smoke               # prints the plan; sends nothing
-npm run llm:smoke -- --confirm  # 1 request per model + 1 embedding (~10 of 50/day)
-npm run llm:smoke -- --confirm --model cohere/north-mini-code:free
+npm run llm:smoke -- --confirm  # 1 request per model + 1 embedding
+npm run llm:smoke -- --confirm --model llama-3.3-70b-versatile
 ```
 
 The check reports each model as PASSED or FAILED (with the failure kind), or as
-not run. Its exit code is 0 when everything passed, 1 on any failure, and 2 when
-it was not run (no key). Report its results separately from test results.
+not run (no key for its gateway). A full run uses about 7 of OpenRouter's 50 daily
+requests and 5 Groq requests. Its exit code is 0 when everything passed, 1 on any
+failure, and 2 when nothing was run (no key). Report its results separately from test results.
 
 ## Tests
 
@@ -271,7 +294,8 @@ upgrading a database that already holds data. Run only them with
 Model-gateway tests in `tests/llm/` use scripted transports and a fake clock (no
 network, no quota). They cover failover, cooldowns, breakers, quota domains,
 validation and regeneration, deadlines, cancellation, request identity, log
-content, transport classification and embedding compatibility.
+content, transport classification (OpenRouter and Groq), failover across the two
+gateways and embedding compatibility.
 Tests use an explicit test configuration and in-process HTTP fixtures with lifespan
 startup/shutdown. They cover readiness, config validation, error redaction, protocol
 headers, docs exposure, malformed input, request-ID validation/concurrency, and

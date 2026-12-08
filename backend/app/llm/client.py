@@ -1,11 +1,11 @@
-"""LLMClient: bounded failover across ranked free routes (issue #18).
+"""LLMClient: bounded failover across ranked free routes on OpenRouter and Groq (#18).
 
 One logical request (``request_id``) makes at most ``max_models_per_operation``
 attempts (P0-07 S8: one first try plus two retries, each on a different model),
 each limited to ``attempt_timeout_s`` and all inside the mode's total deadline
 (S8a). One validation regeneration (S9) is allowed inside the same cap. Routes
 cooling down, with an open breaker, or on a blocked quota domain are skipped;
-the next request continues down the 9-route pool. No streaming: callers only
+the next request continues down the pool. No streaming: callers only
 ever see a complete, validated object or an ``LLMError``.
 
 Logical identity: a repeated ``request_id`` with the same request returns the
@@ -26,7 +26,7 @@ import logging
 import re
 import time
 from collections import OrderedDict
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel
@@ -44,7 +44,7 @@ from app.llm.errors import (
 )
 from app.llm.health import RouteHealth
 from app.llm.output import parse_output
-from app.llm.policy import Mode, Operation, Route, RouteRegistry
+from app.llm.policy import Gateway, Mode, Operation, Route, RouteRegistry
 from app.llm.transport import ChatMessage, ChatRequest, ChatTransport, Usage
 
 logger = logging.getLogger("insync.llm")
@@ -108,7 +108,7 @@ class LLMClient:
     def __init__(
         self,
         registry: RouteRegistry,
-        transport: ChatTransport,
+        transport: ChatTransport | Mapping[Gateway, ChatTransport],
         *,
         health: RouteHealth | None = None,
         clock: Callable[[], float] = time.monotonic,
@@ -117,7 +117,13 @@ class LLMClient:
         max_cached_results: int = 1024,
     ):
         self.registry = registry
-        self._transport = transport
+        # One transport per gateway. A single transport serves every gateway
+        # (used by tests). Routes whose gateway has no transport (no key) are
+        # skipped.
+        if isinstance(transport, Mapping):
+            self._transports = dict(transport)
+        else:
+            self._transports = {gateway: transport for gateway in Gateway}
         self._clock = clock
         self._sleep = sleep
         self.health = health or RouteHealth(registry.policy, clock)
@@ -215,6 +221,13 @@ class LLMClient:
                 return route
         return None
 
+    def _usable(self, operation: Operation) -> tuple[Route, ...]:
+        return tuple(
+            route
+            for route in self.registry.eligible(operation)
+            if route.gateway in self._transports
+        )
+
     async def _run[T: BaseModel](
         self,
         operation: Operation,
@@ -233,7 +246,9 @@ class LLMClient:
 
         started = self._clock()
         deadline = started + policy.deadline_s(mode)
-        candidates = self.registry.eligible(operation)
+        candidates = self._usable(operation)
+        if not candidates:
+            raise LLMConfigurationError("no gateway key is set for this operation")
         tried: set[str] = set()
         attempts: list[AttemptRecord] = []
         usage = Usage()
@@ -275,7 +290,8 @@ class LLMClient:
             )
             try:
                 async with asyncio.timeout(timeout_s):
-                    reply = await self._transport.complete(request, timeout_s=timeout_s)
+                    transport = self._transports[route.gateway]
+                    reply = await transport.complete(request, timeout_s=timeout_s)
             except asyncio.CancelledError:
                 self.health.release(route)
                 attempts.append(self._attempt(route, "cancelled", attempt_start))
@@ -295,9 +311,9 @@ class LLMClient:
                 if error.kind is FailureKind.INVALID_REQUEST:
                     self.health.release(route)
                     raise fail(LLMRequestError, "provider rejected the request")
+                # A rejected key blocks that gateway's quota domain; other
+                # gateways may still answer (P0-07 §10: independent accounts).
                 self.health.record_failure(route, error)
-                if error.kind is FailureKind.AUTHENTICATION:
-                    raise fail(LLMConfigurationError, "provider rejected credentials")
                 continue
 
             self.health.record_success(route)
@@ -333,6 +349,10 @@ class LLMClient:
 
         if attempts and attempts[-1].outcome.startswith("invalid_output:"):
             raise fail(LLMUnverified, "output failed validation")
+        if attempts and all(
+            attempt.outcome == FailureKind.AUTHENTICATION.value for attempt in attempts
+        ):
+            raise fail(LLMConfigurationError, "provider rejected credentials")
         raise fail(LLMUnavailable, stop)
 
     def _attempt(
@@ -350,10 +370,11 @@ class LLMClient:
         status: int | None,
     ) -> None:
         logger.info(
-            "llm_attempt request_id=%s operation=%s model=%s rank=%d outcome=%s "
-            "status=%s elapsed_ms=%d prompt_tokens=%d completion_tokens=%d",
+            "llm_attempt request_id=%s operation=%s gateway=%s model=%s rank=%d "
+            "outcome=%s status=%s elapsed_ms=%d prompt_tokens=%d completion_tokens=%d",
             request_id,
             operation.value,
+            route.gateway.value,
             route.model,
             route.rank,
             record.outcome,

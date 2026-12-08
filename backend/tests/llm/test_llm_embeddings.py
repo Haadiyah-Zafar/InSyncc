@@ -33,7 +33,7 @@ def embed(client, texts=("a list", "a loop"), mode=Mode.BACKGROUND):
 
 
 def test_approved_space_is_nemotron_2048():
-    assert APPROVED_EMBEDDING_SPACE.model == "nvidia/nemotron-3-embed-1b:free"
+    assert APPROVED_EMBEDDING_SPACE.model == "nvidia/nemotron-3.5-embed-1b:free"
     assert APPROVED_EMBEDDING_SPACE.dimension == 2048
 
 
@@ -47,13 +47,23 @@ def test_embeds_with_the_approved_model(make_registry):
 
 
 def test_variant_suffix_in_reply_is_the_same_model(make_registry):
-    client, _ = make(FakeClock(), [("nvidia/nemotron-3-embed-1b", 2048)], make_registry)
+    client, _ = make(
+        FakeClock(), [("nvidia/nemotron-3.5-embed-1b", 2048)], make_registry
+    )
     assert len(embed(client).vectors[0]) == 2048
 
 
-def test_configuring_another_model_is_refused(make_registry):
+@pytest.mark.parametrize(
+    "model",
+    [
+        "nvidia/nemotron-3-embed-1b:free",  # withdrawn S3 model (P0-07 section 10)
+        "nvidia/nemotron-3.5-embed-8b:free",  # 4096 dimensions
+        "liquid/lfm-2.5-embedding-350m:free",
+    ],
+)
+def test_configuring_another_model_is_refused(make_registry, model):
     with pytest.raises(EmbeddingCompatibilityError):
-        make(FakeClock(), [], make_registry, model="liquid/lfm-2.5-embedding-350m:free")
+        make(FakeClock(), [], make_registry, model=model)
 
 
 def test_wrong_dimension_is_rejected(make_registry):
