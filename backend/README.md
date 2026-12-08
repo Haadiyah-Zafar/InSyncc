@@ -221,6 +221,37 @@ or has a membership is refused until user deletion is specified.
 User profiles are not yet linked to `auth.users` by a foreign key or a sign-up
 trigger: that synchronization belongs to #21.
 
+## Agent workflows (issue #17)
+
+`agents/core/` holds the shared LangGraph infrastructure; see
+[agents/README.md](agents/README.md). It implements no agent yet.
+
+- **Runs.** Application code dispatches an `Event` (type, version, source,
+  idempotency key, actor, payload) to the `EventRouter`. Unknown events and
+  events from a producer that does not own them are refused. Each run is a row
+  in the S16 `job` table (`pending`, `running`, `paused_for_review`, `failed`,
+  `completed`), and its `job_id` is the LangGraph thread ID. The idempotency key
+  is hashed with the event type and actor, so a repeated event returns the same
+  run.
+- **Checkpoints.** LangGraph's Postgres saver writes a checkpoint after every
+  step (Q01 C1) into the private `insync_graph` schema, which migration `0004`
+  creates. `setup()` is never called at runtime. Deserialization is strict:
+  state holds plain JSON only.
+- **Reviews.** A `review_node` records a `workflow_review` row and pauses the
+  run. `ReviewService.decide` accepts only the class teacher (teacher reviews)
+  or the named learner (learner reviews, such as personal tutor board changes),
+  and only that kind's decisions (recommendations Approve/Dismiss, groups
+  Approve/Edit). The decision is stored with its idempotency key before the run
+  resumes; a repeat has no second effect. `resume_decided()` applies a decision
+  whose resume was interrupted by a crash.
+- **Failures.** An agent failure marks the job `failed` and keeps its
+  checkpoints; only a safe code is logged. Retries, leases and the 1-day review
+  reminder belong to #19 and the notification work.
+- **Tracing.** LangGraph installs the LangSmith client. Tracing is off by
+  default, and the router refuses to start if `LANGSMITH_TRACING` or
+  `LANGCHAIN_TRACING_V2` is enabled, because it would send learner data to an
+  external service.
+
 ## Model gateway (issue #18)
 
 Agents get text and embeddings from `app.state.llm` (`app/llm/`). They never call a
@@ -362,6 +393,14 @@ responses without token data. The database tests `tests/db/test_auth_access.py` 
 sign-up trigger, API versus RLS agreement for every user and class in the synthetic
 world, removal taking effect on the next request, and teacher seeding against a
 fake Admin API.
+
+Workflow tests: `tests/test_workflow_state.py` (merge and ownership rules,
+no database) and `tests/db/test_workflow_infra.py`. The database tests use test
+agents from `tests/workflowsupport.py`, never the five InSync agents. They cover
+registered and unknown events, producer ownership, source-tagged evidence, review
+pause and resume, who may decide, repeated events and approvals, a decision
+interrupted by a crash, failures, client access to the new tables, and a restart
+test that pauses a run in a separate process and resumes it in the test process.
 
 Model-gateway tests in `tests/llm/` use scripted transports and a fake clock (no
 network, no quota). They cover failover, cooldowns, breakers, quota domains,

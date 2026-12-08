@@ -1,6 +1,26 @@
 # Agent modules
 
 Tutor Agent, Quiz Agent, Progress Agent, Teacher Assistant Agent, and Discussion
-Agent belong within this backend, coordinated through LangGraph. This directory
-reserves the approved layout; it does not implement agents or settle pending shared
-state/contracts. Read the assigned issue and approved decisions before adding code.
+Agent belong within this backend, coordinated through LangGraph. Read the assigned
+issue and approved decisions before adding code.
+
+- `heuristics/`: pure calculations (difficulty, progress, recommendations,
+  grouping), tested against the approved worked examples.
+- `core/` (issue #17): the shared infrastructure. **It does not implement any of
+  the five agents**; feature issues register them.
+
+## `core/` in short
+
+| Module          | Purpose                                                                                                                                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `state.py`      | `InSyncState`: one per workflow run (P0-02 Q01). Agents write only `outputs[<own name>]` and evidence tagged with their own name. Evidence is append-only; a repeat from the same source and key is ignored.         |
+| `base.py`       | `BaseAgent`: implement `run(state)` returning an `AgentResult`. `node()` validates the output model, tags evidence, enforces ownership and turns failures into `AgentFailed` with a safe code.                       |
+| `router.py`     | `EventRouter`: `add_workflow(name, graph)`, then `route(event_type, workflow=..., producers=...)`. `dispatch(Event)` refuses unknown events and other producers, and deduplicates on the idempotency key (P0-09 C2). |
+| `review.py`     | `review_node(...)` pauses a run for the class teacher or the learner; `ReviewService.decide(...)` checks who decides and which decision, records it once, and resumes the run.                                       |
+| `checkpoint.py` | LangGraph's Postgres saver on the private `insync_graph` schema, with strict deserialization. A checkpoint is saved after every step (Q01 C1).                                                                       |
+| `jobs.py`       | The S16 `job` table: one row per run, with compare-and-set status changes.                                                                                                                                           |
+
+Build graphs with `context.workflow_graph()`. Nodes run synchronously in a
+worker thread; use `BaseAgent.call_async` for the async model gateway (#18).
+Keep state values plain JSON. Clients never call agents directly: application
+code dispatches events.

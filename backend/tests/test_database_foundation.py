@@ -28,9 +28,10 @@ def alembic_config(**kwargs) -> Config:
     return Config(str(BACKEND / "alembic.ini"), **kwargs)
 
 
-def test_models_define_only_the_issue_16_core_tables():
+def test_models_define_only_tables_with_a_revision():
     # Feature issues own their tables; extending this set needs their own revision.
-    assert set(Base.metadata.tables) == CORE_TABLES
+    # #16: core tables. #17 (0004): workflow runs and review pauses.
+    assert set(Base.metadata.tables) == CORE_TABLES | {"job", "workflow_review"}
 
 
 def test_revision_history_is_linear_and_named_by_convention():
