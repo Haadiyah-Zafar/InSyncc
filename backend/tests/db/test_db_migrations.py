@@ -12,6 +12,23 @@ CORE_TABLES = {"user", "class", "class_member", "topic", "concept", "learning_se
 AUTH_TRIGGERS = {"insync_create_profile", "insync_sync_profile_email"}
 WORKFLOW_TABLES = {"job", "workflow_review"}
 WORKFLOW_TYPES = {"job_status", "workflow_reviewer_role", "workflow_review_status"}
+S16_JOB_COLUMNS = {
+    "job_id",
+    "kind",
+    "status",
+    "lease_expires_at",
+    "idempotency_key",
+    "attempts",
+    "created_at",
+}
+S16_JOB_STATUSES = {"pending", "running", "paused_for_review", "failed", "completed"}
+BACKGROUND_JOB_COLUMNS = {
+    "requested_by",
+    "class_id",
+    "payload",
+    "run_after",
+    "last_error_code",
+}
 CORE_TYPES = {
     "user_role",
     "class_status",
@@ -66,6 +83,14 @@ def snapshot(engine: Engine) -> dict[str, object]:
                 "SELECT table_name FROM information_schema.role_table_grants "
                 "WHERE grantee = 'anon' AND table_schema = 'public'"
             ),
+            "job_columns": names(
+                "SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema = 'public' AND table_name = 'job'"
+            ),
+            "job_statuses": names(
+                "SELECT enumlabel FROM pg_enum "
+                "WHERE enumtypid = to_regtype('public.job_status')"
+            ),
             "auth_triggers": names(
                 "SELECT tgname FROM pg_trigger "
                 "WHERE tgrelid = 'auth.users'::regclass AND NOT tgisinternal"
@@ -103,22 +128,38 @@ def test_revisions_apply_step_by_step_and_downgrade_cleanly(fresh_engine: Engine
     assert third["auth_triggers"] == AUTH_TRIGGERS
     assert third["graph_tables"] == set()
 
-    run_alembic(fresh_engine, "upgrade", "head")
-    head = snapshot(fresh_engine)
-    assert head["version"] == "0004_workflow_infrastructure"
-    assert head["tables"] == CORE_TABLES | WORKFLOW_TABLES
-    assert head["types"] == CORE_TYPES | WORKFLOW_TYPES
+    run_alembic(fresh_engine, "upgrade", "0004_workflow_infrastructure")
+    fourth = snapshot(fresh_engine)
+    assert fourth["version"] == "0004_workflow_infrastructure"
+    assert fourth["tables"] == CORE_TABLES | WORKFLOW_TABLES
+    assert fourth["types"] == CORE_TYPES | WORKFLOW_TYPES
     # Deny by default: RLS on, no policies and no client grants on the new tables.
-    assert head["rls"] == CORE_TABLES | WORKFLOW_TABLES
-    assert head["policies"] == third["policies"]
-    assert head["authenticated_select"] == CORE_TABLES
-    assert head["anon_grants"] == set()
-    assert head["graph_tables"] == {
+    assert fourth["rls"] == CORE_TABLES | WORKFLOW_TABLES
+    assert fourth["policies"] == third["policies"]
+    assert fourth["authenticated_select"] == CORE_TABLES
+    assert fourth["anon_grants"] == set()
+    assert fourth["graph_tables"] == {
         "checkpoint_migrations",
         "checkpoints",
         "checkpoint_blobs",
         "checkpoint_writes",
     }
+    assert fourth["job_columns"] == S16_JOB_COLUMNS
+    assert fourth["job_statuses"] == S16_JOB_STATUSES
+
+    run_alembic(fresh_engine, "upgrade", "head")
+    head = snapshot(fresh_engine)
+    assert head["version"] == "0005_background_jobs"
+    assert head["job_columns"] == S16_JOB_COLUMNS | BACKGROUND_JOB_COLUMNS
+    assert head["job_statuses"] == S16_JOB_STATUSES | {"cancelled"}
+    # 0005 changes only the job table: access stays deny by default.
+    unchanged = ("version", "job_columns", "job_statuses")
+    assert {k: v for k, v in head.items() if k not in unchanged} == {
+        k: v for k, v in fourth.items() if k not in unchanged
+    }
+
+    run_alembic(fresh_engine, "downgrade", "0004_workflow_infrastructure")
+    assert snapshot(fresh_engine) == fourth
 
     run_alembic(fresh_engine, "downgrade", "0003_profile_from_signup")
     assert snapshot(fresh_engine) == third
@@ -159,3 +200,22 @@ def test_upgrade_keeps_data_from_the_earlier_revision(fresh_engine: Engine):
             world.class_a
         }
         assert read_ids(connection, uuid.uuid4(), "class", "class_id") == set()
+
+
+def test_downgrade_keeps_cancelled_jobs_as_failed(fresh_engine: Engine):
+    run_alembic(fresh_engine, "upgrade", "head")
+    with fresh_engine.begin() as connection:
+        world = insert_world(connection)
+        connection.execute(
+            text(
+                "INSERT INTO public.job (kind, status, idempotency_key, attempts, "
+                "requested_by, payload) VALUES ('test', 'cancelled', 'k', 1, :u, '{}')"
+            ),
+            {"u": world.teacher_a},
+        )
+
+    run_alembic(fresh_engine, "downgrade", "0004_workflow_infrastructure")
+
+    with fresh_engine.connect() as connection:
+        status = connection.execute(text("SELECT status::text FROM public.job"))
+        assert status.scalar_one() == "failed"

@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     # Server-side only: used by the seed-teacher command, never by request handling
     # and never sent to the browser.
     supabase_service_role_key: SecretStr | None = None
+    # Background worker (issue #19): runs submitted jobs inside this process when
+    # a database is configured and workflows are registered. Turn it off for a
+    # process that should only serve requests.
+    worker_enabled: bool = True
 
 
 class ConfigurationError(RuntimeError):

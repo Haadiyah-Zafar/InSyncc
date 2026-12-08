@@ -7,7 +7,10 @@ evidence. :meth:`BaseAgent.node` turns it into a LangGraph node that:
 - tags every evidence item with the agent's own name;
 - refuses any write the agent does not own (``OwnershipError``);
 - wraps unexpected failures in ``AgentFailed`` with a safe code only, so no
-  exception text (which could hold learner data) reaches logs or clients.
+  exception text (which could hold learner data) reaches logs or clients. A
+  model gateway failure (#18) keeps its outcome as ``model_<outcome>``, so the
+  background worker (#19) can tell a temporary outage (``model_unavailable``)
+  from a failure that a retry would repeat.
 
 Nodes run synchronously in a worker thread (database sessions are sync, see
 ``app/db/session.py``). ``call_async`` runs an async call, such as the #18 model
@@ -22,6 +25,7 @@ from typing import Any, ClassVar, TypeVar
 
 import anyio.from_thread
 from agents.core.state import EvidenceItem, InSyncState, check_agent_update
+from app.llm.errors import LLMError
 from pydantic import BaseModel, ValidationError
 
 T = TypeVar("T")
@@ -65,6 +69,8 @@ class BaseAgent(ABC):
                 )
             except AgentFailed:
                 raise
+            except LLMError as error:
+                raise AgentFailed(self.name, f"model_{error.outcome}") from None
             except ValidationError:
                 raise AgentFailed(self.name, "invalid_output") from None
             except Exception:

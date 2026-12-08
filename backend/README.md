@@ -245,12 +245,55 @@ trigger: that synchronization belongs to #21.
   resumes; a repeat has no second effect. `resume_decided()` applies a decision
   whose resume was interrupted by a crash.
 - **Failures.** An agent failure marks the job `failed` and keeps its
-  checkpoints; only a safe code is logged. Retries, leases and the 1-day review
-  reminder belong to #19 and the notification work.
+  checkpoints; only a safe code is logged. The 1-day review reminder belongs to
+  the notification work.
 - **Tracing.** LangGraph installs the LangSmith client. Tracing is off by
   default, and the router refuses to start if `LANGSMITH_TRACING` or
   `LANGCHAIN_TRACING_V2` is enabled, because it would send learner data to an
   external service.
+
+## Background jobs (issue #19)
+
+The job table is the queue (P0-07 S7): there is no other queue service. One
+worker thread runs inside the backend process.
+
+- **Submitting.** A request calls `app.state.workflows.router.submit(event)` and
+  returns at once with the job ID; the worker runs the job. `dispatch` runs a
+  job in the calling thread and is for scripts and tests only. Workflows are
+  registered in `agents/workflows.py`; none is registered yet, so the worker
+  does not start and no checkpoint connections are opened.
+- **Claiming.** The worker claims the oldest due job with
+  `FOR UPDATE SKIP LOCKED`, counts the attempt and holds a 2-minute lease
+  (S10), renewed every 40 seconds while the job runs. Two workers never run the
+  same job.
+- **Recovery.** A `running` job whose lease expired belongs to a worker that
+  stopped; the next worker continues it from its last checkpoint, so completed
+  steps are not run again. A job that stopped its worker more than 3 times fails
+  with `interrupted`. On a normal shutdown the worker stops after the current
+  step and hands the job back without counting the attempt.
+- **Retries** (user decision, 9 Dec 2026). A temporary failure
+  (`model_unavailable`, `database_unavailable`, `interrupted`) is retried
+  automatically: 3 attempts in total, waiting 1 minute, then 5 minutes. Any
+  other failure, or the third, marks the job `failed` with its code in
+  `last_error_code`; its checkpoints are kept. A manual retry runs it once more.
+- **Cancelling.** A pending, running or paused job can be cancelled. A running
+  job stops after its current step; a cancelled job's review can no longer be
+  decided.
+- **Reviews.** `ReviewService.decide(..., run_now=False)` only records the
+  decision, and the worker resumes the run on its next round.
+
+Endpoints (signed in; the requester and the class teacher only, anyone else
+gets 404 `job_not_found`). Responses carry the status, attempts, the latest
+failure code and the next automatic attempt, never the job's input:
+
+| Method and path              | Body              | Result                                                                                                           |
+| ---------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `GET /jobs/{job_id}`         |                   | The job's status                                                                                                 |
+| `POST /jobs/{job_id}/cancel` |                   | `cancelled`; 409 `job_not_cancellable` once finished                                                             |
+| `POST /jobs/{job_id}/retry`  | `{"attempts": n}` | `pending` again; 409 `job_not_retryable` unless failed. `n` is the attempt count shown, so a repeat does nothing |
+
+Both `POST` endpoints need an `Idempotency-Key` header (P0-09 C2).
+`INSYNC_WORKER_ENABLED=false` starts a process without the worker.
 
 ## Model gateway (issue #18)
 
