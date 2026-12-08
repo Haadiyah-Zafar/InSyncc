@@ -159,6 +159,94 @@ or has a membership is refused until user deletion is specified.
 User profiles are not yet linked to `auth.users` by a foreign key or a sign-up
 trigger: that synchronization belongs to #21.
 
+## Model gateway (issue #18)
+
+Agents get text and embeddings from `app.state.llm` (`app/llm/`). They never call a
+provider directly. OpenRouter is the only implemented gateway, behind the
+`ChatTransport` and `EmbeddingTransport` protocols in `app/llm/transport.py`.
+
+**Configuration.** Routes and failover numbers are non-secret and live in
+[`config/model_routes.toml`](config/model_routes.toml). They are validated at startup:
+a broken file stops the app. The key is read from `OPENROUTER_API_KEY` (P0-07
+S17: no `INSYNC_` prefix). Set it in your Windows User environment, never in a
+project file. Without a key the app still starts; `app.state.llm.configured` is
+false and using `.text` or `.embeddings` raises `LLMConfigurationError`.
+`EMBEDDING_MODEL` must stay `nvidia/nemotron-3-embed-1b:free`. Any other value
+stops startup, because stored `vector(2048)` rows would no longer match.
+
+**Calling it.**
+
+```python
+result = await request.app.state.llm.text.generate(
+    operation=Operation.TUTOR_REPLY,
+    request_id=idempotency_key,  # same key -> same result, no second call
+    messages=[ChatMessage("system", ...), ChatMessage("user", ...)],
+    schema=TutorReply,  # Pydantic model; extra fields rejected
+    validator=no_quiz_answer_revealed,  # raises OutputRejected("reason")
+    mode=Mode.INTERACTIVE,  # 45 s deadline; BACKGROUND is 5 min
+)
+result.value  # validated TutorReply; result.model, result.attempts, result.usage
+```
+
+Failures raise an `LLMError` subclass whose `learner_message` is the approved
+S22 wording: `LLMUnavailable` (no healthy route, chain or deadline used up),
+`LLMUnverified` (output failed validation after the one regeneration),
+`LLMConfigurationError` (missing or rejected key) and `LLMRequestError` (the
+request itself was rejected). Nothing is returned on failure, so unvalidated
+output can never reach state or the database. Operation prompt templates and
+validators belong to the owning agent's issue (for example #30 for the Tutor
+Agent).
+
+**Policy.** These numbers are approved in P0-07:
+
+- Each attempt has a 20 s timeout (S8).
+- A request tries at most 3 different models: the first try plus 2 retries.
+- One regeneration after invalid output, counted inside those 3 attempts (S9).
+- Deadlines are 45 s interactive and 5 min background (S8a).
+- Streaming is off. Callers get only complete, validated results.
+
+Retries go to the next eligible route on 429, timeout, connection failure, 5xx or
+an empty reply. Other failures are handled separately:
+
+- 401 stops the request as a configuration error.
+- 400 stops it as a request error.
+- 403/404 take that one route out until a recovery probe.
+- The account-wide free limits (`free-models-per-day`/`-per-min`, 402) block
+  every route on the shared OpenRouter account until reset.
+
+Some numbers are provisional (#18 choice) and can be changed in the TOML file:
+
+- 60 s cooldown when there is no `Retry-After`.
+- A route's breaker opens after 3 consecutive failures.
+- A 5-minute probe interval, after which one real request may test the route.
+- The per-operation preferences (the code model goes first for quiz drafts and
+  discussion hints).
+
+Route health is per process and resets on restart.
+
+**Pool.** Nine verified free models are configured. That is below the 10-15
+requirement (P0-07 section 4.5), and startup logs `llm_pool_below_minimum`. The
+two busy Gemma models are not configured until a re-test passes or the
+requirement changes.
+
+**Logs** (`insync.llm`): one `llm_attempt` line per attempt and one
+`llm_request` line per request. Each has the request ID, operation, model,
+outcome, timing and token counts (S13: tokens, not money). They never contain
+prompts, outputs, learner data or the key.
+
+**Live check.** Deterministic doubles in `app/llm/testing.py` back every test. They
+prove the logic only, not that a hosted model works. To check real routes:
+
+```bash
+npm run llm:smoke               # prints the plan; sends nothing
+npm run llm:smoke -- --confirm  # 1 request per model + 1 embedding (~10 of 50/day)
+npm run llm:smoke -- --confirm --model cohere/north-mini-code:free
+```
+
+The check reports each model as PASSED or FAILED (with the failure kind), or as
+not run. Its exit code is 0 when everything passed, 1 on any failure, and 2 when
+it was not run (no key). Report its results separately from test results.
+
 ## Tests
 
 From the repository root:
@@ -179,6 +267,11 @@ rules, own versus foreign class/student reads, client write denial, `anon` and
 `service_role`, model/migration agreement, step-wise upgrade/downgrade and
 upgrading a database that already holds data. Run only them with
 `npm run test:backend -- -m db`.
+
+Model-gateway tests in `tests/llm/` use scripted transports and a fake clock (no
+network, no quota). They cover failover, cooldowns, breakers, quota domains,
+validation and regeneration, deadlines, cancellation, request identity, log
+content, transport classification and embedding compatibility.
 Tests use an explicit test configuration and in-process HTTP fixtures with lifespan
 startup/shutdown. They cover readiness, config validation, error redaction, protocol
 headers, docs exposure, malformed input, request-ID validation/concurrency, and

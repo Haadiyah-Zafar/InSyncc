@@ -5,6 +5,7 @@ requires-python = "==3.12.14"
 dependencies = [
     "alembic==1.20.1",
     "fastapi==0.143.0",
+    "httpx==0.28.1",
     "psycopg[binary]==3.3.9",
     "pycrdt==0.14.13",
     "pycrdt-websocket==0.16.9",
@@ -29,7 +30,6 @@ select = ["E4", "E7", "E9", "F", "I"]
 
 [dependency-groups]
 dev = [
-    "httpx==0.28.1",
     "pytest==9.1.1",
     "ruff==0.17.0",
 ]

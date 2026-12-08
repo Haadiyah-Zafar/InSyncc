@@ -15,6 +15,7 @@ from app.api.yjs_proof import CollaborationHub
 from app.config import Settings, load_settings
 from app.db.session import Database, create_database_engine
 from app.errors import http_error, validation_error
+from app.llm import build_llm_services
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
 from app.services.readiness import Readiness
@@ -37,6 +38,10 @@ def create_app(
         if settings.database_url is not None
         else None
     )
+    # Model gateway (issue #18). The route file is validated now; the provider is
+    # contacted only when an agent first uses it. No key means LLM features are
+    # unavailable, not that startup fails.
+    llm = build_llm_services(settings)
     collaboration = (
         CollaborationHub(store_path=collaboration_store)
         if collaboration_store is not None
@@ -67,6 +72,7 @@ def create_app(
                 await redis.aclose()
             if database is not None:
                 database.dispose()
+            await llm.aclose()
 
     app = FastAPI(
         title="InSync API",
@@ -80,6 +86,7 @@ def create_app(
     app.state.readiness = readiness
     app.state.collaboration = collaboration
     app.state.database = database
+    app.state.llm = llm
     app.add_middleware(RequestContextMiddleware)
     app.add_exception_handler(HTTPException, http_error)
     app.add_exception_handler(RequestValidationError, validation_error)
