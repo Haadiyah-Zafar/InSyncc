@@ -1,0 +1,199 @@
+{
+  "area_id": "A06",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "COND-1-E1",
+      "concept_id": "COND-1",
+      "level": "easy",
+      "code": "print(True and False)",
+      "stem": "What is printed?",
+      "options": [
+        "False",
+        "Error",
+        "None",
+        "True"
+      ],
+      "answer_index": 0,
+      "explanation": "and is true only when both sides are true.",
+      "mistake_type": "and_or_confusion"
+    },
+    {
+      "id": "COND-1-E2",
+      "concept_id": "COND-1",
+      "level": "easy",
+      "code": "print(not False)",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "True",
+        "False",
+        "0"
+      ],
+      "answer_index": 1,
+      "explanation": "not reverses a boolean value, so not False is True.",
+      "mistake_type": "negation_misread"
+    },
+    {
+      "id": "COND-1-M1",
+      "concept_id": "COND-1",
+      "level": "medium",
+      "code": "x = 5\nprint(x > 3 or x < 0)",
+      "stem": "What is printed?",
+      "options": [
+        "5",
+        "Error",
+        "True",
+        "False"
+      ],
+      "answer_index": 2,
+      "explanation": "or is true when at least one side is true. 5 > 3 is true.",
+      "mistake_type": "and_or_confusion"
+    },
+    {
+      "id": "COND-1-M2",
+      "concept_id": "COND-1",
+      "level": "medium",
+      "code": "print(not (3 > 5))",
+      "stem": "What is printed?",
+      "options": [
+        "False",
+        "3",
+        "Error",
+        "True"
+      ],
+      "answer_index": 3,
+      "explanation": "3 > 5 is False, and not False is True.",
+      "mistake_type": "negation_misread"
+    },
+    {
+      "id": "COND-1-H1",
+      "concept_id": "COND-1",
+      "level": "hard",
+      "code": "x = 7\nprint(1 < x < 5)",
+      "stem": "What is printed?",
+      "options": [
+        "False",
+        "Error",
+        "7",
+        "True"
+      ],
+      "answer_index": 0,
+      "explanation": "Python reads this as 1 < x and x < 5. The second part is false for x = 7.",
+      "mistake_type": "chained_comparison_misread"
+    },
+    {
+      "id": "COND-1-H2",
+      "concept_id": "COND-1",
+      "level": "hard",
+      "code": "a = True\nb = False\nprint(not a or b)",
+      "stem": "What is printed?",
+      "options": [
+        "True",
+        "False",
+        "Error",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "not binds tighter than or, so the expression is (not a) or b = False or False = False.",
+      "mistake_type": "and_or_confusion"
+    },
+    {
+      "id": "COND-2-E1",
+      "concept_id": "COND-2",
+      "level": "easy",
+      "code": "score = 85\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "A",
+        "B",
+        "Nothing"
+      ],
+      "answer_index": 2,
+      "explanation": "85 is not at least 90, so the elif branch runs. 85 is at least 80, so B is printed.",
+      "mistake_type": "elif_order_error"
+    },
+    {
+      "id": "COND-2-E2",
+      "concept_id": "COND-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What does an else branch do?",
+      "options": [
+        "Always runs",
+        "Repeats the if test",
+        "Runs when the if condition is true",
+        "Runs when no earlier branch matched"
+      ],
+      "answer_index": 3,
+      "explanation": "else is the fallback. It runs only when every earlier condition was false.",
+      "mistake_type": "else_missing_fallthrough"
+    },
+    {
+      "id": "COND-2-M1",
+      "concept_id": "COND-2",
+      "level": "medium",
+      "code": "n = 10\nif n > 5:\n    print('big')\nif n > 8:\n    print('very big')",
+      "stem": "What is printed?",
+      "options": [
+        "big then very big",
+        "Nothing",
+        "big",
+        "very big"
+      ],
+      "answer_index": 0,
+      "explanation": "These are two separate if statements, so both tests run and both messages are printed.",
+      "mistake_type": "elif_order_error"
+    },
+    {
+      "id": "COND-2-M2",
+      "concept_id": "COND-2",
+      "level": "medium",
+      "code": "age = 18\nif age > 18:\n    print('adult')\nelse:\n    print('minor')",
+      "stem": "What is printed?",
+      "options": [
+        "adult",
+        "minor",
+        "Both",
+        "Error"
+      ],
+      "answer_index": 1,
+      "explanation": "The test is strictly greater than 18, so 18 takes the else branch.",
+      "mistake_type": "boundary_inclusive_error"
+    },
+    {
+      "id": "COND-2-H1",
+      "concept_id": "COND-2",
+      "level": "hard",
+      "code": "temp = 30\nif temp > 20:\n    print('warm')\nelif temp > 25:\n    print('hot')",
+      "stem": "What is printed?",
+      "options": [
+        "Nothing",
+        "hot",
+        "warm",
+        "warm and hot"
+      ],
+      "answer_index": 2,
+      "explanation": "The first matching branch runs and the rest are skipped. 30 > 20 matches first, so only warm is printed.",
+      "mistake_type": "elif_order_error"
+    },
+    {
+      "id": "COND-2-H2",
+      "concept_id": "COND-2",
+      "level": "hard",
+      "code": null,
+      "stem": "Which condition means the score is from 50 to 60 inclusive?",
+      "options": [
+        "50 <= score < 60",
+        "score == 50 or 60",
+        "50 < score < 60",
+        "50 <= score <= 60"
+      ],
+      "answer_index": 3,
+      "explanation": "Both ends are included, so both comparisons use <=.",
+      "mistake_type": "boundary_inclusive_error"
+    }
+  ]
+}

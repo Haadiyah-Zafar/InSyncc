@@ -1,0 +1,199 @@
+{
+  "area_id": "A11",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "SET-1-E1",
+      "concept_id": "SET-1",
+      "level": "easy",
+      "code": "s = {1, 2, 2, 3}\nprint(len(s))",
+      "stem": "What is printed?",
+      "options": [
+        "3",
+        "2",
+        "Error",
+        "4"
+      ],
+      "answer_index": 0,
+      "explanation": "A set keeps only unique values. The repeated 2 is stored once, so there are 3 items.",
+      "mistake_type": "duplicates_kept_in_set"
+    },
+    {
+      "id": "SET-1-E2",
+      "concept_id": "SET-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What does 3 in {1, 2, 3} evaluate to?",
+      "options": [
+        "3",
+        "True",
+        "False",
+        "Error"
+      ],
+      "answer_index": 1,
+      "explanation": "The in operator tests membership and returns a boolean. 3 is in the set, so the result is True.",
+      "mistake_type": "set_order_assumed"
+    },
+    {
+      "id": "SET-1-M1",
+      "concept_id": "SET-1",
+      "level": "medium",
+      "code": "s = {'a', 'b'}\nprint(s[0])",
+      "stem": "What happens?",
+      "options": [
+        "Prints 'a'",
+        "Prints 'b'",
+        "Raises TypeError",
+        "Prints None"
+      ],
+      "answer_index": 2,
+      "explanation": "Sets have no index positions, so s[0] raises TypeError.",
+      "mistake_type": "set_index_attempt"
+    },
+    {
+      "id": "SET-1-M2",
+      "concept_id": "SET-1",
+      "level": "medium",
+      "code": null,
+      "stem": "Which statement about the order of items in a set is correct?",
+      "options": [
+        "Sets are always sorted",
+        "Sets keep only the last item added",
+        "Sets keep insertion order",
+        "Sets give no guaranteed order"
+      ],
+      "answer_index": 3,
+      "explanation": "Sets are unordered, so their printed order should not be relied on.",
+      "mistake_type": "set_order_assumed"
+    },
+    {
+      "id": "SET-1-H1",
+      "concept_id": "SET-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which expression removes duplicates from the list items?",
+      "options": [
+        "list(set(items))",
+        "items[0]",
+        "items.sort()",
+        "items.append(items)"
+      ],
+      "answer_index": 0,
+      "explanation": "Converting to a set removes duplicates. Converting back to a list gives a list again, but its order is not guaranteed.",
+      "mistake_type": "duplicates_kept_in_set"
+    },
+    {
+      "id": "SET-1-H2",
+      "concept_id": "SET-1",
+      "level": "hard",
+      "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a & b)",
+      "stem": "What is printed?",
+      "options": [
+        "{1, 4}",
+        "{2, 3}",
+        "{1, 2, 3, 4}",
+        "Error"
+      ],
+      "answer_index": 1,
+      "explanation": "& gives the intersection, the items in both sets. Those are 2 and 3. The | operator gives the union.",
+      "mistake_type": "duplicates_kept_in_set"
+    },
+    {
+      "id": "MAP-1-E1",
+      "concept_id": "MAP-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What is a key in a dictionary?",
+      "options": [
+        "The type of the value",
+        "The stored value",
+        "The name used to look up a value",
+        "The position number"
+      ],
+      "answer_index": 2,
+      "explanation": "A key is the lookup name. The value is what is stored under that key.",
+      "mistake_type": "dict_value_as_key"
+    },
+    {
+      "id": "MAP-1-E2",
+      "concept_id": "MAP-1",
+      "level": "easy",
+      "code": "d = {'a': 1}\nprint(d['a'])",
+      "stem": "What is printed?",
+      "options": [
+        "{'a': 1}",
+        "Error",
+        "a",
+        "1"
+      ],
+      "answer_index": 3,
+      "explanation": "d['a'] looks up the key 'a' and returns its value, 1.",
+      "mistake_type": "get_vs_index_confusion"
+    },
+    {
+      "id": "MAP-1-M1",
+      "concept_id": "MAP-1",
+      "level": "medium",
+      "code": "d = {'cat': 'meow'}",
+      "stem": "Which expression gets the value 'meow'?",
+      "options": [
+        "d['cat']",
+        "d.meow",
+        "d('cat')",
+        "d[0]"
+      ],
+      "answer_index": 0,
+      "explanation": "Dictionaries are looked up by key, not by position. d['cat'] returns 'meow'.",
+      "mistake_type": "get_vs_index_confusion"
+    },
+    {
+      "id": "MAP-1-M2",
+      "concept_id": "MAP-1",
+      "level": "medium",
+      "code": "d = {}\nd[1] = 'x'\nd[1] = 'y'\nprint(len(d))",
+      "stem": "What is printed?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "Error"
+      ],
+      "answer_index": 1,
+      "explanation": "The second assignment replaces the value for key 1. The dictionary still has one key.",
+      "mistake_type": "overwrite_unnoticed"
+    },
+    {
+      "id": "MAP-1-H1",
+      "concept_id": "MAP-1",
+      "level": "hard",
+      "code": null,
+      "stem": "A program stores students as d[score] = name. Two students have the same score. What is the problem?",
+      "options": [
+        "There is no problem",
+        "Dictionaries cannot store names",
+        "The second student's name overwrites the first under the same key",
+        "Scores must be floats"
+      ],
+      "answer_index": 2,
+      "explanation": "Keys must be unique. A repeated score replaces the earlier name, so a student is lost. A list of values per key or a different key avoids this.",
+      "mistake_type": "overwrite_unnoticed"
+    },
+    {
+      "id": "MAP-1-H2",
+      "concept_id": "MAP-1",
+      "level": "hard",
+      "code": "d = {'x': [1]}\nd['x'].append(2)\nprint(d)",
+      "stem": "What is printed?",
+      "options": [
+        "{'x': 2}",
+        "Error",
+        "{'x': [1]}",
+        "{'x': [1, 2]}"
+      ],
+      "answer_index": 3,
+      "explanation": "d['x'] returns the list stored under 'x', and append changes that same list in place.",
+      "mistake_type": "overwrite_unnoticed"
+    }
+  ]
+}

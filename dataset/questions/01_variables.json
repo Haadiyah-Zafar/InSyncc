@@ -1,0 +1,199 @@
+{
+  "area_id": "A01",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "VAR-1-E1",
+      "concept_id": "VAR-1",
+      "level": "easy",
+      "code": "x = 5\ny = x\nx = 10\nprint(y)",
+      "stem": "What is printed?",
+      "options": [
+        "5",
+        "10",
+        "Error",
+        "None"
+      ],
+      "answer_index": 0,
+      "explanation": "y receives the value 5 when it is assigned. Changing x later does not change y.",
+      "mistake_type": "stale_value_assumed"
+    },
+    {
+      "id": "VAR-1-E2",
+      "concept_id": "VAR-1",
+      "level": "easy",
+      "code": null,
+      "stem": "In Python, what does total = total + 3 do when total is 4?",
+      "options": [
+        "Compares total with total + 3",
+        "Sets total to 7",
+        "Creates a variable named 3",
+        "Raises a TypeError"
+      ],
+      "answer_index": 1,
+      "explanation": "The right side is evaluated first (4 + 3 = 7), and the result is assigned back to total.",
+      "mistake_type": "assignment_as_equality"
+    },
+    {
+      "id": "VAR-1-M1",
+      "concept_id": "VAR-1",
+      "level": "medium",
+      "code": "a = 2\nb = a * 3\na = a + 1\nprint(a, b)",
+      "stem": "What is printed?",
+      "options": [
+        "3 9",
+        "2 3",
+        "3 6",
+        "2 6"
+      ],
+      "answer_index": 2,
+      "explanation": "a becomes 3. b was computed earlier as 2 * 3 = 6 and does not change.",
+      "mistake_type": "stale_value_assumed"
+    },
+    {
+      "id": "VAR-1-M2",
+      "concept_id": "VAR-1",
+      "level": "medium",
+      "code": null,
+      "stem": "Which statement swaps the values of p and q using only these two variables?",
+      "options": [
+        "p = q and q = p",
+        "swap(p, q)",
+        "p = q; q = p",
+        "p, q = q, p"
+      ],
+      "answer_index": 3,
+      "explanation": "Tuple assignment evaluates the right side first, so both old values are taken before either name changes. Writing p = q first overwrites p, so its original value is lost.",
+      "mistake_type": "swapped_order"
+    },
+    {
+      "id": "VAR-1-H1",
+      "concept_id": "VAR-1",
+      "level": "hard",
+      "code": "count = 0\ncount += 2\ncount *= 3\ncount -= 1\nprint(count)",
+      "stem": "What is printed?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "0"
+      ],
+      "answer_index": 0,
+      "explanation": "0 + 2 = 2, then 2 * 3 = 6, then 6 - 1 = 5.",
+      "mistake_type": "stale_value_assumed"
+    },
+    {
+      "id": "VAR-1-H2",
+      "concept_id": "VAR-1",
+      "level": "hard",
+      "code": "items = [1, 2]\nbackup = items\nbackup.append(3)\nprint(len(items))",
+      "stem": "What is printed?",
+      "options": [
+        "2",
+        "3",
+        "Error",
+        "1"
+      ],
+      "answer_index": 1,
+      "explanation": "backup and items refer to the same list object, so appending through backup also changes items.",
+      "mistake_type": "shared_reference_assumed"
+    },
+    {
+      "id": "VAR-2-E1",
+      "concept_id": "VAR-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What is the type of 7.0 in Python?",
+      "options": [
+        "bool",
+        "int",
+        "float",
+        "str"
+      ],
+      "answer_index": 2,
+      "explanation": "A number with a decimal point is a float.",
+      "mistake_type": "int_float_confusion"
+    },
+    {
+      "id": "VAR-2-E2",
+      "concept_id": "VAR-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What does 10 % 3 evaluate to?",
+      "options": [
+        "3.33",
+        "0",
+        "3",
+        "1"
+      ],
+      "answer_index": 3,
+      "explanation": "% gives the remainder: 10 = 3 x 3 + 1.",
+      "mistake_type": "modulo_as_division"
+    },
+    {
+      "id": "VAR-2-M1",
+      "concept_id": "VAR-2",
+      "level": "medium",
+      "code": null,
+      "stem": "What is the result of 7 // 2?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "3.5"
+      ],
+      "answer_index": 0,
+      "explanation": "// is floor division. It drops the fractional part, giving 3.",
+      "mistake_type": "integer_division_misread"
+    },
+    {
+      "id": "VAR-2-M2",
+      "concept_id": "VAR-2",
+      "level": "medium",
+      "code": "print(\"5\" + \"5\")",
+      "stem": "What is printed?",
+      "options": [
+        "10",
+        "55",
+        "Error",
+        "5 5"
+      ],
+      "answer_index": 1,
+      "explanation": "+ joins two strings end to end, giving 55. The values are not added numerically.",
+      "mistake_type": "string_number_concat"
+    },
+    {
+      "id": "VAR-2-H1",
+      "concept_id": "VAR-2",
+      "level": "hard",
+      "code": "print(2 ** 3 ** 2)",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "64",
+        "512",
+        "18"
+      ],
+      "answer_index": 2,
+      "explanation": "** is right-associative, so 3 ** 2 = 9 is computed first, then 2 ** 9 = 512.",
+      "mistake_type": "operator_precedence"
+    },
+    {
+      "id": "VAR-2-H2",
+      "concept_id": "VAR-2",
+      "level": "hard",
+      "code": "print(int(\"3\") + float(\"2.5\"))",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "32.5",
+        "5",
+        "5.5"
+      ],
+      "answer_index": 3,
+      "explanation": "int('3') is 3 and float('2.5') is 2.5. Adding an int and a float gives a float, 5.5.",
+      "mistake_type": "int_float_confusion"
+    }
+  ]
+}

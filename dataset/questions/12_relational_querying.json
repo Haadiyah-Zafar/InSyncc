@@ -1,0 +1,199 @@
+{
+  "area_id": "A12",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "RQL-1-E1",
+      "concept_id": "RQL-1",
+      "level": "easy",
+      "code": null,
+      "stem": "Which query returns only the name column of the students table?",
+      "options": [
+        "SELECT name FROM students;",
+        "GET name FROM students;",
+        "SELECT * name;",
+        "FROM students SELECT name"
+      ],
+      "answer_index": 0,
+      "explanation": "SELECT lists the columns to return, and FROM names the table.",
+      "mistake_type": "select_wrong_columns"
+    },
+    {
+      "id": "RQL-1-E2",
+      "concept_id": "RQL-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What does WHERE do in a query?",
+      "options": [
+        "Sorts the rows",
+        "Keeps only the rows that meet a condition",
+        "Creates a new table",
+        "Joins two tables"
+      ],
+      "answer_index": 1,
+      "explanation": "WHERE filters rows. ORDER BY is the clause that sorts.",
+      "mistake_type": "where_as_sort"
+    },
+    {
+      "id": "RQL-1-M1",
+      "concept_id": "RQL-1",
+      "level": "medium",
+      "code": null,
+      "stem": "Which query returns the students whose age is over 20?",
+      "options": [
+        "SELECT * FROM students HAVING age > 20 WHERE;",
+        "SELECT * students age 20",
+        "SELECT * FROM students WHERE age > 20;",
+        "SELECT age > 20 FROM students;"
+      ],
+      "answer_index": 2,
+      "explanation": "WHERE filters rows by the condition. SELECT age > 20 returns a computed column, not filtered rows.",
+      "mistake_type": "select_wrong_columns"
+    },
+    {
+      "id": "RQL-1-M2",
+      "concept_id": "RQL-1",
+      "level": "medium",
+      "code": null,
+      "stem": "What does joining the orders and customers tables with no join condition produce?",
+      "options": [
+        "An error in every database",
+        "One row",
+        "Only the matching rows",
+        "Every combination of an order row with a customer row"
+      ],
+      "answer_index": 3,
+      "explanation": "Without a condition, every row pairs with every row (a cross join). A join condition such as orders.customer_id = customers.id is needed.",
+      "mistake_type": "join_condition_missing"
+    },
+    {
+      "id": "RQL-1-H1",
+      "concept_id": "RQL-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which query counts the orders for each customer?",
+      "options": [
+        "SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id;",
+        "SELECT customer_id FROM orders WHERE COUNT(*);",
+        "SELECT * FROM orders GROUP customer",
+        "SELECT COUNT(*) FROM orders;"
+      ],
+      "answer_index": 0,
+      "explanation": "GROUP BY makes one result row per customer, and COUNT(*) counts the rows in each group. Without GROUP BY, COUNT(*) gives one total for the whole table.",
+      "mistake_type": "where_applied_to_group"
+    },
+    {
+      "id": "RQL-1-H2",
+      "concept_id": "RQL-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which join keeps every student, even students with no enrolment row?",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN from students to enrolments",
+        "CROSS JOIN only",
+        "UNION"
+      ],
+      "answer_index": 1,
+      "explanation": "A left join keeps all rows from the left table. Students without a match get empty values for the enrolment columns.",
+      "mistake_type": "join_type_confusion"
+    },
+    {
+      "id": "RQL-2-E1",
+      "concept_id": "RQL-2",
+      "level": "easy",
+      "code": null,
+      "stem": "In simple terms, what is normalization?",
+      "options": [
+        "Deleting primary keys",
+        "Making the database bigger",
+        "Organising data to reduce unnecessary repetition",
+        "Encrypting every table"
+      ],
+      "answer_index": 2,
+      "explanation": "Normalization arranges data so that each fact is stored in one sensible place.",
+      "mistake_type": "redundant_column_copies"
+    },
+    {
+      "id": "RQL-2-E2",
+      "concept_id": "RQL-2",
+      "level": "easy",
+      "code": null,
+      "stem": "A customer's address is copied into every order row. What is the risk?",
+      "options": [
+        "Storage becomes faster",
+        "Only the table looks untidy",
+        "No risk",
+        "An update can be missed, leaving copies that disagree"
+      ],
+      "answer_index": 3,
+      "explanation": "If the address changes, every copy must be updated. Any copy that is missed becomes wrong.",
+      "mistake_type": "redundant_column_copies"
+    },
+    {
+      "id": "RQL-2-M1",
+      "concept_id": "RQL-2",
+      "level": "medium",
+      "code": null,
+      "stem": "A table has columns (order_id, product, product_price). product_price depends on product, not on order_id. What should be done?",
+      "options": [
+        "Move product and product_price into a separate product table",
+        "Add another order_id column",
+        "Delete product_price",
+        "Nothing"
+      ],
+      "answer_index": 0,
+      "explanation": "The price belongs to the product. Storing it in a product table means it is recorded once.",
+      "mistake_type": "missing_key_dependency"
+    },
+    {
+      "id": "RQL-2-M2",
+      "concept_id": "RQL-2",
+      "level": "medium",
+      "code": null,
+      "stem": "Splitting every single column into its own table is an example of what?",
+      "options": [
+        "Good normalization",
+        "Over-normalization that adds complexity without a clear benefit",
+        "Indexing",
+        "Backup"
+      ],
+      "answer_index": 1,
+      "explanation": "Normalization should follow real dependencies. Splitting everything makes queries harder without removing real repetition.",
+      "mistake_type": "over_normalizing"
+    },
+    {
+      "id": "RQL-2-H1",
+      "concept_id": "RQL-2",
+      "level": "hard",
+      "code": null,
+      "stem": "A table has the key (student_id, course_id) and a column course_title that depends only on course_id. What is the issue?",
+      "options": [
+        "The key is too long",
+        "course_title must be a key",
+        "A partial dependency: course_title should move to a course table",
+        "Nothing is wrong"
+      ],
+      "answer_index": 2,
+      "explanation": "Part of the key (course_id) determines course_title, so the title repeats for every student on that course.",
+      "mistake_type": "missing_key_dependency"
+    },
+    {
+      "id": "RQL-2-H2",
+      "concept_id": "RQL-2",
+      "level": "hard",
+      "code": null,
+      "stem": "In a table, student_id determines class_id, and class_id determines class_room. Which description fits?",
+      "options": [
+        "student_id determines class_room directly",
+        "There is no dependency",
+        "All columns depend on the whole table",
+        "A transitive dependency: class_room depends on class_id, not directly on student_id"
+      ],
+      "answer_index": 3,
+      "explanation": "The room is found through the class, so it should move to a class table.",
+      "mistake_type": "missing_key_dependency"
+    }
+  ]
+}

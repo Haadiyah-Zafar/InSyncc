@@ -1,0 +1,199 @@
+{
+  "area_id": "A10",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "ALGO-1-E1",
+      "concept_id": "ALGO-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What must be true of a list before binary search is used?",
+      "options": [
+        "It is sorted",
+        "It contains only strings",
+        "It is reversed",
+        "It is empty"
+      ],
+      "answer_index": 0,
+      "explanation": "Binary search halves the range by comparing with the middle item, which only works on sorted data.",
+      "mistake_type": "linear_vs_binary_precondition"
+    },
+    {
+      "id": "ALGO-1-E2",
+      "concept_id": "ALGO-1",
+      "level": "easy",
+      "code": null,
+      "stem": "How does linear search look at items?",
+      "options": [
+        "It jumps to the middle",
+        "One by one from the start",
+        "Only the last item",
+        "Random items only"
+      ],
+      "answer_index": 1,
+      "explanation": "Linear search checks each item in order until it finds the target or reaches the end.",
+      "mistake_type": "wrong_loop_bounds"
+    },
+    {
+      "id": "ALGO-1-M1",
+      "concept_id": "ALGO-1",
+      "level": "medium",
+      "code": null,
+      "stem": "Binary search for 3 is run on the list [1, 3, 2]. Why can the result be wrong?",
+      "options": [
+        "Binary search needs a dictionary",
+        "Binary search works on any list",
+        "The list is not sorted",
+        "3 is too large a value"
+      ],
+      "answer_index": 2,
+      "explanation": "The list must be sorted. [1, 3, 2] is not, so the halving steps can skip the target.",
+      "mistake_type": "linear_vs_binary_precondition"
+    },
+    {
+      "id": "ALGO-1-M2",
+      "concept_id": "ALGO-1",
+      "level": "medium",
+      "code": null,
+      "stem": "What does sorted(lst) return?",
+      "options": [
+        "Only the first item",
+        "An error",
+        "Sorts lst in place and returns None",
+        "A new sorted list, leaving lst unchanged"
+      ],
+      "answer_index": 3,
+      "explanation": "sorted() returns a new list. The list.sort() method sorts in place instead.",
+      "mistake_type": "sort_not_in_place_assumed"
+    },
+    {
+      "id": "ALGO-1-H1",
+      "concept_id": "ALGO-1",
+      "level": "hard",
+      "code": null,
+      "stem": "In bubble sort, the inner loop compares a[j] with a[j + 1]. Why does the inner range stop at len(a) - 2 rather than len(a) - 1?",
+      "options": [
+        "So that j + 1 never goes past the last index",
+        "To skip the first item",
+        "Because lists start at 1",
+        "There is no reason"
+      ],
+      "answer_index": 0,
+      "explanation": "The last valid index is len(a) - 1. If j reached len(a) - 1, then j + 1 would be out of range.",
+      "mistake_type": "wrong_loop_bounds"
+    },
+    {
+      "id": "ALGO-1-H2",
+      "concept_id": "ALGO-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Binary search runs on a sorted list of 16 items. About how many comparisons are needed in the worst case?",
+      "options": [
+        "8",
+        "4 (log2 of 16)",
+        "1",
+        "16"
+      ],
+      "answer_index": 1,
+      "explanation": "Each comparison halves the remaining range. 16 -> 8 -> 4 -> 2 -> 1 takes about log2(16) = 4 steps.",
+      "mistake_type": "wrong_loop_bounds"
+    },
+    {
+      "id": "ALGO-2-E1",
+      "concept_id": "ALGO-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What is the cost of reading a list item by its index?",
+      "options": [
+        "Quadratic, O(n^2)",
+        "Logarithmic, O(log n)",
+        "Constant, O(1)",
+        "Linear, O(n)"
+      ],
+      "answer_index": 2,
+      "explanation": "Indexing takes about the same time whatever the list length.",
+      "mistake_type": "constant_vs_linear_confused"
+    },
+    {
+      "id": "ALGO-2-E2",
+      "concept_id": "ALGO-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What is the worst-case cost of searching an unsorted list for one value?",
+      "options": [
+        "O(log n)",
+        "O(n^2) always",
+        "O(1)",
+        "O(n)"
+      ],
+      "answer_index": 3,
+      "explanation": "In the worst case every item is checked once, so the cost grows linearly with n.",
+      "mistake_type": "constant_vs_linear_confused"
+    },
+    {
+      "id": "ALGO-2-M1",
+      "concept_id": "ALGO-2",
+      "level": "medium",
+      "code": null,
+      "stem": "Two nested loops each run n times. What is the approximate total work?",
+      "options": [
+        "O(n^2)",
+        "O(log n)",
+        "O(1)",
+        "O(n)"
+      ],
+      "answer_index": 0,
+      "explanation": "The inner loop runs n times for each of the n outer steps, giving n x n = n^2.",
+      "mistake_type": "nested_loop_underestimated"
+    },
+    {
+      "id": "ALGO-2-M2",
+      "concept_id": "ALGO-2",
+      "level": "medium",
+      "code": null,
+      "stem": "A function loops once over a list of 1000 numbers, then once over a list of 10 numbers. How should its cost be described?",
+      "options": [
+        "Quadratic",
+        "Linear in the total input size (1000 + 10)",
+        "Only 10 steps",
+        "Constant regardless of input"
+      ],
+      "answer_index": 1,
+      "explanation": "Both loops are linear. Their costs add to a total that grows with the input size.",
+      "mistake_type": "ignoring_input_size"
+    },
+    {
+      "id": "ALGO-2-H1",
+      "concept_id": "ALGO-2",
+      "level": "hard",
+      "code": null,
+      "stem": "A loop starts at i = 1 and doubles i each time until i reaches n. Roughly how many iterations is that?",
+      "options": [
+        "sqrt(n)",
+        "n",
+        "log2(n)",
+        "n / 2"
+      ],
+      "answer_index": 2,
+      "explanation": "Doubling from 1 reaches n after about log2(n) steps.",
+      "mistake_type": "ignoring_input_size"
+    },
+    {
+      "id": "ALGO-2-H2",
+      "concept_id": "ALGO-2",
+      "level": "hard",
+      "code": null,
+      "stem": "A program checks membership of many values against a large collection. Which choice is most efficient on average?",
+      "options": [
+        "A nested loop for each check",
+        "Repeated string concatenation",
+        "Repeated searches through a list",
+        "A set, using membership tests"
+      ],
+      "answer_index": 3,
+      "explanation": "Set membership is about constant time on average, while list membership grows with the list length.",
+      "mistake_type": "nested_loop_underestimated"
+    }
+  ]
+}

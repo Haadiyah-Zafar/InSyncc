@@ -1,0 +1,199 @@
+{
+  "area_id": "A07",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "FUNC-1-E1",
+      "concept_id": "FUNC-1",
+      "level": "easy",
+      "code": "def add(a, b):\n    return a + b\n\nprint(add(2, 3))",
+      "stem": "What is printed?",
+      "options": [
+        "5",
+        "None",
+        "23",
+        "Error"
+      ],
+      "answer_index": 0,
+      "explanation": "add returns 2 + 3 = 5, and print shows the returned value.",
+      "mistake_type": "argument_vs_parameter_confusion"
+    },
+    {
+      "id": "FUNC-1-E2",
+      "concept_id": "FUNC-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What does a function return if it has no return statement?",
+      "options": [
+        "0",
+        "None",
+        "The last value computed",
+        "An error"
+      ],
+      "answer_index": 1,
+      "explanation": "A function without return gives back None.",
+      "mistake_type": "return_missing_none"
+    },
+    {
+      "id": "FUNC-1-M1",
+      "concept_id": "FUNC-1",
+      "level": "medium",
+      "code": "def double(x):\n    print(x * 2)\n\ny = double(4)\nprint(y)",
+      "stem": "What is printed, in order?",
+      "options": [
+        "Error",
+        "8 then 8",
+        "8 then None",
+        "8 only"
+      ],
+      "answer_index": 2,
+      "explanation": "double prints 8 but returns nothing. y is None, so None is printed second.",
+      "mistake_type": "print_instead_of_return"
+    },
+    {
+      "id": "FUNC-1-M2",
+      "concept_id": "FUNC-1",
+      "level": "medium",
+      "code": "def greet(name):\n    return 'Hi ' + name\n\ngreet('Ali')",
+      "stem": "In this definition and call, what is 'name'?",
+      "options": [
+        "The function name",
+        "A keyword",
+        "The argument 'Ali'",
+        "The parameter"
+      ],
+      "answer_index": 3,
+      "explanation": "name is the parameter in the definition. 'Ali' is the argument passed in the call.",
+      "mistake_type": "argument_vs_parameter_confusion"
+    },
+    {
+      "id": "FUNC-1-H1",
+      "concept_id": "FUNC-1",
+      "level": "hard",
+      "code": "def add_item(item, bag=[]):\n    bag.append(item)\n    return bag\n\nadd_item(1)\nprint(add_item(2))",
+      "stem": "What is printed?",
+      "options": [
+        "[1, 2]",
+        "[1]",
+        "Error",
+        "[2]"
+      ],
+      "answer_index": 0,
+      "explanation": "The default list is created once and shared between calls, so the first call's item is still there.",
+      "mistake_type": "mutable_default_arg"
+    },
+    {
+      "id": "FUNC-1-H2",
+      "concept_id": "FUNC-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which definition correctly returns two values?",
+      "options": [
+        "def f(): return 1 2",
+        "def f(): return 1, 2",
+        "def f(): return [1 2]",
+        "def f(): print(1, 2)"
+      ],
+      "answer_index": 1,
+      "explanation": "return 1, 2 returns a tuple of two values. 'return 1 2' is a syntax error, and print does not return anything.",
+      "mistake_type": "print_instead_of_return"
+    },
+    {
+      "id": "FUNC-2-E1",
+      "concept_id": "FUNC-2",
+      "level": "easy",
+      "code": null,
+      "stem": "Which structure is a better decomposition for a program that reads, checks and saves marks?",
+      "options": [
+        "Global variables only",
+        "One function that does everything",
+        "Separate functions for reading, checking and saving",
+        "One long line of code"
+      ],
+      "answer_index": 2,
+      "explanation": "One responsibility per function makes each part easier to test and change.",
+      "mistake_type": "function_too_broad"
+    },
+    {
+      "id": "FUNC-2-E2",
+      "concept_id": "FUNC-2",
+      "level": "easy",
+      "code": null,
+      "stem": "Why should a function avoid depending on a global variable?",
+      "options": [
+        "Functions cannot run",
+        "Globals slow down printing",
+        "Globals cannot be read",
+        "Its behaviour then depends on hidden outside state"
+      ],
+      "answer_index": 3,
+      "explanation": "Hidden state makes the same call give different results at different times.",
+      "mistake_type": "global_state_dependency"
+    },
+    {
+      "id": "FUNC-2-M1",
+      "concept_id": "FUNC-2",
+      "level": "medium",
+      "code": null,
+      "stem": "The same tax calculation is copied into two different functions. What is the main risk?",
+      "options": [
+        "The copies can drift apart when one is changed",
+        "There is no risk",
+        "There are too few functions",
+        "Python cannot compare the two copies"
+      ],
+      "answer_index": 0,
+      "explanation": "A fix made in one copy may be missed in the other.",
+      "mistake_type": "duplicate_logic"
+    },
+    {
+      "id": "FUNC-2-M2",
+      "concept_id": "FUNC-2",
+      "level": "medium",
+      "code": null,
+      "stem": "Which function is pure?",
+      "options": [
+        "Reads a global config value on each call",
+        "Returns a result computed only from its inputs",
+        "Writes to a file on each call",
+        "Increases a global counter"
+      ],
+      "answer_index": 1,
+      "explanation": "A pure function depends only on its inputs and does not change outside state.",
+      "mistake_type": "global_state_dependency"
+    },
+    {
+      "id": "FUNC-2-H1",
+      "concept_id": "FUNC-2",
+      "level": "hard",
+      "code": null,
+      "stem": "One function validates input, saves to the database, sends an email and prints a report. What is the best refactor?",
+      "options": [
+        "Delete the validation step",
+        "Leave it as it is",
+        "Split it into one function per responsibility, then call them in order",
+        "Add a global flag to control the steps"
+      ],
+      "answer_index": 2,
+      "explanation": "Each step becomes testable on its own, and the top-level function reads as a sequence of named steps.",
+      "mistake_type": "function_too_broad"
+    },
+    {
+      "id": "FUNC-2-H2",
+      "concept_id": "FUNC-2",
+      "level": "hard",
+      "code": null,
+      "stem": "Two loops in different functions are nearly identical, differing only in one threshold. Which change removes the duplication best?",
+      "options": [
+        "Add a comment to each loop",
+        "Store the threshold in a global variable",
+        "Copy the loop a third time",
+        "Extract one function that takes the threshold as a parameter"
+      ],
+      "answer_index": 3,
+      "explanation": "A parameter captures the one difference, so the shared logic lives in a single place.",
+      "mistake_type": "duplicate_logic"
+    }
+  ]
+}

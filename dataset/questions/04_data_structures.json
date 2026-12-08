@@ -1,0 +1,199 @@
+{
+  "area_id": "A04",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "DS-1-E1",
+      "concept_id": "DS-1",
+      "level": "easy",
+      "code": "nums = [4, 8, 15]\nprint(nums[0])",
+      "stem": "What is printed?",
+      "options": [
+        "4",
+        "8",
+        "15",
+        "0"
+      ],
+      "answer_index": 0,
+      "explanation": "Indexing starts at 0, so nums[0] is the first item, 4.",
+      "mistake_type": "zero_vs_one_indexing"
+    },
+    {
+      "id": "DS-1-E2",
+      "concept_id": "DS-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What is len([1, 2, 3, 4])?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "Error"
+      ],
+      "answer_index": 1,
+      "explanation": "len counts the items, which is 4. The last index is 3.",
+      "mistake_type": "length_vs_last_index"
+    },
+    {
+      "id": "DS-1-M1",
+      "concept_id": "DS-1",
+      "level": "medium",
+      "code": "nums = [1, 2, 3]\nprint(nums[3])",
+      "stem": "What happens?",
+      "options": [
+        "Prints 3",
+        "Prints None",
+        "Raises IndexError",
+        "Prints 0"
+      ],
+      "answer_index": 2,
+      "explanation": "The valid indexes are 0, 1 and 2. Index 3 is out of range.",
+      "mistake_type": "index_out_of_range"
+    },
+    {
+      "id": "DS-1-M2",
+      "concept_id": "DS-1",
+      "level": "medium",
+      "code": "a = [1, 2]\nb = a\nb.append(9)\nprint(a)",
+      "stem": "What is printed?",
+      "options": [
+        "[9]",
+        "Error",
+        "[1, 2]",
+        "[1, 2, 9]"
+      ],
+      "answer_index": 3,
+      "explanation": "a and b refer to the same list, so appending through b changes a.",
+      "mistake_type": "mutable_list_shared"
+    },
+    {
+      "id": "DS-1-H1",
+      "concept_id": "DS-1",
+      "level": "hard",
+      "code": "grid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)",
+      "stem": "What is printed?",
+      "options": [
+        "[[1, 0], [1, 0]]",
+        "[[1, 1], [0, 0]]",
+        "[[0, 0], [1, 0]]",
+        "[[1, 0], [0, 0]]"
+      ],
+      "answer_index": 0,
+      "explanation": "[0] * 2 repeats one inner list twice. Both rows are the same object, so changing one changes both.",
+      "mistake_type": "mutable_list_shared"
+    },
+    {
+      "id": "DS-1-H2",
+      "concept_id": "DS-1",
+      "level": "hard",
+      "code": "s = [5, 6, 7]\nprint(s[-1], s[1:])",
+      "stem": "What is printed?",
+      "options": [
+        "5 [6, 7]",
+        "7 [6, 7]",
+        "7 [5, 6]",
+        "7 [7]"
+      ],
+      "answer_index": 1,
+      "explanation": "s[-1] is the last item, 7. s[1:] is everything from index 1 onward, [6, 7].",
+      "mistake_type": "length_vs_last_index"
+    },
+    {
+      "id": "DS-2-E1",
+      "concept_id": "DS-2",
+      "level": "easy",
+      "code": "ages = {'ana': 20}\nprint(ages['ana'])",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "ana",
+        "20",
+        "{'ana': 20}"
+      ],
+      "answer_index": 2,
+      "explanation": "The key 'ana' maps to the value 20, which is printed.",
+      "mistake_type": "key_value_swap"
+    },
+    {
+      "id": "DS-2-E2",
+      "concept_id": "DS-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What happens when you use d[key] and the key is not in d?",
+      "options": [
+        "It returns 0",
+        "It adds the key",
+        "It returns None",
+        "A KeyError is raised"
+      ],
+      "answer_index": 3,
+      "explanation": "Square-bracket lookup raises KeyError for a missing key. get() is the safe alternative.",
+      "mistake_type": "key_error_missing_key"
+    },
+    {
+      "id": "DS-2-M1",
+      "concept_id": "DS-2",
+      "level": "medium",
+      "code": "d = {}\nd['x'] = 1\nd['x'] = 2\nprint(d)",
+      "stem": "What is printed?",
+      "options": [
+        "{'x': 2}",
+        "{'x': [1, 2]}",
+        "Error",
+        "{'x': 1}"
+      ],
+      "answer_index": 0,
+      "explanation": "Assigning to an existing key replaces its value. The dictionary holds one value per key.",
+      "mistake_type": "overwrite_unnoticed"
+    },
+    {
+      "id": "DS-2-M2",
+      "concept_id": "DS-2",
+      "level": "medium",
+      "code": null,
+      "stem": "Which of these cannot be a dictionary key?",
+      "options": [
+        "A tuple of numbers",
+        "A list",
+        "An integer",
+        "A string"
+      ],
+      "answer_index": 1,
+      "explanation": "Lists are mutable and unhashable, so they cannot be keys. Tuples of immutable items can.",
+      "mistake_type": "unhashable_key"
+    },
+    {
+      "id": "DS-2-H1",
+      "concept_id": "DS-2",
+      "level": "hard",
+      "code": "d = {'a': 1}\nprint(d.get('b', 0) + d['a'])",
+      "stem": "What is printed?",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "Error"
+      ],
+      "answer_index": 2,
+      "explanation": "get('b', 0) returns the default 0 because 'b' is missing. 0 + d['a'] = 1.",
+      "mistake_type": "get_default_misread"
+    },
+    {
+      "id": "DS-2-H2",
+      "concept_id": "DS-2",
+      "level": "hard",
+      "code": null,
+      "stem": "In current Python, what is true about the order of keys in a dictionary?",
+      "options": [
+        "Keys are always sorted",
+        "The order changes randomly each run",
+        "Only integer keys keep their order",
+        "Insertion order is kept"
+      ],
+      "answer_index": 3,
+      "explanation": "Dictionaries keep insertion order. They are not sorted automatically.",
+      "mistake_type": "dict_order_assumed"
+    }
+  ]
+}

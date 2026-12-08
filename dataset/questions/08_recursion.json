@@ -1,0 +1,199 @@
+{
+  "area_id": "A08",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "REC-1-E1",
+      "concept_id": "REC-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What is the base case of a factorial function?",
+      "options": [
+        "n is 0 or 1, and the result is 1",
+        "n is 2",
+        "There is no base case",
+        "n is greater than 100"
+      ],
+      "answer_index": 0,
+      "explanation": "0! and 1! are both 1, so the recursion stops there.",
+      "mistake_type": "wrong_base_case"
+    },
+    {
+      "id": "REC-1-E2",
+      "concept_id": "REC-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What goes wrong if a recursive function has no base case?",
+      "options": [
+        "It returns 0",
+        "It keeps calling itself until the call stack overflows",
+        "It runs only once",
+        "Python ignores the recursion"
+      ],
+      "answer_index": 1,
+      "explanation": "Without a stopping condition the calls never end, and Python raises RecursionError.",
+      "mistake_type": "missing_base_case"
+    },
+    {
+      "id": "REC-1-M1",
+      "concept_id": "REC-1",
+      "level": "medium",
+      "code": "def f(n):\n    if n == 0:\n        return 0\n    return f(n + 1)",
+      "stem": "What happens when f(3) is called?",
+      "options": [
+        "It returns 0",
+        "It returns 3",
+        "It eventually raises RecursionError",
+        "It returns None"
+      ],
+      "answer_index": 2,
+      "explanation": "n goes 3, 4, 5 and so on, never reaching 0. The base case is unreachable.",
+      "mistake_type": "base_case_unreachable"
+    },
+    {
+      "id": "REC-1-M2",
+      "concept_id": "REC-1",
+      "level": "medium",
+      "code": null,
+      "stem": "Which base case is correct for summing a list recursively?",
+      "options": [
+        "If the list has one item, return nothing",
+        "No base case is needed",
+        "If the list is empty, return 1",
+        "If the list is empty, return 0"
+      ],
+      "answer_index": 3,
+      "explanation": "The sum of an empty list is 0, which is the correct stopping value for addition.",
+      "mistake_type": "wrong_base_case"
+    },
+    {
+      "id": "REC-1-H1",
+      "concept_id": "REC-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which base case prevents endless recursion in a binary search over indexes low to high?",
+      "options": [
+        "If low > high, return -1 (not found)",
+        "If low < high, return 0",
+        "If mid == 0 only",
+        "If high == 100"
+      ],
+      "answer_index": 0,
+      "explanation": "When the range is empty, low passes high. Stopping there ends the search, and the range shrinks on every call.",
+      "mistake_type": "wrong_base_case"
+    },
+    {
+      "id": "REC-1-H2",
+      "concept_id": "REC-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which set of base cases is complete for fib(n) = fib(n-1) + fib(n-2)?",
+      "options": [
+        "Only fib(1) = 1",
+        "fib(0) = 0 and fib(1) = 1",
+        "No base cases are needed",
+        "Only fib(0) = 0"
+      ],
+      "answer_index": 1,
+      "explanation": "The recursive step needs both previous values. Without both base cases, the recursion reaches a value it cannot compute.",
+      "mistake_type": "missing_base_case"
+    },
+    {
+      "id": "REC-2-E1",
+      "concept_id": "REC-2",
+      "level": "easy",
+      "code": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\n\nprint(f(3))",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "3",
+        "6",
+        "0"
+      ],
+      "answer_index": 2,
+      "explanation": "f(3) = 3 + f(2) = 3 + 2 + 1 + 0 = 6.",
+      "mistake_type": "wrong_combination_step"
+    },
+    {
+      "id": "REC-2-E2",
+      "concept_id": "REC-2",
+      "level": "easy",
+      "code": null,
+      "stem": "In a recursive step, what must happen to the input?",
+      "options": [
+        "It must stay the same",
+        "It must be a string",
+        "It must get bigger",
+        "It must move toward the base case"
+      ],
+      "answer_index": 3,
+      "explanation": "Each call must make progress toward the stopping condition.",
+      "mistake_type": "recursive_call_not_smaller"
+    },
+    {
+      "id": "REC-2-M1",
+      "concept_id": "REC-2",
+      "level": "medium",
+      "code": "def total(n):\n    if n == 0:\n        return 0\n    total(n - 1)\n    return n",
+      "stem": "This function should return 1 + 2 + ... + n, but it returns only n. What is the bug?",
+      "options": [
+        "The recursive result is computed but not used",
+        "The base case is wrong",
+        "The input is too large",
+        "There is no bug"
+      ],
+      "answer_index": 0,
+      "explanation": "total(n - 1) is called, but its result is thrown away. The return should add n to it.",
+      "mistake_type": "return_not_used"
+    },
+    {
+      "id": "REC-2-M2",
+      "concept_id": "REC-2",
+      "level": "medium",
+      "code": null,
+      "stem": "A recursive string reversal is rev(s) = rev(s[1:]) + ?. Which piece completes the recursive step?",
+      "options": [
+        "len(s)",
+        "s[0]",
+        "s[-1] only",
+        "s"
+      ],
+      "answer_index": 1,
+      "explanation": "rev('abc') = rev('bc') + 'a' = 'cba'. Adding the first character each time builds the reversed string.",
+      "mistake_type": "wrong_combination_step"
+    },
+    {
+      "id": "REC-2-H1",
+      "concept_id": "REC-2",
+      "level": "hard",
+      "code": null,
+      "stem": "power(b, e) calls power(b, e) again with the same exponent. What is wrong?",
+      "options": [
+        "The base case must be a list",
+        "Nothing is wrong",
+        "The call does not get smaller, so it never gets closer to the base case",
+        "There are too many arguments"
+      ],
+      "answer_index": 2,
+      "explanation": "A recursive call must reduce the problem, for example to power(b, e - 1).",
+      "mistake_type": "recursive_call_not_smaller"
+    },
+    {
+      "id": "REC-2-H2",
+      "concept_id": "REC-2",
+      "level": "hard",
+      "code": "def count(lst):\n    if not lst:\n        return 0\n    return count(lst[1:])",
+      "stem": "What does count([5, 6, 7]) return?",
+      "options": [
+        "2",
+        "7",
+        "3",
+        "0"
+      ],
+      "answer_index": 3,
+      "explanation": "The recursive step never adds 1 for the removed item, so every path returns the base case 0.",
+      "mistake_type": "wrong_combination_step"
+    }
+  ]
+}

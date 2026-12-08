@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "note": "Approved twelve-area Programming Fundamentals syllabus (P0-01 section 4): 12 areas x 2 concept units = 24 units. mistake_types are the approved misconception labels a concept may use; the list is drafted here and needs team review.",
+  "areas": [
+    {"id": "A01", "name": "Variables", "concepts": [
+      {"id": "VAR-1", "name": "Assignment and value updates", "description": "Assigning and reassigning values; how a name points to a value.", "mistake_types": ["assignment_as_equality", "stale_value_assumed", "shared_reference_assumed", "swapped_order"]},
+      {"id": "VAR-2", "name": "Basic types and operators", "description": "int, float, str, bool; arithmetic, modulo, floor division, precedence.", "mistake_types": ["int_float_confusion", "integer_division_misread", "modulo_as_division", "string_number_concat", "operator_precedence"]}
+    ]},
+    {"id": "A02", "name": "Loops", "concepts": [
+      {"id": "LOOP-1", "name": "Iteration and state updates", "description": "for loops over sequences; accumulators and loop variables.", "mistake_types": ["accumulator_not_updated", "loop_var_misread", "update_inside_wrong_place", "nested_loop_range_misread"]},
+      {"id": "LOOP-2", "name": "Termination and bounds", "description": "while loops, range bounds, off-by-one errors, loops that must stop.", "mistake_types": ["off_by_one_upper_bound", "infinite_loop_no_progress", "range_excludes_end_misread"]}
+    ]},
+    {"id": "A03", "name": "File handling", "concepts": [
+      {"id": "FILE-1", "name": "Reading and writing", "description": "read, readline, readlines, write; newline handling.", "mistake_types": ["forgot_close_or_with", "read_consumes_stream", "newline_not_stripped", "write_needs_string"]},
+      {"id": "FILE-2", "name": "Modes and resource handling", "description": "'r', 'w', 'a' modes; with-blocks; missing files.", "mistake_types": ["write_mode_truncates", "append_vs_write_confusion", "missing_file_unhandled"]}
+    ]},
+    {"id": "A04", "name": "Introductory data structures", "concepts": [
+      {"id": "DS-1", "name": "Lists and sequences", "description": "Indexing, slicing, length, mutability, shared references.", "mistake_types": ["zero_vs_one_indexing", "length_vs_last_index", "index_out_of_range", "mutable_list_shared"]},
+      {"id": "DS-2", "name": "Dictionaries and key-value lookup", "description": "Keys, values, lookup, missing keys, overwriting.", "mistake_types": ["key_error_missing_key", "key_value_swap", "overwrite_unnoticed", "unhashable_key", "dict_order_assumed", "get_default_misread"]}
+    ]},
+    {"id": "A05", "name": "Basic database concepts", "concepts": [
+      {"id": "DB-1", "name": "Tables, rows and keys", "description": "Tables as collections of rows; primary keys and row identity.", "mistake_types": ["row_column_confusion", "primary_key_not_unique", "table_as_single_value", "missing_key_identity"]},
+      {"id": "DB-2", "name": "Relationships and simple query concepts", "description": "One-to-many, many-to-many, link tables, simple filters and joins.", "mistake_types": ["one_to_many_as_one_to_one", "join_without_key", "relationship_direction_swapped", "query_filter_confusion"]}
+    ]},
+    {"id": "A06", "name": "Conditionals", "concepts": [
+      {"id": "COND-1", "name": "Boolean logic", "description": "and, or, not; comparisons; precedence of boolean operators.", "mistake_types": ["and_or_confusion", "negation_misread", "chained_comparison_misread"]},
+      {"id": "COND-2", "name": "Branch selection", "description": "if, elif, else; order of branches; boundary values.", "mistake_types": ["elif_order_error", "boundary_inclusive_error", "else_missing_fallthrough"]}
+    ]},
+    {"id": "A07", "name": "Functions and modularity", "concepts": [
+      {"id": "FUNC-1", "name": "Parameters and return values", "description": "Defining functions, arguments, return, default arguments.", "mistake_types": ["return_missing_none", "argument_vs_parameter_confusion", "mutable_default_arg", "print_instead_of_return"]},
+      {"id": "FUNC-2", "name": "Decomposition", "description": "Splitting work into functions; avoiding hidden state; removing duplication.", "mistake_types": ["function_too_broad", "global_state_dependency", "duplicate_logic"]}
+    ]},
+    {"id": "A08", "name": "Recursion", "concepts": [
+      {"id": "REC-1", "name": "Base case", "description": "Stopping conditions for recursive functions.", "mistake_types": ["missing_base_case", "wrong_base_case", "base_case_unreachable"]},
+      {"id": "REC-2", "name": "Recursive step", "description": "Making progress toward the base case; combining results.", "mistake_types": ["recursive_call_not_smaller", "return_not_used", "wrong_combination_step"]}
+    ]},
+    {"id": "A09", "name": "Object-oriented basics", "concepts": [
+      {"id": "OOP-1", "name": "Classes and objects", "description": "Class definitions, __init__, instance attributes.", "mistake_types": ["class_vs_instance_attribute", "forgot_self", "constructor_not_called"]},
+      {"id": "OOP-2", "name": "Methods and state", "description": "Methods that read and update object state; shared class attributes.", "mistake_types": ["method_not_updating_state", "shared_class_attribute_mutation", "method_call_without_parentheses"]}
+    ]},
+    {"id": "A10", "name": "Algorithms and efficiency", "concepts": [
+      {"id": "ALGO-1", "name": "Search and sort examples", "description": "Linear and binary search; sorting; preconditions; loop bounds.", "mistake_types": ["linear_vs_binary_precondition", "sort_not_in_place_assumed", "wrong_loop_bounds"]},
+      {"id": "ALGO-2", "name": "Basic complexity", "description": "Constant, linear, logarithmic and quadratic growth; nested loops.", "mistake_types": ["constant_vs_linear_confused", "nested_loop_underestimated", "ignoring_input_size"]}
+    ]},
+    {"id": "A11", "name": "Sets and mappings", "concepts": [
+      {"id": "SET-1", "name": "Membership and uniqueness", "description": "Sets, duplicates, membership tests, set operations.", "mistake_types": ["duplicates_kept_in_set", "set_order_assumed", "set_index_attempt"]},
+      {"id": "MAP-1", "name": "Key-value operations and choosing a representation", "description": "Insert, update, look up; choosing list, set or dictionary.", "mistake_types": ["dict_value_as_key", "overwrite_unnoticed", "get_vs_index_confusion"]}
+    ]},
+    {"id": "A12", "name": "Relational querying and design", "concepts": [
+      {"id": "RQL-1", "name": "Simple queries and joins", "description": "Read-only SELECT, WHERE, GROUP BY and joins, discussed conceptually.", "mistake_types": ["select_wrong_columns", "where_as_sort", "where_applied_to_group", "join_condition_missing", "join_type_confusion"]},
+      {"id": "RQL-2", "name": "Introductory normalization", "description": "Why repetition causes update problems; key dependencies; over-splitting.", "mistake_types": ["redundant_column_copies", "missing_key_dependency", "over_normalizing"]}
+    ]}
+  ]
+}

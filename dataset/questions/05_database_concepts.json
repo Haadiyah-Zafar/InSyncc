@@ -1,0 +1,199 @@
+{
+  "area_id": "A05",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "DB-1-E1",
+      "concept_id": "DB-1",
+      "level": "easy",
+      "code": null,
+      "stem": "In a table of students, what does one row usually represent?",
+      "options": [
+        "One student record",
+        "The table name",
+        "A whole database",
+        "One column"
+      ],
+      "answer_index": 0,
+      "explanation": "Each row is one record. Each column is one attribute of that record.",
+      "mistake_type": "row_column_confusion"
+    },
+    {
+      "id": "DB-1-E2",
+      "concept_id": "DB-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What is a primary key?",
+      "options": [
+        "Any column that repeats",
+        "A column that uniquely identifies each row",
+        "The first row of the table",
+        "A password for the table"
+      ],
+      "answer_index": 1,
+      "explanation": "A primary key has a unique value for every row, so each row can be found reliably.",
+      "mistake_type": "primary_key_not_unique"
+    },
+    {
+      "id": "DB-1-M1",
+      "concept_id": "DB-1",
+      "level": "medium",
+      "code": null,
+      "stem": "Which column is the best primary key for a students table?",
+      "options": [
+        "age",
+        "last_name",
+        "student_id",
+        "city"
+      ],
+      "answer_index": 2,
+      "explanation": "A student_id is designed to be unique. Names and ages can repeat.",
+      "mistake_type": "primary_key_not_unique"
+    },
+    {
+      "id": "DB-1-M2",
+      "concept_id": "DB-1",
+      "level": "medium",
+      "code": null,
+      "stem": "A phone column stores several numbers in one cell, separated by commas. What is the problem?",
+      "options": [
+        "Columns cannot store text",
+        "Tables cannot store phone numbers",
+        "Nothing is wrong",
+        "It breaks the rule of one value per cell"
+      ],
+      "answer_index": 3,
+      "explanation": "Storing a list inside one cell makes the value hard to search, check and update. Use a separate table or rows instead.",
+      "mistake_type": "table_as_single_value"
+    },
+    {
+      "id": "DB-1-H1",
+      "concept_id": "DB-1",
+      "level": "hard",
+      "code": null,
+      "stem": "One table stores student_name, course_name and teacher_name in each enrolment row. Which problem is most likely?",
+      "options": [
+        "The teacher's details are repeated in every row where they appear",
+        "Too few columns",
+        "No primary key is possible",
+        "Rows cannot hold text"
+      ],
+      "answer_index": 0,
+      "explanation": "Repeated teacher details can drift out of sync when one copy is changed. This is the update problem normalization addresses.",
+      "mistake_type": "table_as_single_value"
+    },
+    {
+      "id": "DB-1-H2",
+      "concept_id": "DB-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Why should each row have a key?",
+      "options": [
+        "To change the row colour",
+        "So each row can be found and referred to reliably",
+        "To make the table bigger",
+        "To avoid storing numbers"
+      ],
+      "answer_index": 1,
+      "explanation": "A key gives each row a stable identity, which other tables can refer to.",
+      "mistake_type": "missing_key_identity"
+    },
+    {
+      "id": "DB-2-E1",
+      "concept_id": "DB-2",
+      "level": "easy",
+      "code": null,
+      "stem": "One teacher teaches many classes. What kind of relationship is this?",
+      "options": [
+        "No relationship",
+        "One-to-one",
+        "One-to-many",
+        "Many-to-many only"
+      ],
+      "answer_index": 2,
+      "explanation": "One teacher is linked to many classes, so it is one-to-many.",
+      "mistake_type": "one_to_many_as_one_to_one"
+    },
+    {
+      "id": "DB-2-E2",
+      "concept_id": "DB-2",
+      "level": "easy",
+      "code": null,
+      "stem": "A query that returns only the rows matching a condition is called what?",
+      "options": [
+        "A primary key",
+        "A schema",
+        "A join",
+        "A filter (selection)"
+      ],
+      "answer_index": 3,
+      "explanation": "Filtering keeps the rows that satisfy a condition.",
+      "mistake_type": "query_filter_confusion"
+    },
+    {
+      "id": "DB-2-M1",
+      "concept_id": "DB-2",
+      "level": "medium",
+      "code": null,
+      "stem": "Students and courses have a many-to-many link. What is normally used to store it?",
+      "options": [
+        "A link table with student_id and course_id",
+        "Duplicate course rows in the students table",
+        "No link is needed",
+        "One column in the students table"
+      ],
+      "answer_index": 0,
+      "explanation": "A link table holds one row per student-course pair, and each row refers to both keys.",
+      "mistake_type": "one_to_many_as_one_to_one"
+    },
+    {
+      "id": "DB-2-M2",
+      "concept_id": "DB-2",
+      "level": "medium",
+      "code": null,
+      "stem": "What is needed to join class_member to student by student ID?",
+      "options": [
+        "A colour label",
+        "A matching key column in both tables",
+        "The same table name",
+        "The same number of rows"
+      ],
+      "answer_index": 1,
+      "explanation": "A join matches rows on a shared key column such as student_id.",
+      "mistake_type": "join_without_key"
+    },
+    {
+      "id": "DB-2-H1",
+      "concept_id": "DB-2",
+      "level": "hard",
+      "code": null,
+      "stem": "Each order row has a customer_id. Which describes the relationship correctly?",
+      "options": [
+        "The relationship has no direction",
+        "A customer has an order_id",
+        "Each order refers to one customer through customer_id",
+        "A customer contains a list of orders in one column"
+      ],
+      "answer_index": 2,
+      "explanation": "The order table holds the foreign key. Each order points to one customer, and one customer can have many orders.",
+      "mistake_type": "relationship_direction_swapped"
+    },
+    {
+      "id": "DB-2-H2",
+      "concept_id": "DB-2",
+      "level": "hard",
+      "code": null,
+      "stem": "Which statement describes the result of an inner join?",
+      "options": [
+        "Only rows from the first table",
+        "A copy of one table",
+        "All rows from both tables, always",
+        "Only rows where the join key matches in both tables"
+      ],
+      "answer_index": 3,
+      "explanation": "An inner join keeps pairs of rows whose key values match.",
+      "mistake_type": "join_without_key"
+    }
+  ]
+}

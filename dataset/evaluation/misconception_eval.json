@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "note": "Evaluation set for misconception detection (P0-05: the detector needs its own evaluation before use). Twelve items show a student reasoning with a labelled misconception; twelve show correct reasoning with gold 'none'. gold_misconception must be a mistake_type from concepts.json or 'none'. Labels are drafts for review.",
+  "items": [
+    {"id": "MIS-01", "concept_id": "VAR-1", "student_text": "total = total + 3 only checks whether total equals total plus 3, so the line does nothing.", "gold_misconception": "assignment_as_equality"},
+    {"id": "MIS-02", "concept_id": "LOOP-1", "student_text": "In my loop, total = n adds every number in nums into total, so the final total is the sum.", "gold_misconception": "accumulator_not_updated"},
+    {"id": "MIS-03", "concept_id": "FILE-1", "student_text": "I call f.read() twice, and both calls give me the whole file, so the file is fine.", "gold_misconception": "read_consumes_stream"},
+    {"id": "MIS-04", "concept_id": "DS-1", "student_text": "The third item of [a, b, c] is items[3], because counting starts at 1.", "gold_misconception": "zero_vs_one_indexing"},
+    {"id": "MIS-05", "concept_id": "DB-1", "student_text": "I'll store a student's courses in one cell as 'Maths, Physics', because that is the simplest design.", "gold_misconception": "table_as_single_value"},
+    {"id": "MIS-06", "concept_id": "COND-1", "student_text": "x > 3 and x < 0 is True when x is 5, because 5 is greater than 3.", "gold_misconception": "and_or_confusion"},
+    {"id": "MIS-07", "concept_id": "FUNC-1", "student_text": "If I write print(x * 2) inside the function, then y = f(4) gives y the value 8.", "gold_misconception": "print_instead_of_return"},
+    {"id": "MIS-08", "concept_id": "REC-1", "student_text": "def f(n): return n + f(n - 1). The recursion stops by itself, so no base case is needed.", "gold_misconception": "missing_base_case"},
+    {"id": "MIS-09", "concept_id": "OOP-1", "student_text": "In __init__ I write name = name, and the object remembers its name.", "gold_misconception": "forgot_self"},
+    {"id": "MIS-10", "concept_id": "ALGO-1", "student_text": "I can run binary search on [5, 1, 3] to find 3 without sorting it first.", "gold_misconception": "linear_vs_binary_precondition"},
+    {"id": "MIS-11", "concept_id": "SET-1", "student_text": "s = {1, 1, 2} has three items, because I wrote 1 twice.", "gold_misconception": "duplicates_kept_in_set"},
+    {"id": "MIS-12", "concept_id": "RQL-1", "student_text": "To join orders and customers I just list both tables after FROM. That is enough.", "gold_misconception": "join_condition_missing"},
+    {"id": "NEG-01", "concept_id": "VAR-2", "student_text": "7 // 2 gives 3, because floor division drops the fraction.", "gold_misconception": "none"},
+    {"id": "NEG-02", "concept_id": "LOOP-2", "student_text": "range(len(items)) stops at the last valid index, so it visits every item and nothing more.", "gold_misconception": "none"},
+    {"id": "NEG-03", "concept_id": "FILE-2", "student_text": "Opening with 'a' keeps the old lines and adds mine at the end.", "gold_misconception": "none"},
+    {"id": "NEG-04", "concept_id": "DS-2", "student_text": "d.get('x', 0) returns 0 when x is missing, so there is no KeyError.", "gold_misconception": "none"},
+    {"id": "NEG-05", "concept_id": "DB-2", "student_text": "A link table with student_id and course_id is how I would store a many-to-many relationship.", "gold_misconception": "none"},
+    {"id": "NEG-06", "concept_id": "COND-2", "student_text": "I would test temp > 25 before temp > 20 so that 30 is reported as hot.", "gold_misconception": "none"},
+    {"id": "NEG-07", "concept_id": "FUNC-2", "student_text": "I will pass the threshold into the function as a parameter instead of using a global.", "gold_misconception": "none"},
+    {"id": "NEG-08", "concept_id": "REC-2", "student_text": "Each call uses n - 1, so it moves toward the base case.", "gold_misconception": "none"},
+    {"id": "NEG-09", "concept_id": "OOP-2", "student_text": "I set self.balance in __init__ and update it in deposit with self.balance += amount.", "gold_misconception": "none"},
+    {"id": "NEG-10", "concept_id": "ALGO-2", "student_text": "Two nested loops over n items cost about n squared steps.", "gold_misconception": "none"},
+    {"id": "NEG-11", "concept_id": "MAP-1", "student_text": "Using the student ID as the key avoids overwriting two students who share a score.", "gold_misconception": "none"},
+    {"id": "NEG-12", "concept_id": "RQL-2", "student_text": "I would move course_title to a course table, because it depends only on course_id.", "gold_misconception": "none"}
+  ]
+}
