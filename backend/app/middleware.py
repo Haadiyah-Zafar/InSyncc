@@ -56,9 +56,9 @@ class RequestContextMiddleware:
                 raise RuntimeError(
                     "Response interrupted; request_id=" + request_id
                 ) from None
-            await error_response(
-                500, "internal_error", "Internal server error.", request_id
-            )(scope, receive, correlated_send)
+            await error_response(500, "internal_error", "Internal server error.")(
+                scope, receive, correlated_send
+            )
         finally:
             logger.info(
                 "request_complete request_id=%s status=%s duration_ms=%.2f",

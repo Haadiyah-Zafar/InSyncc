@@ -66,8 +66,9 @@ def test_docs_exposure(environment, expected):
 def test_unknown_route_and_wrong_method(client):
     response = client.get("/missing")
     assert response.status_code == 404
-    assert response.json()["error"]["code"] == "http_error"
-    assert response.json()["error"]["request_id"] == response.headers["x-request-id"]
+    # P0-09 C1: code and message only; the request ID is in the header.
+    assert response.json() == {"error": {"code": "not_found", "message": "Not Found"}}
+    assert response.headers["x-request-id"]
     response = client.post("/health")
     assert response.status_code == 405
     assert "GET" in response.headers["allow"]
@@ -100,11 +101,9 @@ def test_validation_and_malformed_json_do_not_echo_inputs(app, caplog):
         ]:
             response = client.post("/test-input", **arguments)
             assert response.status_code == 422
-            assert response.json()["error"]["code"] == "validation_error"
-            assert (
-                response.json()["error"]["request_id"]
-                == response.headers["x-request-id"]
-            )
+            assert response.json() == {
+                "error": {"code": "validation_error", "message": "Invalid request."}
+            }
             assert SECRET not in response.text
     assert SECRET not in caplog.text
 
@@ -123,11 +122,7 @@ def test_unhandled_failure_is_safe_and_correlated(app, caplog):
     assert response.status_code == 500
     assert response.headers["x-request-id"] == request_id
     assert response.json() == {
-        "error": {
-            "code": "internal_error",
-            "message": "Internal server error.",
-            "request_id": request_id,
-        }
+        "error": {"code": "internal_error", "message": "Internal server error."}
     }
     assert request_id in caplog.text
     assert SECRET not in response.text + caplog.text
