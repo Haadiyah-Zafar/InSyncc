@@ -3,6 +3,7 @@
 import pytest
 from app.llm.policy import (
     DEFAULT_ROUTES_FILE,
+    Gateway,
     Mode,
     Operation,
     RouteConfigurationError,
@@ -12,17 +13,21 @@ from app.llm.policy import (
 from llmsupport import registry_data
 from pydantic import ValidationError
 
-# P0-07 section 4.1 and 4.6: the nine working free models (5 Nov 2026).
-VERIFIED_POOL = {
-    "nvidia/nemotron-3.5-super-vl:free",
-    "liquid/lfm-2.5-2.6b:free",
-    "cohere/north-mini-code:free",
+# P0-07 section 10 (approved 8 Dec 2026): 6 OpenRouter + 5 Groq models.
+OPENROUTER_POOL = {
     "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "dots-studio/dots-3-note-preview:free",
-    "xingchen-agi/xing4.0-29b-a4b:free",
-    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3.5-super-vl:free",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "recursive/flint-v1.0:free",
+    "recursive/flint-v1.1:free",
+    "liquid/lfm-3-1.7b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+}
+GROQ_POOL = {
+    "llama-3.3-70b-versatile",
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "llama-3.1-8b-instant",
 }
 
 
@@ -35,27 +40,38 @@ def test_shipped_registry_matches_the_approved_decisions():
     assert policy.max_regenerations == 1
     assert policy.deadline_s(Mode.INTERACTIVE) == 45
     assert policy.deadline_s(Mode.BACKGROUND) == 300
-    # The verified pool only; the busy Gemma models are not configured.
-    assert {route.model for route in registry.routes} == VERIFIED_POOL
-    assert all(route.model.endswith(":free") for route in registry.routes)
-    assert all(not route.allow_provider_fallbacks for route in registry.routes)
-    # The 10-model minimum is not met and is reported, not hidden.
-    assert registry.pool_shortfall == 1
+    by_gateway = {
+        gateway: {route.model for route in registry.routes if route.gateway is gateway}
+        for gateway in Gateway
+    }
+    assert by_gateway == {Gateway.OPENROUTER: OPENROUTER_POOL, Gateway.GROQ: GROQ_POOL}
+    for route in registry.routes:
+        if route.gateway is Gateway.OPENROUTER:
+            assert route.model.endswith(":free")
+            assert route.quota_domain == "openrouter-free"
+            assert not route.allow_provider_fallbacks
+        else:
+            assert route.quota_domain == "groq-free"
+    # 11 distinct models meet the 10-15 requirement.
+    assert len(registry.routes) == 11
+    assert registry.pool_shortfall == 0
     assert set(registry.operations) == set(Operation)
     for operation in Operation:
-        assert len(registry.eligible(operation)) == 9
-    assert registry.eligible(Operation.DISCUSSION_HINT)[0].model == (
-        "cohere/north-mini-code:free"
-    )
-    assert registry.eligible(Operation.TUTOR_REPLY)[0].model == (
-        "nvidia/nemotron-3.5-super-vl:free"
+        ranked = registry.eligible(operation)
+        assert len(ranked) == 11
+        assert ranked[0].model == "llama-3.3-70b-versatile"
+        # The first three attempts reach both independent accounts.
+        assert {route.gateway for route in ranked[:3]} == set(Gateway)
+    assert registry.eligible(Operation.TUTOR_REPLY)[-1].model == (
+        "nvidia/nemotron-3.5-lightning:free"
     )
 
 
 def test_shipped_file_holds_no_secret():
     text = DEFAULT_ROUTES_FILE.read_text(encoding="utf-8")
-    assert "sk-or-" not in text
-    assert "api_key" not in text.lower().replace("openrouter_api_key", "")
+    assert "sk-or-" not in text and "gsk_" not in text
+    lowered = text.lower().replace("openrouter_api_key", "").replace("groq_api_key", "")
+    assert "api_key" not in lowered
 
 
 def broken(change) -> dict:
@@ -76,6 +92,8 @@ def broken(change) -> dict:
         lambda d: d["operations"]["quiz_draft"].update(
             exclude=["m1", "m2", "m3", "m4", "m5"]
         ),
+        lambda d: d["routes"][0].update(gateway="groq"),  # one domain, two gateways
+        lambda d: d["routes"][0].update(gateway="kimi"),
         lambda d: d["policy"].update(max_models_per_operation=0),
         lambda d: d["policy"].update(attempt_timeout_s=-1),
         lambda d: d["policy"].update(unknown_setting=1),

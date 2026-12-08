@@ -186,7 +186,55 @@ configured pool plus `liquid/lfm-3-1.7b` and `recursive/flint-v1.1`. If the 3 bu
 models recover, the pool reaches 8. That is still below 10, and no other free text
 model is listed.
 
-## Proposal for Anum (P0-07 S2, S3, and the 10-15 requirement)
+## Amendment implemented (P0-07 section 10, approved by Anum on 8 Dec 2026)
+
+Anum approved the proposal below, with option B. The approval was relayed in
+this session on 8 Dec 2026 and is recorded in P0-07 section 10. `AGENTS.md`, the
+context, review and schema documents now name the new embedding model and the
+second gateway.
+
+- **Groq gateway.**
+  - `GroqTransport` (`https://api.groq.com/openai/v1`, `max_completion_tokens`,
+    no OpenRouter-only fields) sits behind the existing `ChatTransport`.
+  - Groq's `json_validate_failed` 400 counts as invalid output, so the S9
+    regeneration applies.
+  - Groq's 498 (capacity) is transient.
+- **Routing by gateway.**
+  - Each route now has a `gateway`, and a quota domain cannot span two gateways.
+  - `LLMClient` takes one transport per gateway and skips routes of a gateway
+    with no key.
+  - A rejected key blocks only that gateway's account, and the request moves to
+    the other gateway. It is a configuration error only when every attempt was
+    rejected for credentials.
+- **Pool (S2a).** 11 distinct models with alternating ranks, Groq first, so one
+  request's 3 attempts normally reach both accounts:
+  - 6 OpenRouter: `nemotron-3-ultra`, `nemotron-3.5-super-vl`,
+    `nemotron-3-nano-omni`, `flint-v1.1`, `lfm-3-1.7b`, and
+    `nemotron-3.5-lightning` last;
+  - 5 Groq: `llama-3.3-70b-versatile`, `gpt-oss-120b`, `gpt-oss-20b`,
+    `qwen3.8-27b` (preview), `llama-3.1-8b-instant`.
+
+  The withdrawn models and the `cohere` preference are removed, and
+  `pool_shortfall` is 0.
+
+- **Embedding (S3a).** `nvidia/nemotron-3.5-embed-1b:free` (2048 dimensions) is
+  now `APPROVED_EMBEDDING_SPACE` and the `EMBEDDING_MODEL` default. The withdrawn
+  model and the 8b model are refused at startup.
+- **Configuration.**
+  - `GROQ_API_KEY` setting.
+  - `LLMServices` builds one transport per configured gateway, and embeddings
+    require OpenRouter.
+  - The smoke check runs each route on its own gateway and reports the routes of
+    a gateway with no key as not run.
+- **Checks after the amendment (8 Dec 2026):**
+  - `npm run test:backend`: **360 passed**, including 121 `tests/llm/` tests,
+    among them the new `test_llm_gateways.py`.
+  - lint and format: passed.
+  - `npm run llm:smoke` dry run: 6 OpenRouter routes ready; 5 Groq routes not
+    run (`GROQ_API_KEY` not set yet).
+  - The Groq live check is still to run.
+
+## Proposal for Anum (P0-07 S2, S3, and the 10-15 requirement), approved with option B
 
 1. **Text pool.**
    - Remove the 5 withdrawn models.
@@ -247,13 +295,12 @@ model is listed.
 
 ## Open
 
-- **The pool and the embedding model need a decision** (see "Proposal for Anum":
-  option A lowers the minimum, option B adds Groq). Only 3 of the 9
-  configured models still work (live check above), against the 10-15
-  requirement. The approved S3 embedding model has been withdrawn, so the 2048
-  vector space must be re-chosen and its dimension checked. No vectors are
-  stored yet, so nothing needs re-embedding.
-- The provisional numbers in `model_routes.toml` need review.
+- **Groq live check.** Set `GROQ_API_KEY` and run `npm run llm:smoke -- --confirm`.
+  Record each Groq model's result here and in #18. A Groq model counts as verified
+  only once it passes.
+- **Groq free-plan limits.** Confirm them in the signed-in Groq console.
+- The provisional numbers in `model_routes.toml` (cooldown, breaker, probe
+  interval and rank order) need review.
 - A peer review is needed.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -82,7 +82,7 @@ Class association is obtainable through topic; uploader attribution, file type/s
 | material_id | uuid | No | FK to LEARNING_MATERIAL |
 | chunk_index | integer | No | Chunk position in source |
 | chunk_text | text | No | Extracted chunk text |
-| embedding | vector(2048) | No | Retrieval vector. Approved 3 Nov 2026 for nvidia/nemotron-3-embed-1b:free; no vector index for the pilot. |
+| embedding | vector(2048) | No | Retrieval vector. Approved for nvidia/nemotron-3.5-embed-1b:free (8 Dec 2026, replacing nvidia/nemotron-3-embed-1b:free); no vector index for the pilot. |
 
 2048 is the approved stored-vector dimension for the pilot embedding model (see planning/decisions/P0-07-service-choices.md). Chunking (about 500 tokens, 50 overlap) and the no-index choice are approved. Model/version tracking and uniqueness of chunk position still require decisions in #9.
 

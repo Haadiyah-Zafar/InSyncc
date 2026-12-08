@@ -1,8 +1,9 @@
 """Embedding adapter, kept separate from text-generation failover (issue #18).
 
 Stored vectors belong to one embedding space: the approved model and dimension
-(P0-07 S3: ``nvidia/nemotron-3-embed-1b:free``, 2048, ``vector(2048)`` without an
-index). Equal dimensions do not make two models' spaces interchangeable, so:
+(P0-07 §10, S3a: ``nvidia/nemotron-3.5-embed-1b:free``, 2048, ``vector(2048)``
+without an index; it replaced the withdrawn ``nemotron-3-embed-1b`` on 8 Dec 2026).
+Equal dimensions do not make two models' spaces interchangeable, so:
 
 - configuring another model fails at construction (a model change needs an
   approved re-embedding migration and a new ``EmbeddingSpace``);
@@ -40,8 +41,8 @@ class EmbeddingSpace:
     dimension: int
 
 
-# P0-07 S3 (approved 3 Nov 2026). Changing this needs a migration of stored vectors.
-APPROVED_EMBEDDING_SPACE = EmbeddingSpace("nvidia/nemotron-3-embed-1b:free", 2048)
+# P0-07 §10 S3a (approved 8 Dec 2026). Changing it needs a migration of stored vectors.
+APPROVED_EMBEDDING_SPACE = EmbeddingSpace("nvidia/nemotron-3.5-embed-1b:free", 2048)
 
 
 @dataclass(frozen=True)

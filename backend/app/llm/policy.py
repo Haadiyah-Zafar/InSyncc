@@ -32,6 +32,13 @@ class Operation(StrEnum):
     DISCUSSION_HINT = "discussion_hint"
 
 
+class Gateway(StrEnum):
+    """Text-generation gateways (P0-07 S1 and §10). Each has its own account."""
+
+    OPENROUTER = "openrouter"
+    GROQ = "groq"
+
+
 class Mode(StrEnum):
     """Selects the total deadline (P0-07 S8a)."""
 
@@ -70,6 +77,7 @@ class Route(_Strict):
     model: str = Field(min_length=1)
     rank: int = Field(ge=1)
     quota_domain: str
+    gateway: Gateway = Gateway.OPENROUTER
     allow_provider_fallbacks: bool = False
 
 
@@ -94,9 +102,15 @@ class RouteRegistry(_Strict):
         ranks = [route.rank for route in self.routes]
         if len(set(ranks)) != len(ranks):
             raise ValueError("route ranks must be distinct")
+        domain_gateway: dict[str, Gateway] = {}
         for route in self.routes:
             if route.quota_domain not in self.quota_domains:
                 raise ValueError(f"route {route.model}: unknown quota domain")
+            # A quota domain is one account, so it cannot span two gateways.
+            if domain_gateway.setdefault(route.quota_domain, route.gateway) != (
+                route.gateway
+            ):
+                raise ValueError(f"quota domain {route.quota_domain}: mixed gateways")
         missing = set(Operation) - set(self.operations)
         if missing:
             raise ValueError(f"operations without routing: {sorted(missing)}")
