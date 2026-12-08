@@ -9,12 +9,13 @@ from fastapi.exceptions import RequestValidationError
 from redis.asyncio import Redis
 from starlette.exceptions import HTTPException
 
-from app.api import yjs_proof
+from app.api import me, yjs_proof
 from app.api.health import router
 from app.api.yjs_proof import CollaborationHub
+from app.auth.tokens import TokenVerifier
 from app.config import Settings, load_settings
 from app.db.session import Database, create_database_engine
-from app.errors import http_error, validation_error
+from app.errors import AppError, app_error, http_error, validation_error
 from app.llm import build_llm_services
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
@@ -42,6 +43,14 @@ def create_app(
     # contacted only when an agent first uses it. No key means LLM features are
     # unavailable, not that startup fails.
     llm = build_llm_services(settings)
+    # Supabase Auth (issue #21): tokens are verified locally; signing keys are
+    # fetched on first use and cached. Without a URL, signed-in endpoints answer
+    # 503 auth_unavailable.
+    auth = (
+        TokenVerifier(settings.supabase_url, jwt_secret=settings.supabase_jwt_secret)
+        if settings.supabase_url
+        else None
+    )
     collaboration = (
         CollaborationHub(store_path=collaboration_store)
         if collaboration_store is not None
@@ -73,6 +82,8 @@ def create_app(
             if database is not None:
                 database.dispose()
             await llm.aclose()
+            if auth is not None:
+                await auth.aclose()
 
     app = FastAPI(
         title="InSync API",
@@ -87,10 +98,13 @@ def create_app(
     app.state.collaboration = collaboration
     app.state.database = database
     app.state.llm = llm
+    app.state.auth = auth
     app.add_middleware(RequestContextMiddleware)
+    app.add_exception_handler(AppError, app_error)
     app.add_exception_handler(HTTPException, http_error)
     app.add_exception_handler(RequestValidationError, validation_error)
     app.include_router(router)
+    app.include_router(me.router)
     if settings.environment == "development":
         # The #20 proof endpoints are development-only and are never mounted in test or production.
         app.include_router(yjs_proof.router)

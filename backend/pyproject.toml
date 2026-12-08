@@ -11,6 +11,7 @@ dependencies = [
     "pycrdt-websocket==0.16.9",
     "pydantic==2.14.0",
     "pydantic-settings==2.15.0",
+    "pyjwt[crypto]==2.15.1",
     "redis==8.2.0",
     "sqlalchemy==2.1.9",
     "uvicorn==0.54.0",

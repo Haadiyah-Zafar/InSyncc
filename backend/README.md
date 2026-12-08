@@ -68,20 +68,20 @@ normalized and reused; absent, malformed, oversized, or duplicate values are rep
 with a generated UUID. IDs are correlation hints, not identity/authorization tokens.
 Request state is local to each ASGI request, including concurrent requests.
 
-HTTP errors and validation errors use:
+Every error uses the P0-09 C1 envelope (approved 9 Nov 2026, applied in #21):
+a stable `code` and a fixed, non-sensitive `message`, nothing else. The request ID
+travels only in the `X-Request-ID` header.
 
 ```json
-{
-  "error": {
-    "code": "http_error",
-    "message": "Not Found",
-    "request_id": "<same UUID as X-Request-ID>"
-  }
-}
+{ "error": { "code": "not_found", "message": "Not Found" } }
 ```
 
-Validation errors return 422 with `validation_error`; unexpected failures return
-500 with `internal_error`. Public responses omit exception details and submitted
+Plain HTTP errors map to `not_authenticated` (401), `forbidden` (403), `not_found`
+(404), `method_not_allowed` (405) and `service_unavailable` (503), otherwise
+`http_error`. Domain errors raise `app.errors.AppError` with their own code (for
+example `teacher_only`, `class_not_found`). Validation errors return 422 with
+`validation_error`; unexpected failures return 500 with `internal_error`. Error
+responses are `Cache-Control: no-store`. Public responses omit exception details and submitted
 values. Server-provided protocol headers (such as `Allow`/`WWW-Authenticate`) are
 preserved. Do not put credentials in response headers. No production test-only
 failure route exists.
@@ -95,6 +95,68 @@ logging and use secret-aware settings types for credentials; this foundation doe
 not implement those integrations or promise to sanitize arbitrary third-party logs.
 A failure after streaming headers were sent aborts with a sanitized exception;
 it cannot change an already-sent status into a JSON 500 response.
+
+## Authentication and access (issue #21)
+
+The browser signs in with Supabase Auth and sends `Authorization: Bearer <access
+token>`. The backend verifies the token **locally** (decision 8 Dec 2026): it
+fetches the project's signing keys from `<INSYNC_SUPABASE_URL>/auth/v1/.well-known/jwks.json`
+on first use, caches them for 10 minutes, and refetches early (at most every 30 s)
+when a new key ID appears after a rotation. If Supabase is unreachable, cached keys
+keep working. Projects still on the legacy shared secret also set
+`INSYNC_SUPABASE_JWT_SECRET` (HS256); without it, HS256 tokens are refused.
+
+A token is accepted only with a valid signature from a published key, an allowed
+algorithm for that key (never `none`), `exp` not passed (10 s leeway),
+`aud = authenticated`, `iss = <url>/auth/v1`, `role = authenticated` (the anon and
+service-role keys are refused) and a UUID `sub`. Any failure gives the same 401
+`not_authenticated` with `WWW-Authenticate: Bearer`; only a short reason code is
+logged with the request ID, never the token or its claims. Unreachable keys with
+no cache, or no `INSYNC_SUPABASE_URL`, give 503 `auth_unavailable`.
+
+**Roles come from the database.** `public."user".role` is the only role the API
+trusts; token claims (`app_metadata`, `user_metadata`) never grant one. A valid
+user without a profile row gets 403 `profile_missing`.
+
+| Endpoint  | Meaning                                                                    |
+| --------- | -------------------------------------------------------------------------- |
+| `GET /me` | The caller's profile: `user_id`, `role`, `full_name`, `email` (`no-store`) |
+
+Reusable dependencies, for routes added by later issues:
+
+- `app.auth.dependencies`: `CurrentUser` (any signed-in user with a profile) and
+  `TeacherUser` (403 `teacher_only` otherwise).
+- `app.auth.access`, for a `class_id` path parameter, matching the #16 RLS
+  helpers: `ClassReader` (owning teacher, enrolled or invited student),
+  `ClassContentReader` (owning teacher or enrolled student; an invitee gets 403
+  `not_enrolled`) and `ClassTeacher` (owning teacher; 403 `teacher_only`). A class
+  the caller has no relation to (including after declining, or another teacher's
+  class) is 404 `class_not_found`, so its existence is not revealed. Membership is
+  read on every request, so removal takes effect on the next one (P0-03 E). Group
+  checks arrive with the group tables.
+
+**Sign-up creates a student profile.** Migration `0003_profile_from_signup` adds a
+trigger on `auth.users`: each new account gets a `public."user"` row with role
+`student`, the name from the sign-up form (`display_name`; the email's local part
+if blank) and the email. A confirmed email change is copied. A sign-up without an
+email, or with an email another profile already uses, gets no row (403
+`profile_missing`) rather than failing.
+
+**Teachers are seeded** (P0-03 A1) with the service-role key, which stays on the
+server:
+
+```bash
+npm run auth:seed-teacher -- --email teacher@example.test --name "Ms Example"
+npm run auth:seed-teacher -- --email teacher@example.test --name "Ms Example" --password-prompt
+```
+
+It creates the user with a confirmed email (or finds the existing one), sets
+`app_metadata.role = teacher` (which the frontend reads to choose screens) and sets
+the database role to `teacher`. Without `--password-prompt` (hidden input), the
+teacher chooses a password with "Forgot password". An account with a class
+membership as a student cannot be promoted. It needs `INSYNC_SUPABASE_URL`,
+`INSYNC_SUPABASE_SERVICE_ROLE_KEY` and `INSYNC_DATABASE_URL` in `backend/.env`; for
+the local stack, copy `SERVICE_ROLE_KEY` from `npx --no-install supabase status -o env`.
 
 ## Database and migrations
 
@@ -290,6 +352,16 @@ rules, own versus foreign class/student reads, client write denial, `anon` and
 `service_role`, model/migration agreement, step-wise upgrade/downgrade and
 upgrading a database that already holds data. Run only them with
 `npm run test:backend -- -m db`.
+
+Authentication tests use synthetic ES256 keys and a fake JWKS endpoint (no
+network). `test_auth_tokens.py` and `test_auth_api.py` cover valid, expired,
+malformed, tampered, wrong-audience/issuer, anon/service-role, `alg: none`,
+HS256-without-secret and unknown-key tokens, key caching and rotation, and 401/503
+responses without token data. The database tests `tests/db/test_auth_access.py` and
+`test_seed_teacher.py` cover `/me`, role claims that must not grant a role, the
+sign-up trigger, API versus RLS agreement for every user and class in the synthetic
+world, removal taking effect on the next request, and teacher seeding against a
+fake Admin API.
 
 Model-gateway tests in `tests/llm/` use scripted transports and a fake clock (no
 network, no quota). They cover failover, cooldowns, breakers, quota domains,

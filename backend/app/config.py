@@ -39,6 +39,15 @@ class Settings(BaseSettings):
     )
     # Non-secret route registry; defaults to backend/config/model_routes.toml.
     llm_routes_file: Path | None = None
+    # Supabase Auth (issue #21). Tokens are verified locally against the project's
+    # published signing keys at <url>/auth/v1/.well-known/jwks.json. Without a URL
+    # the app starts, and signed-in endpoints answer 503 auth_unavailable.
+    supabase_url: str | None = None
+    # Only for projects still signing with the legacy shared secret (HS256).
+    supabase_jwt_secret: SecretStr | None = None
+    # Server-side only: used by the seed-teacher command, never by request handling
+    # and never sent to the browser.
+    supabase_service_role_key: SecretStr | None = None
 
 
 class ConfigurationError(RuntimeError):

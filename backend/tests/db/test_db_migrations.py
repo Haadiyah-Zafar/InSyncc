@@ -9,6 +9,7 @@ from sqlalchemy import Connection, Engine, text
 pytestmark = pytest.mark.db
 
 CORE_TABLES = {"user", "class", "class_member", "topic", "concept", "learning_session"}
+AUTH_TRIGGERS = {"insync_create_profile", "insync_sync_profile_email"}
 CORE_TYPES = {
     "user_role",
     "class_status",
@@ -60,6 +61,10 @@ def snapshot(engine: Engine) -> dict[str, object]:
                 "SELECT table_name FROM information_schema.role_table_grants "
                 "WHERE grantee = 'anon' AND table_schema = 'public'"
             ),
+            "auth_triggers": names(
+                "SELECT tgname FROM pg_trigger "
+                "WHERE tgrelid = 'auth.users'::regclass AND NOT tgisinternal"
+            ),
         }
 
 
@@ -76,14 +81,27 @@ def test_revisions_apply_step_by_step_and_downgrade_cleanly(fresh_engine: Engine
     assert first["policies"] == set()
     assert first["authenticated_select"] == set()
     assert first["anon_grants"] == set()
+    assert first["auth_triggers"] == set()
+
+    run_alembic(fresh_engine, "upgrade", "0002_core_access_policies")
+    second = snapshot(fresh_engine)
+    assert second["version"] == "0002_core_access_policies"
+    assert second["rls"] == CORE_TABLES
+    assert len(second["policies"]) == len(CORE_TABLES)
+    assert second["authenticated_select"] == CORE_TABLES
+    assert second["anon_grants"] == set()
+    assert second["auth_triggers"] == set()
 
     run_alembic(fresh_engine, "upgrade", "head")
     head = snapshot(fresh_engine)
-    assert head["version"] == "0002_core_access_policies"
-    assert head["rls"] == CORE_TABLES
-    assert len(head["policies"]) == len(CORE_TABLES)
-    assert head["authenticated_select"] == CORE_TABLES
-    assert head["anon_grants"] == set()
+    assert head["version"] == "0003_profile_from_signup"
+    assert head["auth_triggers"] == AUTH_TRIGGERS
+    assert {k: v for k, v in head.items() if k not in ("version", "auth_triggers")} == {
+        k: v for k, v in second.items() if k not in ("version", "auth_triggers")
+    }
+
+    run_alembic(fresh_engine, "downgrade", "0002_core_access_policies")
+    assert snapshot(fresh_engine) == second
 
     run_alembic(fresh_engine, "downgrade", "0001_core_tables")
     assert snapshot(fresh_engine) == first
