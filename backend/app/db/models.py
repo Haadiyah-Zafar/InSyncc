@@ -14,17 +14,20 @@ triggers live in the migrations, not in these models.
 import enum
 import uuid
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
     CheckConstraint,
     DateTime,
     Enum,
     ForeignKey,
+    Integer,
     Text,
+    UniqueConstraint,
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -183,3 +186,109 @@ class LearningSession(Base):
     )
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# --- Workflow infrastructure (issue #17) -------------------------------------
+
+
+class JobStatus(enum.StrEnum):
+    # Job states named in P0-02 section 7 (approved with Q01, 9 Nov 2026).
+    pending = "pending"
+    running = "running"
+    paused_for_review = "paused_for_review"
+    failed = "failed"
+    completed = "completed"
+
+
+class ReviewerRole(enum.StrEnum):
+    teacher = "teacher"  # the class teacher (recommendations, groups, quizzes)
+    learner = "learner"  # the learner (personal tutor board changes, P0-05 PT1)
+
+
+class ReviewStatus(enum.StrEnum):
+    pending = "pending"
+    decided = "decided"
+
+
+class Job(Base):
+    """One workflow run (S16, approved in P0-07 S7/S10). ``job_id`` is also the
+    LangGraph thread ID, so the run's checkpoints are keyed by it.
+
+    ``idempotency_key`` is a hash of the event type, the actor and the client's
+    key (P0-09 C2), so a repeated event finds the existing run. The lease is
+    managed by the background worker (#19).
+    """
+
+    __tablename__ = "job"
+    __table_args__ = (CheckConstraint("attempts >= 0", name="attempts_not_negative"),)
+
+    job_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    kind: Mapped[str] = mapped_column(Text)
+    status: Mapped[JobStatus] = mapped_column(_pg_enum(JobStatus, "job_status"))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    idempotency_key: Mapped[str] = mapped_column(Text, unique=True)
+    attempts: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class WorkflowReview(Base):
+    """A workflow paused for a human decision (issue #17, decision 8 Dec 2026).
+
+    The decider is checked against this row: the class teacher for
+    ``reviewer_role = teacher``, the named learner for ``learner``. The decision
+    and its idempotency key are kept, so a repeated decision has no second effect
+    and a decision recorded before a crash can still be applied afterwards.
+    """
+
+    __tablename__ = "workflow_review"
+    __table_args__ = (
+        UniqueConstraint("job_id", "review_key", name="uq_workflow_review_job_id"),
+        CheckConstraint(
+            "reviewer_role <> 'teacher' OR class_id IS NOT NULL",
+            name="teacher_review_has_class",
+        ),
+        CheckConstraint(
+            "reviewer_role <> 'learner' OR learner_id IS NOT NULL",
+            name="learner_review_has_learner",
+        ),
+        CheckConstraint(
+            "(status = 'decided') = (decision IS NOT NULL AND decided_by IS NOT NULL "
+            "AND decided_at IS NOT NULL AND decision_key IS NOT NULL)",
+            name="decision_matches_status",
+        ),
+    )
+
+    review_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    job_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("job.job_id", ondelete="CASCADE"), index=True
+    )
+    review_key: Mapped[str] = mapped_column(Text)
+    kind: Mapped[str] = mapped_column(Text)
+    reviewer_role: Mapped[ReviewerRole] = mapped_column(
+        _pg_enum(ReviewerRole, "workflow_reviewer_role")
+    )
+    class_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("class.class_id", ondelete="CASCADE"), index=True
+    )
+    learner_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("user.user_id", ondelete="RESTRICT"), index=True
+    )
+    status: Mapped[ReviewStatus] = mapped_column(
+        _pg_enum(ReviewStatus, "workflow_review_status")
+    )
+    decision: Mapped[str | None] = mapped_column(Text)
+    decision_payload: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    decision_key: Mapped[str | None] = mapped_column(Text)
+    decided_by: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("user.user_id", ondelete="RESTRICT")
+    )
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

@@ -10,6 +10,8 @@ pytestmark = pytest.mark.db
 
 CORE_TABLES = {"user", "class", "class_member", "topic", "concept", "learning_session"}
 AUTH_TRIGGERS = {"insync_create_profile", "insync_sync_profile_email"}
+WORKFLOW_TABLES = {"job", "workflow_review"}
+WORKFLOW_TYPES = {"job_status", "workflow_reviewer_role", "workflow_review_status"}
 CORE_TYPES = {
     "user_role",
     "class_status",
@@ -52,6 +54,9 @@ def snapshot(engine: Engine) -> dict[str, object]:
             "private_schema": names(
                 "SELECT nspname FROM pg_namespace WHERE nspname = 'insync_private'"
             ),
+            "graph_tables": names(
+                "SELECT tablename FROM pg_tables WHERE schemaname = 'insync_graph'"
+            ),
             "authenticated_select": names(
                 "SELECT table_name FROM information_schema.role_table_grants "
                 "WHERE grantee = 'authenticated' AND privilege_type = 'SELECT' "
@@ -92,13 +97,34 @@ def test_revisions_apply_step_by_step_and_downgrade_cleanly(fresh_engine: Engine
     assert second["anon_grants"] == set()
     assert second["auth_triggers"] == set()
 
+    run_alembic(fresh_engine, "upgrade", "0003_profile_from_signup")
+    third = snapshot(fresh_engine)
+    assert third["version"] == "0003_profile_from_signup"
+    assert third["auth_triggers"] == AUTH_TRIGGERS
+    assert third["graph_tables"] == set()
+
     run_alembic(fresh_engine, "upgrade", "head")
     head = snapshot(fresh_engine)
-    assert head["version"] == "0003_profile_from_signup"
-    assert head["auth_triggers"] == AUTH_TRIGGERS
-    assert {k: v for k, v in head.items() if k not in ("version", "auth_triggers")} == {
-        k: v for k, v in second.items() if k not in ("version", "auth_triggers")
+    assert head["version"] == "0004_workflow_infrastructure"
+    assert head["tables"] == CORE_TABLES | WORKFLOW_TABLES
+    assert head["types"] == CORE_TYPES | WORKFLOW_TYPES
+    # Deny by default: RLS on, no policies and no client grants on the new tables.
+    assert head["rls"] == CORE_TABLES | WORKFLOW_TABLES
+    assert head["policies"] == third["policies"]
+    assert head["authenticated_select"] == CORE_TABLES
+    assert head["anon_grants"] == set()
+    assert head["graph_tables"] == {
+        "checkpoint_migrations",
+        "checkpoints",
+        "checkpoint_blobs",
+        "checkpoint_writes",
     }
+
+    run_alembic(fresh_engine, "downgrade", "0003_profile_from_signup")
+    assert snapshot(fresh_engine) == third
+    assert {
+        k: v for k, v in third.items() if k not in ("version", "auth_triggers")
+    } == {k: v for k, v in second.items() if k not in ("version", "auth_triggers")}
 
     run_alembic(fresh_engine, "downgrade", "0002_core_access_policies")
     assert snapshot(fresh_engine) == second
