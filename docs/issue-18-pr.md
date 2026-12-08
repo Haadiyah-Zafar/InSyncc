@@ -134,17 +134,125 @@ Run on 8 Dec 2026 (Windows, local Supabase stack running):
   passed. Prettier passes on the changed files with `--end-of-line auto`. Without
   that flag it reports CRLF, from the clone's `core.autocrlf=true` (unrelated).
 
-**Credentialed live check: NOT RUN.** `OPENROUTER_API_KEY` is not set on this
-machine, and `npm run llm:smoke` reports "NOT RUN". Run
-`npm run llm:smoke -- --confirm` where the key is set (about 10 of the 50 free
-daily requests). Record each model's PASSED/FAILED result and the embedding
-dimension in #18. Passing doubles do not show that hosted inference works.
+**Credentialed live check, 8 Dec 2026** (`npm run llm:smoke -- --confirm`, key
+from the local gitignored `backend/.env`, 10 requests). This is separate from the
+double-based tests above:
+
+| #   | Model                                                | Result                                               |
+| --- | ---------------------------------------------------- | ---------------------------------------------------- |
+| 1   | `nvidia/nemotron-3.5-super-vl:free`                  | PASSED, 2.2 s                                        |
+| 2   | `nvidia/nemotron-3-ultra-550b-a55b:free`             | PASSED, 1.7 s                                        |
+| 3   | `cohere/north-mini-code:free`                        | FAILED, 404: no longer in the free catalogue         |
+| 4   | `liquid/lfm-2.5-2.6b:free`                           | FAILED, 404: no longer in the free catalogue         |
+| 5   | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | PASSED, 0.8 s                                        |
+| 6   | `dots-studio/dots-3-note-preview:free`               | FAILED, 404: no longer in the free catalogue         |
+| 7   | `xingchen-agi/xing4.0-29b-a4b:free`                  | FAILED, 404: no longer in the free catalogue         |
+| 8   | `recursive/flint-v1.0:free`                          | FAILED, 404: replaced by `recursive/flint-v1.1:free` |
+| 9   | `nvidia/nemotron-3.5-lightning:free`                 | FAILED, reply was not JSON                           |
+| —   | Embedding `nvidia/nemotron-3-embed-1b:free`          | FAILED: no longer listed                             |
+
+The causes were confirmed against OpenRouter's public `/models` and
+`/embeddings/models` lists the same day. Of the 9 configured routes, **3 work**.
+The adapter classified each failure correctly: the 404s as `route_unavailable`
+and the non-JSON reply as invalid output.
+
+Models now listed as free that P0-07 never tested:
+
+- `liquid/lfm-3-1.7b:free`
+- `particle-ai/particle-1:free`
+- `recursive/flint-v1.1:free`
+- `scaledown/toolcall:free`
+
+The two Gemma models are still listed. `~recursive/flint-latest:free` is an alias
+and does not count as a separate model. The embedding catalogue now lists
+`nvidia/nemotron-3.5-embed-1b:free` and `nvidia/nemotron-3.5-embed-8b:free`.
+
+**Candidate re-test, 8 Dec 2026** (8 more requests; 18 of the 50 daily requests
+used in total). Same JSON check as the smoke test:
+
+| Model                                         | Result                                                  |
+| --------------------------------------------- | ------------------------------------------------------- |
+| `liquid/lfm-3-1.7b:free`                      | PASSED, 1.0 s                                           |
+| `recursive/flint-v1.1:free`                   | PASSED, 3.0 s                                           |
+| `google/gemma-4-31b-it:free`                  | FAILED, 429 upstream busy (as on 3 and 5 Nov)           |
+| `google/gemma-4-26b-a4b-it:free`              | FAILED, 429 upstream busy (as on 3 and 5 Nov)           |
+| `particle-ai/particle-1:free`                 | FAILED, 429 upstream busy                               |
+| `scaledown/toolcall:free`                     | FAILED, 400: a tool-calling model, not a text generator |
+| Embedding `nvidia/nemotron-3.5-embed-1b:free` | OK, **2048** dimensions                                 |
+| Embedding `nvidia/nemotron-3.5-embed-8b:free` | OK, 4096 dimensions                                     |
+
+**Working text models today: 5.** These are the 3 that still work from the
+configured pool plus `liquid/lfm-3-1.7b` and `recursive/flint-v1.1`. If the 3 busy
+models recover, the pool reaches 8. That is still below 10, and no other free text
+model is listed.
+
+## Proposal for Anum (P0-07 S2, S3, and the 10-15 requirement)
+
+1. **Text pool.**
+   - Remove the 5 withdrawn models.
+   - Add `liquid/lfm-3-1.7b:free` and `recursive/flint-v1.1:free`, which pass
+     today.
+   - Keep `nemotron-3.5-lightning` last, because its reply was not JSON on
+     8 Dec.
+   - Add the 3 busy models (2 Gemma, `particle-1`) only after they pass a re-test.
+2. **10-15 requirement.** OpenRouter's free catalogue cannot reach 10 working
+   models: 5 work now and at most 8 could. With a $0 budget, choose one option:
+   - **Option A: lower the minimum for the pilot.** For example, require 5
+     working models, with failover still capped at 3 per request. No new
+     provider, no code change beyond the route file. The risk stays: every route
+     shares one OpenRouter account and its 50-requests/day cap, so when that cap
+     runs out, all text generation stops.
+   - **Option B (recommended): add Groq's free plan as a second text gateway.**
+     It is a scope change to the 9 Oct gateway decision, which said a second
+     gateway was "not required". Groq pages checked 8 Dec 2026:
+     - **Models:** about 5 text models that are not in the OpenRouter pool.
+       `llama-3.1-8b-instant`, `llama-3.3-70b-versatile`, `openai/gpt-oss-120b`
+       and `openai/gpt-oss-20b` are production models; `qwen/qwen3.8-27b` is a
+       preview. OpenRouter's 5 plus these 5 make **10 distinct models**, which
+       meets the minimum. Each must still pass a live check before it is
+       counted.
+     - **Independent availability:** a separate account with its own limits, so
+       the 50-requests/day OpenRouter cap no longer stops all text generation.
+     - **Limits:** about 30 requests/min and 1,000/day per main text model.
+       Groq's page may be showing Developer-plan figures here, so the free-plan
+       numbers must be confirmed in the signed-in console before relying on
+       them.
+     - **Data:** Groq says it does not keep inference request data by default.
+       It always keeps usage metadata, and may keep logs for up to 30 days for
+       troubleshooting or abuse checks. The page does not say whether Groq
+       trains on API data.
+     - **Not covered:** Groq offers no embedding models, so embeddings stay on
+       OpenRouter.
+     - **Code impact (small, on this branch):**
+       - a Groq transport behind the existing `ChatTransport` protocol;
+       - a `gateway` field and a Groq quota domain per route;
+       - a `GROQ_API_KEY` secret, set by its owner outside the project like
+         `OPENROUTER_API_KEY`;
+       - tests, and a smoke check per Groq model.
+
+       Failover, the S8 caps, validation and request identity are unchanged.
+
+     - **Prerequisites:** someone creates the Groq account and accepts Groq's
+       terms (a human step), and the free-plan limits are confirmed.
+   - Rejected: the Kimi (Moonshot) API is pay-as-you-go with no free tier, so the
+     $0 budget rules it out. Its K2 models also close to new users after
+     31 Oct 2026. No Kimi model is on Groq or in OpenRouter's free list.
+3. **Embedding (S3).** `nvidia/nemotron-3-embed-1b:free` has been withdrawn.
+   Replace it with `nvidia/nemotron-3.5-embed-1b:free`, which returns 2048
+   dimensions, so `vector(2048)` without an index (option B) is unchanged. No
+   vectors are stored yet, so nothing needs re-embedding. In code, only the
+   `APPROVED_EMBEDDING_SPACE` model ID and the `EMBEDDING_MODEL` default change.
+   The 8b model (4096 dimensions) would need a schema change and is not
+   recommended.
 
 ## Open
 
-- The pool has 9 verified models against the 10-15 requirement. This needs a
-  re-test of the Gemma models or Anum's decision to change the requirement.
-- The live check above has not been run.
+- **The pool and the embedding model need a decision** (see "Proposal for Anum":
+  option A lowers the minimum, option B adds Groq). Only 3 of the 9
+  configured models still work (live check above), against the 10-15
+  requirement. The approved S3 embedding model has been withdrawn, so the 2048
+  vector space must be re-chosen and its dimension checked. No vectors are
+  stored yet, so nothing needs re-embedding.
 - The provisional numbers in `model_routes.toml` need review.
 - A peer review is needed.
 
