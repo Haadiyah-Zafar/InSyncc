@@ -1,0 +1,92 @@
+{
+  "description": "Synthetic InSync pilot materials (P0-01 D2, approved 10 Oct 2026). One material per first-demo syllabus area, plus one material from another class for retrieval-isolation tests. Not real course content.",
+  "version": 1,
+  "classes": {
+    "pilot": "The pilot class that owns the twelve syllabus materials.",
+    "other": "A different class. Its students and teacher are not in the pilot class."
+  },
+  "isolation_marker": "KESTREL-ISOLATION-7Q4",
+  "materials": [
+    {
+      "file": "01-variables.md",
+      "class": "pilot",
+      "topic": "Variables",
+      "concepts": ["Assignment and value updates", "Basic types and operators"]
+    },
+    {
+      "file": "02-loops.md",
+      "class": "pilot",
+      "topic": "Loops",
+      "concepts": ["Iteration and state updates", "Termination and bounds"]
+    },
+    {
+      "file": "03-file-handling.md",
+      "class": "pilot",
+      "topic": "File handling",
+      "concepts": ["Reading and writing", "Modes and resource handling"]
+    },
+    {
+      "file": "04-data-structures.md",
+      "class": "pilot",
+      "topic": "Introductory data structures",
+      "concepts": ["Lists and sequences", "Dictionaries and key-value lookup"]
+    },
+    {
+      "file": "05-database-basics.md",
+      "class": "pilot",
+      "topic": "Basic database concepts",
+      "concepts": [
+        "Tables, rows and keys",
+        "Relationships and simple query concepts"
+      ]
+    },
+    {
+      "file": "06-conditionals.md",
+      "class": "pilot",
+      "topic": "Conditionals",
+      "concepts": ["Boolean logic", "Branch selection"]
+    },
+    {
+      "file": "07-functions.md",
+      "class": "pilot",
+      "topic": "Functions and modularity",
+      "concepts": ["Parameters and return values", "Decomposition"]
+    },
+    {
+      "file": "08-recursion.md",
+      "class": "pilot",
+      "topic": "Recursion",
+      "concepts": ["Base case", "Recursive step"]
+    },
+    {
+      "file": "09-object-oriented-basics.md",
+      "class": "pilot",
+      "topic": "Object-oriented basics",
+      "concepts": ["Classes and objects", "Methods and state"]
+    },
+    {
+      "file": "10-algorithms-efficiency.md",
+      "class": "pilot",
+      "topic": "Algorithms and efficiency",
+      "concepts": ["Search and sort examples", "Basic complexity"]
+    },
+    {
+      "file": "11-sets-and-mappings.md",
+      "class": "pilot",
+      "topic": "Sets and mappings",
+      "concepts": ["Membership and uniqueness", "Key-value operations"]
+    },
+    {
+      "file": "12-relational-querying.md",
+      "class": "pilot",
+      "topic": "Relational querying and design",
+      "concepts": ["Simple queries and joins", "Introductory normalisation"]
+    },
+    {
+      "file": "other-class/loops-other-class.md",
+      "class": "other",
+      "topic": "Loops",
+      "concepts": ["Iteration and state updates", "Termination and bounds"]
+    }
+  ]
+}
