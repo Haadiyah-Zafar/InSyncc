@@ -21,7 +21,8 @@ from dbsupport import (
     recreate_database,
     run_alembic,
 )
-from sqlalchemy import URL, Connection, Engine
+from sqlalchemy import URL, Connection, Engine, text
+from workflowsupport import SUPPORT_SQL, running_router
 
 
 @pytest.fixture(scope="session")
@@ -65,3 +66,50 @@ def world(db: Connection) -> World:
     """Class A (teacher A): enrolled, pending and declined students.
     Class B (teacher B): one enrolled student. One student has no class."""
     return insert_world(db)
+
+
+# --- Workflow runtimes (issues #17, #19) ----------------------------------
+
+
+@pytest.fixture(scope="session")
+def support(migrated_engine: Engine) -> Engine:
+    """The migrated database plus the test-only node-run log."""
+    with migrated_engine.begin() as connection:
+        for statement in SUPPORT_SQL.split(";"):
+            if statement.strip():
+                connection.execute(text(statement))
+    return migrated_engine
+
+
+@pytest.fixture
+def committed_world(support: Engine) -> World:
+    # Workflows commit in their own transactions, so their world must be
+    # committed too. IDs are random, so worlds never collide.
+    with support.begin() as connection:
+        return insert_world(connection)
+
+
+@pytest.fixture
+def runtime(test_database_url: URL, support: Engine):
+    """An independent runtime: router, review service and engine."""
+    with running_router(test_database_url) as parts:
+        yield parts
+
+
+@pytest.fixture
+def quiet_queue(support: Engine) -> Iterator[None]:
+    """A worker claims any due job in the test database, so worker tests start
+    and end with none: leftover pending or running jobs are cancelled."""
+
+    def clear() -> None:
+        with support.begin() as connection:
+            connection.execute(
+                text(
+                    "UPDATE public.job SET status = 'cancelled' "
+                    "WHERE status IN ('pending', 'running')"
+                )
+            )
+
+    clear()
+    yield
+    clear()

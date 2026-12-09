@@ -1,15 +1,19 @@
 """ASGI factory: uvicorn app.main:create_app --factory --app-dir backend."""
 
+import asyncio
 import logging
-from contextlib import asynccontextmanager
+from contextlib import ExitStack, asynccontextmanager
 from pathlib import Path
 
+import anyio.to_thread
+from agents.core.worker import Register, workflow_runtime
+from agents.workflows import register_workflows
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from redis.asyncio import Redis
 from starlette.exceptions import HTTPException
 
-from app.api import me, yjs_proof
+from app.api import jobs, me, yjs_proof
 from app.api.health import router
 from app.api.yjs_proof import CollaborationHub
 from app.auth.tokens import TokenVerifier
@@ -28,6 +32,7 @@ logger = logging.getLogger("insync.lifecycle")
 def create_app(
     settings: Settings | None = None,
     collaboration_store: Path | None = None,
+    workflows: Register = register_workflows,
 ) -> FastAPI:
     settings = settings if settings is not None else load_settings()
     configure_logging()
@@ -60,6 +65,23 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         # Initialize future required integrations here before setting readiness.
+        runtimes = ExitStack()
+        worker_task = None
+        if database is not None:
+            # Workflows and the background worker (issues #17, #19). Nothing is
+            # opened while no workflow is registered.
+            app.state.workflows = runtimes.enter_context(
+                workflow_runtime(database.engine.url, database.sessions, workflows)
+            )
+            if app.state.workflows is not None and settings.worker_enabled:
+                # An AnyIO worker thread, so agents reach the model gateway on this
+                # event loop (BaseAgent.call_async).
+                worker_task = asyncio.create_task(
+                    anyio.to_thread.run_sync(
+                        app.state.workflows.worker.run_forever,
+                        limiter=anyio.CapacityLimiter(1),
+                    )
+                )
         redis = None
         if settings.environment == "development":
             # Temporary control state lives in Redis (AGENTS.md). Nothing survives a restart, so it
@@ -77,6 +99,12 @@ def create_app(
                     readiness.started = False
                     logger.info("application_stopped")
         finally:
+            if worker_task is not None:
+                # The worker stops after its current step and hands an unfinished
+                # job back; the next worker continues it from its checkpoint.
+                app.state.workflows.worker.stop()
+                await worker_task
+            runtimes.close()
             if redis is not None:
                 await redis.aclose()
             if database is not None:
@@ -99,12 +127,14 @@ def create_app(
     app.state.database = database
     app.state.llm = llm
     app.state.auth = auth
+    app.state.workflows = None
     app.add_middleware(RequestContextMiddleware)
     app.add_exception_handler(AppError, app_error)
     app.add_exception_handler(HTTPException, http_error)
     app.add_exception_handler(RequestValidationError, validation_error)
     app.include_router(router)
     app.include_router(me.router)
+    app.include_router(jobs.router)
     if settings.environment == "development":
         # The #20 proof endpoints are development-only and are never mounted in test or production.
         app.include_router(yjs_proof.router)
