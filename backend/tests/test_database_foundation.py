@@ -37,6 +37,12 @@ def test_models_define_only_tables_with_a_revision():
         "workflow_review",
         "learning_material",
         "material_chunk",
+        # #30 (0008): tutoring.
+        "learner_context",
+        "tutoring_session",
+        "tutoring_interaction",
+        "tutoring_message",
+        "tutoring_flag",
     }
 
 

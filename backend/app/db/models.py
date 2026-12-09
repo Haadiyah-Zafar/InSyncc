@@ -18,12 +18,14 @@ from typing import Any
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     Enum,
     ForeignKey,
     Index,
     Integer,
+    SmallInteger,
     Text,
     UniqueConstraint,
     func,
@@ -378,3 +380,163 @@ class WorkflowReview(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+# --- Tutoring (issue #30) --------------------------------------------------------
+
+
+class QuizDifficulty(enum.StrEnum):
+    easy = "easy"
+    medium = "medium"
+    hard = "hard"
+
+
+class MessageRole(enum.StrEnum):
+    student = "student"
+    tutor = "tutor"
+
+
+class LearnerContext(Base):
+    """Per student, topic and class (P0-02 Q01 A3). #30 creates it with the
+    candidate tutoring fields; other agents add theirs in their own issues."""
+
+    __tablename__ = "learner_context"
+    __table_args__ = (
+        UniqueConstraint("student_id", "topic_id", "class_id"),
+        CheckConstraint("explanation_level BETWEEN 1 AND 3", name="level_range"),
+    )
+
+    context_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    student_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("user.user_id", ondelete="CASCADE")
+    )
+    topic_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("topic.topic_id", ondelete="CASCADE")
+    )
+    class_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("class.class_id", ondelete="CASCADE")
+    )
+    quiz_difficulty: Mapped[QuizDifficulty] = mapped_column(
+        _pg_enum(QuizDifficulty, "quiz_difficulty"), server_default="easy"
+    )
+    explanation_level: Mapped[int] = mapped_column(SmallInteger, server_default="1")
+    tutoring_summary: Mapped[str | None] = mapped_column(Text)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class TutoringSession(Base):
+    """A learner's tutoring session (P0-08 S9), optionally inside a class
+    session. ``level`` and ``correct_streak`` carry the P0-05 F rules."""
+
+    __tablename__ = "tutoring_session"
+    __table_args__ = (
+        CheckConstraint("level BETWEEN 1 AND 3", name="level_range"),
+        CheckConstraint("correct_streak BETWEEN 0 AND 1", name="streak_range"),
+    )
+
+    tutoring_session_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    context_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("learner_context.context_id", ondelete="CASCADE"), index=True
+    )
+    topic_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("topic.topic_id", ondelete="CASCADE")
+    )
+    class_session_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("learning_session.session_id", ondelete="SET NULL")
+    )
+    level: Mapped[int] = mapped_column(SmallInteger)
+    correct_streak: Mapped[int] = mapped_column(SmallInteger, server_default="0")
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class TutoringInteraction(Base):
+    """One explanation with its multiple-choice check question. ``check_answer``
+    is the correct option and is never returned before the student answers."""
+
+    __tablename__ = "tutoring_interaction"
+    __table_args__ = (
+        CheckConstraint("explanation_level BETWEEN 1 AND 3", name="level_range"),
+    )
+
+    interaction_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    context_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("learner_context.context_id", ondelete="CASCADE")
+    )
+    tutoring_session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tutoring_session.tutoring_session_id", ondelete="CASCADE"),
+        index=True,
+    )
+    concept_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("concept.concept_id", ondelete="SET NULL")
+    )
+    explanation_level: Mapped[int] = mapped_column(SmallInteger)
+    repeated_confusion: Mapped[bool] = mapped_column(Boolean)
+    check_question: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    check_answer: Mapped[int] = mapped_column(SmallInteger)
+    check_selected: Mapped[int | None] = mapped_column(SmallInteger)
+    check_correct: Mapped[bool | None] = mapped_column(Boolean)
+    summary: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class TutoringMessage(Base):
+    __tablename__ = "tutoring_message"
+
+    message_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    tutoring_session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tutoring_session.tutoring_session_id", ondelete="CASCADE"),
+        index=True,
+    )
+    role: Mapped[MessageRole] = mapped_column(
+        _pg_enum(MessageRole, "tutoring_message_role")
+    )
+    content: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    normalized_question: Mapped[str | None] = mapped_column(Text)
+    interaction_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("tutoring_interaction.interaction_id", ondelete="SET NULL")
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class TutoringFlag(Base):
+    """'The material does not cover this' for the class teacher (P0-05 G)."""
+
+    __tablename__ = "tutoring_flag"
+
+    flag_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    class_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("class.class_id", ondelete="CASCADE"), index=True
+    )
+    topic_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("topic.topic_id", ondelete="CASCADE")
+    )
+    tutoring_session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tutoring_session.tutoring_session_id", ondelete="CASCADE")
+    )
+    student_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("user.user_id", ondelete="CASCADE")
+    )
+    question: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

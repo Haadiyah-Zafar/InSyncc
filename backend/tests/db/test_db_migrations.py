@@ -171,18 +171,42 @@ def test_revisions_apply_step_by_step_and_downgrade_cleanly(fresh_engine: Engine
     assert sixth["authenticated_select"] == CORE_TABLES | {"learning_material"}
     assert sixth["anon_grants"] == set()
 
-    run_alembic(fresh_engine, "upgrade", "head")
-    head = snapshot(fresh_engine)
-    assert head["version"] == "0007_material_chunk"
-    assert head["tables"] == sixth["tables"] | {"material_chunk"}
-    assert head["rls"] == sixth["rls"] | {"material_chunk"}
-    assert head["policies"] == sixth["policies"] | {
+    run_alembic(fresh_engine, "upgrade", "0007_material_chunk")
+    seventh = snapshot(fresh_engine)
+    assert seventh["version"] == "0007_material_chunk"
+    assert seventh["tables"] == sixth["tables"] | {"material_chunk"}
+    assert seventh["rls"] == sixth["rls"] | {"material_chunk"}
+    assert seventh["policies"] == sixth["policies"] | {
         "material_chunk_select_class_readers"
     }
-    assert head["authenticated_select"] == sixth["authenticated_select"] | {
+    assert seventh["authenticated_select"] == sixth["authenticated_select"] | {
         "material_chunk"
     }
+    assert seventh["anon_grants"] == set()
+
+    run_alembic(fresh_engine, "upgrade", "head")
+    head = snapshot(fresh_engine)
+    tutoring = {
+        "learner_context",
+        "tutoring_session",
+        "tutoring_interaction",
+        "tutoring_message",
+        "tutoring_flag",
+    }
+    assert head["version"] == "0008_tutoring"
+    assert head["tables"] == seventh["tables"] | tutoring
+    assert head["types"] == seventh["types"] | {
+        "quiz_difficulty",
+        "tutoring_message_role",
+    }
+    # Backend-only: RLS on, no policies, no client grants.
+    assert head["rls"] == seventh["rls"] | tutoring
+    assert head["policies"] == seventh["policies"]
+    assert head["authenticated_select"] == seventh["authenticated_select"]
     assert head["anon_grants"] == set()
+
+    run_alembic(fresh_engine, "downgrade", "0007_material_chunk")
+    assert snapshot(fresh_engine) == seventh
 
     run_alembic(fresh_engine, "downgrade", "0006_learning_material")
     assert snapshot(fresh_engine) == sixth
