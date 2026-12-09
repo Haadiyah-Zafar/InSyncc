@@ -1,0 +1,519 @@
+.session-page {
+  --session-canvas: #f7f7f5;
+  --session-surface: #fff;
+  --session-border: #d9dee3;
+  --session-text: #20252d;
+  --session-muted: #667085;
+  --session-action: #252b36;
+  display: flex;
+  min-height: 100dvh;
+  color: var(--session-text);
+  background: var(--session-canvas);
+  font-size: 14px;
+}
+.session-page [hidden] {
+  display: none !important;
+}
+.session-page button,
+.session-page textarea {
+  font: inherit;
+}
+.session-page button {
+  color: var(--session-text);
+  background: var(--session-surface);
+  border: 1px solid var(--session-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.session-page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.session-navigation {
+  width: 232px;
+  flex-shrink: 0;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--session-surface);
+}
+.session-brand {
+  font-size: 28px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.session-navigation > p {
+  color: var(--session-muted);
+  font-size: 11px;
+}
+.session-navigation > button {
+  border: 0;
+  text-align: left;
+}
+.session-navigation > button:first-of-type {
+  background: #eff1f2;
+}
+.session-main {
+  flex: 1;
+  min-width: 0;
+}
+.session-study-actions {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px 12px;
+}
+.lesson-review-panel {
+  position: fixed;
+  top: 160px;
+  right: 24px;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 200px);
+  overflow: auto;
+  z-index: 9;
+  background: var(--session-surface);
+  border: 1px solid var(--session-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px #0002;
+  padding: 20px;
+}
+.lesson-review-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lesson-review-panel h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.lesson-review-panel form {
+  display: grid;
+  gap: 12px;
+}
+.lesson-review-panel textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--session-border);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--session-text);
+}
+.lesson-review-panel .submitted-answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--session-canvas);
+  padding: 12px;
+}
+.lesson-review-panel li {
+  margin-bottom: 24px;
+}
+.review-disclosure {
+  font-size: 12px;
+  color: var(--session-muted);
+}
+.session-welcome {
+  min-height: 124px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 32px;
+  background: var(--session-surface);
+}
+.session-welcome p {
+  font-size: 12px;
+  color: var(--session-muted);
+  margin: 4px 0;
+}
+.session-welcome h1 {
+  font-size: 26px;
+  margin: 8px 0;
+}
+.session-welcome > button,
+.session-page button[aria-current="step"],
+.session-page .ask-form button {
+  background: var(--session-action);
+  color: white;
+}
+.session-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+}
+.session-course,
+.topic-milestones,
+.session-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--session-surface);
+  border: 1px solid var(--session-border);
+  border-radius: 14px;
+  box-shadow: 0 3px 6px #00000006;
+}
+.session-course {
+  white-space: nowrap;
+}
+.topic-milestones {
+  flex: 1;
+  justify-content: space-between;
+  gap: 8px;
+}
+.topic-milestones button {
+  flex: 1;
+  font-size: 12px;
+}
+.session-progress {
+  font-size: 12px;
+  color: var(--session-muted);
+  white-space: nowrap;
+}
+.session-canvas-area {
+  position: relative;
+  min-height: calc(100dvh - 124px);
+  background-color: var(--session-canvas);
+  background-image:
+    linear-gradient(#e9ecef80 1px, transparent 1px),
+    linear-gradient(90deg, #e9ecef80 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.is-focused .session-canvas-area {
+  min-height: calc(100dvh - 160px);
+}
+.session-disclosure {
+  margin: 0;
+  padding: 6px 24px;
+  font-size: 11px;
+  color: var(--session-muted);
+}
+.session-page .tutor-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 8;
+  border-radius: 38px;
+  min-height: 60px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+.session-board {
+  padding: 0;
+  max-width: none;
+}
+.session-board .learning-workspace {
+  display: block;
+}
+.session-board .board-workspace {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.session-board .board-toolbar {
+  position: absolute;
+  left: 24px;
+  top: 60px;
+  width: 64px;
+  padding: 6px;
+  border: 1px solid var(--session-border);
+  border-radius: 14px;
+  background: white;
+  z-index: 4;
+  gap: 10px;
+}
+.session-board .tool-group {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.session-board .board-toolbar button {
+  padding: 7px 3px;
+  width: 100%;
+  font-size: 10px;
+}
+.session-board .board-toolbar button[aria-pressed="true"] {
+  color: white;
+  background: var(--session-action);
+}
+.session-board .board-help {
+  padding-left: 110px;
+  background: transparent;
+  min-height: 32px;
+}
+.session-board .board-scroll {
+  height: calc(100dvh - 265px);
+  min-height: 520px;
+  border: 0;
+}
+.session-board .board-surface {
+  background: transparent;
+}
+.lesson-heading {
+  position: absolute;
+  top: 24px;
+  left: 100px;
+}
+.lesson-heading > p {
+  color: var(--session-muted);
+  margin: 8px 0;
+}
+.lesson-heading > p:first-child {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.lesson-heading h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+.lesson-connections {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lesson-connections line {
+  stroke: #a4afbd;
+  stroke-width: 2;
+}
+.session-board .board-object.object-stroke {
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+.object-stroke .drawing-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.drawing-content polyline {
+  fill: none;
+  stroke: #252b36;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.object-stroke .object-handle {
+  position: absolute;
+  top: -22px;
+  width: max-content;
+  padding: 2px 6px;
+  opacity: 0;
+}
+.object-stroke:hover .object-handle,
+.object-stroke.is-selected .object-handle,
+.object-stroke .object-handle:focus-visible {
+  opacity: 1;
+}
+.session-board .board-object {
+  color: var(--session-text);
+  background: white;
+  border-color: var(--session-border);
+  box-shadow: 0 3px 6px #00000006;
+}
+.session-board .object-ellipse {
+  border-radius: 50%;
+}
+.session-board .object-ellipse .object-handle {
+  padding: 5px 10px;
+  font-size: 8px;
+}
+.session-board .object-ellipse .object-handle span:last-child {
+  display: none;
+}
+.session-board .object-ellipse .object-text {
+  padding: 5px;
+  font-size: 20px;
+}
+.session-board .object-text {
+  max-height: calc(100% - 42px);
+}
+.session-page .edit-object-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  height: calc(100% - 42px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  overflow: auto;
+  cursor: text;
+}
+.session-page .object-ellipse .edit-object-content {
+  justify-content: center;
+}
+.session-page .edit-object-content .object-text,
+.session-page .edit-object-content pre {
+  max-height: none;
+}
+.session-board .board-object.is-editing {
+  overflow: visible;
+  z-index: 4;
+}
+.inline-object-editor {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: max(100%, 260px);
+  padding: 8px;
+  height: max(calc(100% - 42px), 220px);
+  background: white;
+  border: 1px solid var(--session-border);
+  border-radius: 8px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(40px, 1fr) auto;
+}
+.inline-object-editor label,
+.inline-object-editor textarea {
+  grid-column: 1 / -1;
+}
+.inline-object-editor textarea {
+  min-height: 0;
+  height: 100%;
+  resize: none;
+}
+.inline-object-editor button {
+  padding: 5px !important;
+  font-size: 11px !important;
+}
+.session-board .board-object pre {
+  max-height: calc(100% - 42px);
+}
+.session-board .board-status {
+  color: var(--session-muted);
+  background: white;
+  font-size: 12px;
+}
+.session-board .board-details {
+  padding-left: 110px;
+  background: white;
+}
+.canvas-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  background: white;
+  border: 1px solid var(--session-border);
+  border-radius: 12px;
+  margin: 12px 24px;
+}
+.canvas-zoom button {
+  border: 0;
+}
+.session-board .tutor-panel,
+.welcome-tutor {
+  position: fixed;
+  right: 24px;
+  top: 160px;
+  width: 354px;
+  max-height: calc(100dvh - 265px);
+  overflow: auto;
+  z-index: 7;
+  border: 1px solid var(--session-border);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 3px 12px #0000000a;
+}
+.session-board .tutor-heading {
+  gap: 8px;
+  padding: 18px;
+}
+.session-board .tutor-mark {
+  display: none;
+}
+.session-board .close-tutor {
+  margin-left: auto;
+}
+.session-board .tutor-intro {
+  background: #eff1f2;
+  padding: 14px 18px;
+}
+.session-board .tutor-intro h3 {
+  font-size: 13px;
+}
+.session-board .tutor-intro p {
+  font-size: 12px;
+}
+.session-board .tutor-messages {
+  max-height: 300px;
+}
+.session-board .tutor-message {
+  padding: 14px 18px;
+}
+.session-board .ask-form {
+  padding: 18px;
+}
+.welcome-tutor {
+  padding: 22px;
+}
+.lesson-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  background: white;
+}
+@media (max-width: 1100px) {
+  .session-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .topic-milestones {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .session-progress {
+    margin-left: auto;
+  }
+  .session-navigation {
+    width: 180px;
+  }
+}
+@media (max-width: 600px) {
+  .session-navigation {
+    width: 130px;
+    padding: 20px 10px;
+    gap: 12px;
+  }
+  .session-welcome {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+  .session-welcome h1 {
+    font-size: 21px;
+  }
+  .session-controls {
+    padding: 12px;
+  }
+  .session-course {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .topic-milestones button {
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+  .session-board .tutor-panel,
+  .welcome-tutor {
+    width: calc(100% - 32px);
+    right: 16px;
+    top: 160px;
+  }
+  .lesson-pagination {
+    gap: 10px;
+    font-size: 11px;
+  }
+  .lesson-pagination button {
+    padding: 8px;
+  }
+}

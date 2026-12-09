@@ -8,7 +8,7 @@ afterEach(() => vi.unstubAllGlobals());
 it("shows honest unauthenticated content and recovers from unknown routes", async () => {
   const user = userEvent.setup();
   render(
-    <MemoryRouter initialEntries={["/student/private"]}>
+    <MemoryRouter initialEntries={["/no-such-page"]}>
       <App />
     </MemoryRouter>,
   );
