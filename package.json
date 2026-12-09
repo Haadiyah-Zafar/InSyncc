@@ -23,6 +23,7 @@
     "db:revision": "uv run --project backend --locked alembic -c backend/alembic.ini revision",
     "llm:smoke": "uv run --directory backend --locked python -m app.llm.smoke",
     "auth:seed-teacher": "uv run --directory backend --locked python -m app.auth.seed_teacher",
+    "demo:seed": "uv run --directory backend --locked python -m app.demo_seed",
     "dev:frontend": "npm run dev --workspace @insync/frontend",
     "build:frontend": "npm run build --workspace @insync/frontend",
     "typecheck:frontend": "npm run typecheck --workspace @insync/frontend",

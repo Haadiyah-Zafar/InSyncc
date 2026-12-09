@@ -7,13 +7,13 @@ from pathlib import Path
 
 import anyio.to_thread
 from agents.core.worker import Register, workflow_runtime
-from agents.workflows import register_workflows
+from agents.workflows import WorkflowServices, register_workflows
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from redis.asyncio import Redis
 from starlette.exceptions import HTTPException
 
-from app.api import classes, jobs, me, topics, yjs_proof
+from app.api import classes, jobs, materials, me, topics, yjs_proof
 from app.api.health import router
 from app.api.yjs_proof import CollaborationHub
 from app.auth.tokens import TokenVerifier
@@ -23,6 +23,7 @@ from app.errors import AppError, app_error, http_error, validation_error
 from app.llm import build_llm_services
 from app.logging import configure_logging
 from app.middleware import RequestContextMiddleware
+from app.services.material_storage import MaterialStorage
 from app.services.readiness import Readiness
 from app.services.yjs_control import ControlRegistry
 
@@ -32,7 +33,7 @@ logger = logging.getLogger("insync.lifecycle")
 def create_app(
     settings: Settings | None = None,
     collaboration_store: Path | None = None,
-    workflows: Register = register_workflows,
+    workflows: Register | None = None,
 ) -> FastAPI:
     settings = settings if settings is not None else load_settings()
     configure_logging()
@@ -51,6 +52,16 @@ def create_app(
     # Supabase Auth (issue #21): tokens are verified locally; signing keys are
     # fetched on first use and cached. Without a URL, signed-in endpoints answer
     # 503 auth_unavailable.
+    # Material files in Supabase Storage (issue #27), with the server-side
+    # service-role key. Without it, uploads and downloads answer 503.
+    storage = (
+        MaterialStorage(
+            settings.supabase_url,
+            settings.supabase_service_role_key.get_secret_value(),
+        )
+        if settings.supabase_url and settings.supabase_service_role_key is not None
+        else None
+    )
     auth = (
         TokenVerifier(settings.supabase_url, jwt_secret=settings.supabase_jwt_secret)
         if settings.supabase_url
@@ -70,8 +81,13 @@ def create_app(
         if database is not None:
             # Workflows and the background worker (issues #17, #19). Nothing is
             # opened while no workflow is registered.
+            register = workflows or (
+                lambda router: register_workflows(
+                    router, WorkflowServices(database.sessions, storage)
+                )
+            )
             app.state.workflows = runtimes.enter_context(
-                workflow_runtime(database.engine.url, database.sessions, workflows)
+                workflow_runtime(database.engine.url, database.sessions, register)
             )
             if app.state.workflows is not None and settings.worker_enabled:
                 # An AnyIO worker thread, so agents reach the model gateway on this
@@ -112,6 +128,8 @@ def create_app(
             await llm.aclose()
             if auth is not None:
                 await auth.aclose()
+            if storage is not None:
+                storage.close()
 
     app = FastAPI(
         title="InSync API",
@@ -128,6 +146,7 @@ def create_app(
     app.state.llm = llm
     app.state.auth = auth
     app.state.workflows = None
+    app.state.material_storage = storage
     app.add_middleware(RequestContextMiddleware)
     app.add_exception_handler(AppError, app_error)
     app.add_exception_handler(HTTPException, http_error)
@@ -136,6 +155,7 @@ def create_app(
     app.include_router(me.router)
     app.include_router(classes.router)
     app.include_router(topics.router)
+    app.include_router(materials.router)
     app.include_router(jobs.router)
     if settings.environment == "development":
         # The #20 proof endpoints are development-only and are never mounted in test or production.

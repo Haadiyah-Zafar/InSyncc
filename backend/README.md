@@ -194,6 +194,56 @@ header (P0-09 C2); a create with a key already used returns the record it made
   `topic_exists`, `concept_exists`). Lists are sorted by name; empty lists are
   `[]`. There is no delete for topics or concepts.
 
+## Learning materials (issue #27)
+
+Teachers upload PDF, DOCX, Markdown or TXT files up to 10 MB (P0-07 S5) to a
+topic. Files go to the private `materials` bucket in Supabase Storage (S4),
+which the backend creates on first use. Only the backend reaches Storage, with
+`INSYNC_SUPABASE_SERVICE_ROLE_KEY`; without it, material endpoints answer 503
+`storage_unavailable`.
+
+| Method and path                | Who                              | What                                                            |
+| ------------------------------ | -------------------------------- | --------------------------------------------------------------- |
+| `POST /topics/{id}/materials`  | Class teacher                    | Multipart `file` and optional `title`; `Idempotency-Key`        |
+| `GET /topics/{id}/materials`   | Class teacher, enrolled students | The topic's materials, newest first                             |
+| `GET /materials/{id}`          | Class teacher, enrolled students | One material; the teacher also sees `job_id` and the error code |
+| `GET /materials/{id}/download` | Class teacher, enrolled students | A private link to the original, valid for 5 minutes             |
+| `DELETE /materials/{id}`       | Class teacher                    | Removes the material and its file                               |
+| `POST /materials/{id}/retry`   | Class teacher                    | Processes a failed material again                               |
+
+- **Checks.** The extension must be approved and the content must match it
+  (`%PDF-`, a DOCX package, or UTF-8 text). Refusals are 422
+  (`unsupported_file_type`, `file_content_mismatch`, `empty_file`) or 413
+  (`file_too_large`), and nothing is stored.
+- **Same file, same material.** The file is stored at
+  `<class>/<topic>/<sha256>/<file name>`. Uploading identical content to the same
+  topic again returns the existing material (200). To change a material, delete
+  it and upload the new file (user decisions, 9 Dec 2026).
+- **Processing.** A new material is `processing` and a `material.uploaded` job is
+  queued for the background worker. The #27 step checks that the stored file is
+  intact; #28 adds text extraction, chunks and embeddings and marks it `ready`.
+  A job that finally fails marks the material `failed`, and the teacher sees the
+  reason in `processing_error` (for example `file_missing`). If the queue itself
+  is unavailable, the material is `failed` with `not_queued`.
+- **Access** follows topics: enrolled students read and download, an invitee
+  gets 403 `not_enrolled`, anyone else 404. Row-level security on
+  `learning_material` gives clients the same read rights. An archived class
+  takes no uploads or deletes.
+
+**Demo class.** After seeding a teacher, one command creates the class
+"InSync demo: Programming Fundamentals" with the twelve syllabus topics, their
+concept units and the synthetic materials from `fixtures/materials`, uploaded
+through the same code as the API. Running it again changes nothing.
+
+```bash
+npm run demo:seed -- --teacher-email teacher@example.test
+npm run demo:seed -- --teacher-email teacher@example.test   --other-teacher-email teacher2@example.test --invite student@example.test
+```
+
+`--other-teacher-email` adds a second class with the isolation material;
+`--invite` sends invitations to existing student accounts. Start the backend so
+its worker processes the queued materials.
+
 ## Database and migrations
 
 Issue #16 adds SQLAlchemy 2 models (`app/db/models.py`), Alembic revisions
