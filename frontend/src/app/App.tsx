@@ -40,6 +40,20 @@ import {
   BoardRedirect,
   SessionHistory,
 } from "../features/student/History";
+import {
+  MyProgress,
+  ScratchBoard,
+  SuggestionExample,
+} from "../features/student/SampleScreens";
+import { GroupWorkspace } from "../features/group/GroupWorkspace";
+import {
+  GroupsPage,
+  QuestionsPage,
+  RecommendationsPage,
+} from "../features/teacher/ReviewPages";
+import { InsightsPage } from "../features/teacher/InsightsPage";
+import { NewQuizPage, QuizzesPage } from "../features/teacher/QuizPages";
+import { ObservePage, SessionsPage } from "../features/teacher/SessionPages";
 
 export function App() {
   return (
@@ -154,29 +168,24 @@ function RoleHome() {
   return <Navigate to="/teacher" replace />;
 }
 
-// Teacher screens (design V1 "Teacher"). Slice 2: Dashboard, Class and
-// Materials are live; the rest show the earlier previews until slice 3.
+// Teacher screens (design V1 "Teacher"). Dashboard material gaps, Class and
+// Materials are live; the other screens use sample values until their
+// backends exist (see docs/demo-pathway.md).
 function TeacherRoutes() {
   const page = (content: ReactNode) => <TeacherLayout>{content}</TeacherLayout>;
-  const later = (title: string) =>
-    page(
-      <section className="card stack">
-        <h1 className="display display-m">{title}</h1>
-        <p className="muted-v1">This screen is coming next.</p>
-      </section>,
-    );
   return (
     <Routes>
       <Route index element={page(<TeacherDashboard />)} />
       <Route path="class" element={page(<ClassPage />)} />
       <Route path="materials" element={page(<MaterialsPage />)} />
-      <Route path="questions" element={page(<QuizPreview />)} />
-      <Route path="groups" element={page(<GroupingPreview />)} />
-      <Route path="insights" element={page(<ProgressPreview />)} />
-      <Route path="recommendations" element={later("Recommendations")} />
-      <Route path="sessions" element={later("Learning sessions")} />
-      <Route path="live" element={later("Live groups")} />
-      <Route path="quizzes" element={later("Quizzes")} />
+      <Route path="recommendations" element={page(<RecommendationsPage />)} />
+      <Route path="questions" element={page(<QuestionsPage />)} />
+      <Route path="groups" element={page(<GroupsPage />)} />
+      <Route path="insights" element={page(<InsightsPage />)} />
+      <Route path="sessions" element={page(<SessionsPage />)} />
+      <Route path="live" element={page(<ObservePage />)} />
+      <Route path="quizzes" element={page(<QuizzesPage />)} />
+      <Route path="quizzes/new" element={page(<NewQuizPage />)} />
       <Route path="*" element={<Navigate to="/teacher" replace />} />
     </Routes>
   );
@@ -195,8 +204,10 @@ function StudentRoutes() {
       <Route index element={withLayout(<StudentHome />)} />
       <Route path="history" element={withLayout(<AllSessions />)} />
       <Route path="board" element={<BoardRedirect />} />
-      <Route path="group" element={withLayout(<SharedEditorProof />)} />
-      <Route path="progress" element={withLayout(<ProgressPreview />)} />
+      <Route path="group" element={<GroupWorkspace />} />
+      <Route path="progress" element={withLayout(<MyProgress />)} />
+      <Route path="scratch" element={<ScratchBoard />} />
+      <Route path="example" element={<SuggestionExample />} />
       <Route path="topics/:topicId/start" element={<SessionStart />} />
       <Route path="sessions/:sessionId" element={<SessionScreen />} />
       <Route

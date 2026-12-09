@@ -175,6 +175,12 @@ export function SessionScreen() {
       <div className="session-body">
         <nav className="session-topics" aria-label="Session topics">
           <p className="eyebrow-v1">This session</p>
+          <Link to="/student/scratch">
+            Scratch board
+            <span className="caption" style={{ display: "block" }}>
+              Your own space
+            </span>
+          </Link>
           <a href="#board" aria-current="page">
             {topic.name}
             <span className="caption" style={{ display: "block" }}>

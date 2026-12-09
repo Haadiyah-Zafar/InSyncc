@@ -90,6 +90,33 @@ student@example.test`. It creates the class, the 12 topics and the 12
 Then show T02, T04 and T07 as **design prototypes**, saying they are designed and
 their rules decided, with the agents coming next.
 
+## Where each screen lives after the three V1 slices
+
+Decided on 9 Dec 2026: every V1 screen is built; screens without a backend use
+made-up values with no "sample" tag in the UI. The sample values live in
+`frontend/src/features/teacher/samples.ts` and
+`frontend/src/features/student/samples.ts`, use the demo class's Loops topic,
+and are never sent to the API. Decisions on sample screens stay on the page and
+are lost on reload.
+
+| Screen                    | Route                      | Data                                                     |
+| ------------------------- | -------------------------- | -------------------------------------------------------- |
+| 03 Scratch board          | `/student/scratch`         | Board only; nothing saved                                |
+| 05 Tutor suggestion       | `/student/example`         | Sample lesson; each change approved on its own           |
+| 08 Shared group workspace | `/student/group`           | Sample Group Maple                                       |
+| My progress               | `/student/progress`        | Sample fractions                                         |
+| T02 Recommendations       | `/teacher/recommendations` | Sample                                                   |
+| T03 Quiz question review  | `/teacher/questions`       | Sample                                                   |
+| T04 Group proposal        | `/teacher/groups`          | Sample                                                   |
+| T06 Observe a live group  | `/teacher/live`            | Sample                                                   |
+| T07 Insights              | `/teacher/insights`        | Sample                                                   |
+| T09 Quizzes               | `/teacher/quizzes`         | Sample                                                   |
+| T10 New quiz              | `/teacher/quizzes/new`     | Live topics and concepts; drafting is sample             |
+| T11 Learning session      | `/teacher/sessions`        | Live topics and ready-file counts; the session is sample |
+
+The earlier standalone previews stay at `/quiz-preview`, `/grouping-preview`,
+`/progress-preview` and `/shared-editor-proof` (the #20 Yjs proof).
+
 ## Frontend work this needs
 
 1. **API client** (`frontend/src/lib/api.ts`). It has only GET, with a 10 s

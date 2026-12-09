@@ -3,14 +3,15 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { api } from "../../lib/insync";
 import { loadClass } from "./classData";
+import { SAMPLE_PROGRESS } from "./samples";
 import { greeting, useLoad } from "./useLoad";
 
 // Sample values for cards whose backend is not built yet (Progress #39, groups #47).
-const SAMPLE_PROGRESS = [
-  { concept: "Iteration and state updates", value: 0.87, state: "strong" },
-  { concept: "Termination and bounds", value: 0.64, state: "developing" },
-  { concept: "Basic types and operators", value: 0.46, state: "practise" },
-];
+const PROGRESS_LABEL = {
+  strong: "strong",
+  developing: "developing",
+  weak: "practise",
+} as const;
 
 export function StudentHome() {
   const { displayName } = useAuth();
@@ -203,14 +204,16 @@ export function StudentHome() {
                 >
                   <span>{p.concept}</span>
                   <span className="caption">
-                    {Math.round(p.value * 100)}% · {p.state}
+                    {Math.round((p.correct / p.total) * 100)}% ·{" "}
+                    {PROGRESS_LABEL[p.state]}
                   </span>
                 </div>
                 <div className="bar">
-                  <span style={{ width: `${p.value * 100}%` }} />
+                  <span style={{ width: `${(p.correct / p.total) * 100}%` }} />
                 </div>
               </div>
             ))}
+            <Link to="/student/progress">See all progress</Link>
           </section>
 
           <section className="card stack">

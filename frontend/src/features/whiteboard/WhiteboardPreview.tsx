@@ -777,16 +777,26 @@ export function WhiteboardPreview({
                   })}
                 </svg>
               )}
-              {!state.objects.length && !sessionView && (
-                <div className="board-empty">
-                  <span aria-hidden="true">✦</span>
-                  <h2>A little room for a big idea.</h2>
-                  <p>
-                    Add a note, sketch a concept with shapes, or approve a
-                    sample activity to begin.
-                  </p>
-                </div>
-              )}
+              {!state.objects.length &&
+                (sessionView ? (
+                  // Design V1 "03 Scratch board".
+                  <div className="board-empty">
+                    <h2>A clean slate.</h2>
+                    <p>
+                      Jot down what you already know, paste some code, or open a
+                      topic to start from its lesson cards.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="board-empty">
+                    <span aria-hidden="true">✦</span>
+                    <h2>A little room for a big idea.</h2>
+                    <p>
+                      Add a note, sketch a concept with shapes, or approve a
+                      sample activity to begin.
+                    </p>
+                  </div>
+                ))}
               {state.objects.map((object, index) => {
                 const position =
                   gesture?.kind === "move" && gesture.id === object.id
@@ -1019,9 +1029,13 @@ export function WhiteboardPreview({
           <div className="tutor-intro">
             <h3>{lesson?.title ?? "One idea at a time."}</h3>
             <p>
-              {lesson
-                ? "Ask about this sample lesson or circle an object. Replies are prepared examples; live AI is awaiting integration."
-                : "Try a Python loops activity. Sample responses let you explore the interaction before live tutoring is connected."}
+              {askTutor
+                ? "Ask about this topic, or circle part of the board with Ask + circle. Answers come from your class materials, and nothing goes on your board until you approve it."
+                : sessionView && !lesson
+                  ? "Circle a note or code card with Ask + circle and I’ll explain it. Nothing goes on your board until you approve it."
+                  : lesson
+                    ? "Ask about this sample lesson or circle an object. Replies are prepared examples; live AI is awaiting integration."
+                    : "Try a Python loops activity. Sample responses let you explore the interaction before live tutoring is connected."}
             </p>
             {!sessionView && (
               <Button
