@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "note": "Approved fixtures (P0-01 section 4): two synthetic teachers, two isolated classes, twelve synthetic students (six per class). No real names, emails or identities.",
+  "teachers": [
+    {"id": "syn-t1", "display_name": "Synthetic Teacher 1", "role": "teacher"},
+    {"id": "syn-t2", "display_name": "Synthetic Teacher 2", "role": "teacher"}
+  ],
+  "classes": [
+    {"id": "CLS-A", "name": "Synthetic Programming Fundamentals A", "teacher_id": "syn-t1", "material_ids": ["MAT-01", "MAT-02", "MAT-03", "MAT-04", "MAT-05", "MAT-06", "MAT-07", "MAT-08", "MAT-09", "MAT-10", "MAT-11", "MAT-12"]},
+    {"id": "CLS-B", "name": "Synthetic Programming Fundamentals B", "teacher_id": "syn-t2", "material_ids": ["MAT-B01"]}
+  ],
+  "students": [
+    {"id": "syn-s01", "display_name": "Synthetic Student 01", "class_id": "CLS-A", "membership_status": "accepted"},
+    {"id": "syn-s02", "display_name": "Synthetic Student 02", "class_id": "CLS-A", "membership_status": "accepted"},
+    {"id": "syn-s03", "display_name": "Synthetic Student 03", "class_id": "CLS-A", "membership_status": "accepted"},
+    {"id": "syn-s04", "display_name": "Synthetic Student 04", "class_id": "CLS-A", "membership_status": "accepted"},
+    {"id": "syn-s05", "display_name": "Synthetic Student 05", "class_id": "CLS-A", "membership_status": "accepted"},
+    {"id": "syn-s06", "display_name": "Synthetic Student 06", "class_id": "CLS-A", "membership_status": "invited"},
+    {"id": "syn-s07", "display_name": "Synthetic Student 07", "class_id": "CLS-B", "membership_status": "accepted"},
+    {"id": "syn-s08", "display_name": "Synthetic Student 08", "class_id": "CLS-B", "membership_status": "accepted"},
+    {"id": "syn-s09", "display_name": "Synthetic Student 09", "class_id": "CLS-B", "membership_status": "accepted"},
+    {"id": "syn-s10", "display_name": "Synthetic Student 10", "class_id": "CLS-B", "membership_status": "accepted"},
+    {"id": "syn-s11", "display_name": "Synthetic Student 11", "class_id": "CLS-B", "membership_status": "rejected"},
+    {"id": "syn-s12", "display_name": "Synthetic Student 12", "class_id": "CLS-B", "membership_status": "accepted"}
+  ],
+  "load_sessions": {
+    "note": "Fourteen simulated authenticated sessions for the load and reconnect check (P0-01 section 7 step 7). Each measured run uses 100 ordinary API operations and 100 permitted editor updates.",
+    "sessions": [
+      {"session_id": "load-t1", "role": "teacher", "user_id": "syn-t1"},
+      {"session_id": "load-t2", "role": "teacher", "user_id": "syn-t2"},
+      {"session_id": "load-s01", "role": "student", "user_id": "syn-s01"},
+      {"session_id": "load-s02", "role": "student", "user_id": "syn-s02"},
+      {"session_id": "load-s03", "role": "student", "user_id": "syn-s03"},
+      {"session_id": "load-s04", "role": "student", "user_id": "syn-s04"},
+      {"session_id": "load-s05", "role": "student", "user_id": "syn-s05"},
+      {"session_id": "load-s07", "role": "student", "user_id": "syn-s07"},
+      {"session_id": "load-s08", "role": "student", "user_id": "syn-s08"},
+      {"session_id": "load-s09", "role": "student", "user_id": "syn-s09"},
+      {"session_id": "load-s10", "role": "student", "user_id": "syn-s10"},
+      {"session_id": "load-s12", "role": "student", "user_id": "syn-s12"},
+      {"session_id": "load-s06", "role": "student", "user_id": "syn-s06"},
+      {"session_id": "load-s11", "role": "student", "user_id": "syn-s11"}
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "area_id": "A09",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "OOP-1-E1",
+      "concept_id": "OOP-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What is an object in Python?",
+      "options": [
+        "An instance created from a class",
+        "A type of loop",
+        "A function name",
+        "A class blueprint only"
+      ],
+      "answer_index": 0,
+      "explanation": "A class describes a kind of thing. An object is one instance made from that class.",
+      "mistake_type": "class_vs_instance_attribute"
+    },
+    {
+      "id": "OOP-1-E2",
+      "concept_id": "OOP-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What is the job of __init__ in a class?",
+      "options": [
+        "Deletes objects",
+        "Sets up a new object's starting attributes",
+        "Prints the class name",
+        "Stops the program"
+      ],
+      "answer_index": 1,
+      "explanation": "__init__ runs when an object is created and sets its initial state.",
+      "mistake_type": "constructor_not_called"
+    },
+    {
+      "id": "OOP-1-M1",
+      "concept_id": "OOP-1",
+      "level": "medium",
+      "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\nd = Dog('Rex')\nprint(d.name)",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "Dog",
+        "Rex",
+        "name"
+      ],
+      "answer_index": 2,
+      "explanation": "self.name stores 'Rex' on the object d.",
+      "mistake_type": "forgot_self"
+    },
+    {
+      "id": "OOP-1-M2",
+      "concept_id": "OOP-1",
+      "level": "medium",
+      "code": "class Counter:\n    def __init__(self):\n        count = 0\n\nc = Counter()\nprint(hasattr(c, 'count'))",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "0",
+        "True",
+        "False"
+      ],
+      "answer_index": 3,
+      "explanation": "count is a local variable inside __init__. It is never stored on the object, so c has no count attribute.",
+      "mistake_type": "forgot_self"
+    },
+    {
+      "id": "OOP-1-H1",
+      "concept_id": "OOP-1",
+      "level": "hard",
+      "code": "class A:\n    items = []\n\na1 = A()\na2 = A()\na1.items.append(1)\nprint(a2.items)",
+      "stem": "What is printed?",
+      "options": [
+        "[1]",
+        "Error",
+        "None",
+        "[]"
+      ],
+      "answer_index": 0,
+      "explanation": "items is a class attribute, shared by all instances. Appending through a1 changes the list that a2 also sees.",
+      "mistake_type": "class_vs_instance_attribute"
+    },
+    {
+      "id": "OOP-1-H2",
+      "concept_id": "OOP-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which approach gives each student object its own score?",
+      "options": [
+        "A class attribute score = 0 shared by all students",
+        "self.score = 0 inside __init__",
+        "A global variable named score",
+        "score = 0 at module level"
+      ],
+      "answer_index": 1,
+      "explanation": "An instance attribute set in __init__ belongs to one object.",
+      "mistake_type": "class_vs_instance_attribute"
+    },
+    {
+      "id": "OOP-2-E1",
+      "concept_id": "OOP-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What does a method usually do with the object's data?",
+      "options": [
+        "Converts it to text only",
+        "Ignores it",
+        "Reads or updates it through self",
+        "Deletes the class"
+      ],
+      "answer_index": 2,
+      "explanation": "Methods receive the object as self and use it to read or change the object's attributes.",
+      "mistake_type": "method_not_updating_state"
+    },
+    {
+      "id": "OOP-2-E2",
+      "concept_id": "OOP-2",
+      "level": "easy",
+      "code": "class Box:\n    def __init__(self):\n        self.n = 0\n    def add(self):\n        self.n += 1\n\nb = Box()\nb.add()\nb.add()\nprint(b.n)",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "0",
+        "1",
+        "2"
+      ],
+      "answer_index": 3,
+      "explanation": "Each call to add increases self.n by 1, so after two calls n is 2.",
+      "mistake_type": "method_not_updating_state"
+    },
+    {
+      "id": "OOP-2-M1",
+      "concept_id": "OOP-2",
+      "level": "medium",
+      "code": "class Box2:\n    def __init__(self):\n        self.n = 0\n    def add(self):\n        n = self.n + 1\n\nb = Box2()\nb.add()\nprint(b.n)",
+      "stem": "What is printed?",
+      "options": [
+        "0",
+        "Error",
+        "None",
+        "1"
+      ],
+      "answer_index": 0,
+      "explanation": "n = self.n + 1 creates a local variable. The object's attribute self.n is never changed.",
+      "mistake_type": "method_not_updating_state"
+    },
+    {
+      "id": "OOP-2-M2",
+      "concept_id": "OOP-2",
+      "level": "medium",
+      "code": null,
+      "stem": "What does writing b.add without parentheses produce?",
+      "options": [
+        "It calls the method",
+        "A reference to the method, not a call",
+        "Always an error",
+        "The value of the attribute n"
+      ],
+      "answer_index": 1,
+      "explanation": "Without parentheses, the name refers to the method object. The method only runs when it is called.",
+      "mistake_type": "method_call_without_parentheses"
+    },
+    {
+      "id": "OOP-2-H1",
+      "concept_id": "OOP-2",
+      "level": "hard",
+      "code": "class T:\n    tags = []\n    def add(self, t):\n        T.tags.append(t)\n\nx = T()\ny = T()\nx.add('a')\nprint(y.tags)",
+      "stem": "What is printed?",
+      "options": [
+        "None",
+        "[]",
+        "['a']",
+        "Error"
+      ],
+      "answer_index": 2,
+      "explanation": "tags is one list shared by the class, so both x and y see the 'a' added through x.",
+      "mistake_type": "shared_class_attribute_mutation"
+    },
+    {
+      "id": "OOP-2-H2",
+      "concept_id": "OOP-2",
+      "level": "hard",
+      "code": null,
+      "stem": "Which design keeps each bank account's balance independent?",
+      "options": [
+        "balance as a global variable",
+        "balance stored in one module-level list",
+        "balance as a class attribute",
+        "self.balance set in __init__"
+      ],
+      "answer_index": 3,
+      "explanation": "An instance attribute gives each account its own balance. The other options share one value between accounts.",
+      "mistake_type": "shared_class_attribute_mutation"
+    }
+  ]
+}

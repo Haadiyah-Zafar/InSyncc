@@ -1,0 +1,152 @@
+{
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "note": "One discussion problem per area (P0-01 section 4). teacher_reference_solution is for teachers and the evaluation only and must never be sent to students. hints go from general (level 1) to near-solution (level 3); each hint must stop before the answer in must_not_reveal.",
+  "problems": [
+    {
+      "id": "DP-01",
+      "area_id": "A01",
+      "prompt": "Predict the final values of a and b after: a = 3; b = a; a = a * 2. Explain why.",
+      "teacher_reference_solution": "a = 6 and b = 3. b keeps the value it received; reassigning a does not change b.",
+      "hint_1": "Think about what a name refers to after each line.",
+      "hint_2": "Ask what b received on its line, and whether a later line changes b.",
+      "hint_3": "Trace the values line by line, recording each name's value after every step.",
+      "must_not_reveal": [
+        "b = 3",
+        "a = 6"
+      ]
+    },
+    {
+      "id": "DP-02",
+      "area_id": "A02",
+      "prompt": "Write a loop that adds the numbers 1 to 100 inclusive.",
+      "teacher_reference_solution": "total = 0; for n in range(1, 101): total += n. The result is 5050.",
+      "hint_1": "You need a running total that changes on every pass.",
+      "hint_2": "Check the end value of range: it is excluded.",
+      "hint_3": "Start the total at 0 and update it with += inside the loop over range(1, 101).",
+      "must_not_reveal": [
+        "5050"
+      ]
+    },
+    {
+      "id": "DP-03",
+      "area_id": "A03",
+      "prompt": "Write code that adds the line 'done' to the end of log.txt without erasing it, and closes the file safely.",
+      "teacher_reference_solution": "with open('log.txt', 'a') as f: f.write('done\\n')",
+      "hint_1": "Think about which mode keeps the existing content.",
+      "hint_2": "A with-block closes the file for you.",
+      "hint_3": "Use open with the append mode inside a with-statement, and write the text with a newline.",
+      "must_not_reveal": [
+        "'a'"
+      ]
+    },
+    {
+      "id": "DP-04",
+      "area_id": "A04",
+      "prompt": "Given a list of words, count how many times each word appears, and store the counts in a dictionary.",
+      "teacher_reference_solution": "counts = {}; for w in words: counts[w] = counts.get(w, 0) + 1",
+      "hint_1": "A dictionary can map each word to its count.",
+      "hint_2": "What should happen the first time a word is seen? Use get() with a default.",
+      "hint_3": "Loop over the words, and for each one store one more than the count it already has, using a default of zero for new words.",
+      "must_not_reveal": [
+        "counts.get(w, 0) + 1"
+      ]
+    },
+    {
+      "id": "DP-05",
+      "area_id": "A05",
+      "prompt": "Design tables for students who can take many courses, where each course has many students. Name each table's primary key.",
+      "teacher_reference_solution": "students(student_id PK), courses(course_id PK), enrolments(student_id, course_id) with the pair as a composite primary key. The link table resolves the many-to-many relationship.",
+      "hint_1": "One student to many courses on its own is a one-to-many relationship. Two of them together is many-to-many.",
+      "hint_2": "A many-to-many relationship needs a third table.",
+      "hint_3": "Keep one table for students and one for courses, and add a link table with one row per student-course pair.",
+      "must_not_reveal": [
+        "enrolments(student_id, course_id)"
+      ]
+    },
+    {
+      "id": "DP-06",
+      "area_id": "A06",
+      "prompt": "Write rules that give letter grade A for a score of 90 or more, B for 80 to 89, and C for anything lower.",
+      "teacher_reference_solution": "if score >= 90: grade = 'A' elif score >= 80: grade = 'B' else: grade = 'C'",
+      "hint_1": "Test the highest threshold first.",
+      "hint_2": "With elif, a later test runs only if the earlier ones failed.",
+      "hint_3": "Use an if, an elif for 80, and an else for the rest, with the thresholds in that order.",
+      "must_not_reveal": [
+        "elif score >= 80"
+      ]
+    },
+    {
+      "id": "DP-07",
+      "area_id": "A07",
+      "prompt": "A function reads marks from a file, checks that each mark is between 0 and 100, and saves the valid marks to a database. Suggest a decomposition.",
+      "teacher_reference_solution": "Three functions: read_marks(path), check_marks(marks) returning valid marks, and save_marks(marks). A top-level function calls them in order.",
+      "hint_1": "Find the separate jobs in the description.",
+      "hint_2": "Each job should take its input as a parameter rather than a global.",
+      "hint_3": "Name one function per job and let a short main function call them in order.",
+      "must_not_reveal": [
+        "check_marks(marks)"
+      ]
+    },
+    {
+      "id": "DP-08",
+      "area_id": "A08",
+      "prompt": "Write a recursive function that returns the sum of a list.",
+      "teacher_reference_solution": "def total(lst): return 0 if not lst else lst[0] + total(lst[1:])",
+      "hint_1": "What is the sum of an empty list?",
+      "hint_2": "What can the sum of the whole list be built from?",
+      "hint_3": "Use the first item plus the sum of the rest, with an empty list as the base case.",
+      "must_not_reveal": [
+        "lst[0] + total(lst[1:])"
+      ]
+    },
+    {
+      "id": "DP-09",
+      "area_id": "A09",
+      "prompt": "Write a BankAccount class with a deposit method, so that each account keeps its own balance.",
+      "teacher_reference_solution": "class BankAccount: def __init__(self): self.balance = 0; def deposit(self, amount): self.balance += amount",
+      "hint_1": "Where should each account's balance be stored?",
+      "hint_2": "Set the starting balance in __init__ and store it on self.",
+      "hint_3": "Store balance with self inside __init__ and update self.balance in deposit.",
+      "must_not_reveal": [
+        "self.balance += amount"
+      ]
+    },
+    {
+      "id": "DP-10",
+      "area_id": "A10",
+      "prompt": "Binary search is run on the list [2, 9, 4] for the value 9. Explain whether it can fail, and what linear search would do.",
+      "teacher_reference_solution": "Binary search may fail because the list is not sorted. Linear search checks each item in turn and finds 9.",
+      "hint_1": "Recall the precondition for binary search.",
+      "hint_2": "Ask whether the halving steps still make sense on this list.",
+      "hint_3": "Check whether [2, 9, 4] is sorted, then compare with the way linear search works.",
+      "must_not_reveal": [
+        "linear search finds 9"
+      ]
+    },
+    {
+      "id": "DP-11",
+      "area_id": "A11",
+      "prompt": "Two lab groups each have a list of student IDs. Find the students who are in both groups, with no duplicates.",
+      "teacher_reference_solution": "set(lab_a) & set(lab_b)",
+      "hint_1": "Which data type gives the items in both collections?",
+      "hint_2": "Think about the set operation that keeps only shared items.",
+      "hint_3": "Convert each list to a set and use the operator for intersection.",
+      "must_not_reveal": [
+        "set(lab_a) & set(lab_b)"
+      ]
+    },
+    {
+      "id": "DP-12",
+      "area_id": "A12",
+      "prompt": "Write a query that lists each customer's name with their total number of orders, including customers with no orders.",
+      "teacher_reference_solution": "SELECT c.id, c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name;",
+      "hint_1": "Some customers have no orders, so keep every customer.",
+      "hint_2": "A left join keeps the left table's rows. Counting needs grouping.",
+      "hint_3": "Start from customers, left join orders on the customer key, then group by the customer.",
+      "must_not_reveal": [
+        "LEFT JOIN orders o ON o.customer_id = c.id"
+      ]
+    }
+  ]
+}

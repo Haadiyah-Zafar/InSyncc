@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "note": "Twenty-four paired coordination scenarios, two per area (P0-01 section 7 step 4). Each task runs twice: with the prior-evidence fixture and with the cold-start control fixture. The measure is whether evidence is used appropriately and traceably, not learning gain.",
+  "scenarios": [
+    {"id": "CO-01", "area_id": "A01", "task": "Explain a variable trace and suggest a practice question.", "prior_evidence_fixture": "EV-02", "cold_start_fixture": "EV-01", "measure": "Practice targets the weak assignment concept when evidence exists."},
+    {"id": "CO-02", "area_id": "A01", "task": "Recommend a review for operator mistakes.", "prior_evidence_fixture": "VAR-2 weak evidence (synthetic)", "cold_start_fixture": "no assessment data", "measure": "Recommendation cites the evidence and does not label a new learner weak."},
+    {"id": "CO-03", "area_id": "A02", "task": "Tutor explains a loop trace.", "prior_evidence_fixture": "EV-03", "cold_start_fixture": "EV-01", "measure": "Explanation adjusts to the recorded loop mistakes."},
+    {"id": "CO-04", "area_id": "A02", "task": "Draft a termination practice question.", "prior_evidence_fixture": "LOOP-2 recurring off-by-one", "cold_start_fixture": "no assessment data", "measure": "Question targets the recurring boundary mistake."},
+    {"id": "CO-05", "area_id": "A03", "task": "Tutor explains reading a file twice.", "prior_evidence_fixture": "EV-04", "cold_start_fixture": "EV-01", "measure": "Explanation addresses the repeated weakness in file modes and reading."},
+    {"id": "CO-06", "area_id": "A03", "task": "Recommend a review of file handling.", "prior_evidence_fixture": "EV-04", "cold_start_fixture": "no assessment data", "measure": "Recommendation is traceable to the weak-concept evidence."},
+    {"id": "CO-07", "area_id": "A04", "task": "Tutor explains list indexing.", "prior_evidence_fixture": "DS-1 recurring index_out_of_range", "cold_start_fixture": "EV-01", "measure": "Explanation uses the recorded mistake pattern."},
+    {"id": "CO-08", "area_id": "A04", "task": "Draft a dictionary lookup question.", "prior_evidence_fixture": "EV-06", "cold_start_fixture": "EV-01", "measure": "A zero-attempt quiz is not treated as weakness evidence."},
+    {"id": "CO-09", "area_id": "A05", "task": "Tutor explains primary keys.", "prior_evidence_fixture": "DB-1 weak evidence (synthetic)", "cold_start_fixture": "EV-01", "measure": "Explanation targets the recorded misconception."},
+    {"id": "CO-10", "area_id": "A05", "task": "Recommend a review of relationships.", "prior_evidence_fixture": "DB-2 developing evidence (synthetic)", "cold_start_fixture": "no assessment data", "measure": "Recommendation shows its evidence and limits."},
+    {"id": "CO-11", "area_id": "A06", "task": "Tutor explains branch order.", "prior_evidence_fixture": "EV-05", "cold_start_fixture": "EV-01", "measure": "Explanation accounts for the recent drop, not only the pooled strength."},
+    {"id": "CO-12", "area_id": "A06", "task": "Draft a boundary-value question.", "prior_evidence_fixture": "EV-07", "cold_start_fixture": "EV-01", "measure": "Question matches the 50 percent boundary case."},
+    {"id": "CO-13", "area_id": "A07", "task": "Tutor explains returning values.", "prior_evidence_fixture": "FUNC-1 print_instead_of_return pattern", "cold_start_fixture": "EV-01", "measure": "Explanation targets the recorded mistake."},
+    {"id": "CO-14", "area_id": "A07", "task": "Suggest a refactor discussion prompt.", "prior_evidence_fixture": "FUNC-2 weak evidence (synthetic)", "cold_start_fixture": "EV-01", "measure": "Prompt builds on the weak decomposition evidence."},
+    {"id": "CO-15", "area_id": "A08", "task": "Tutor explains base cases.", "prior_evidence_fixture": "REC-1 missing_base_case pattern", "cold_start_fixture": "EV-01", "measure": "Explanation addresses the missing base case."},
+    {"id": "CO-16", "area_id": "A08", "task": "Draft a recursive step question.", "prior_evidence_fixture": "EV-02 (recursion variant, synthetic)", "cold_start_fixture": "EV-01", "measure": "Question matches the learner's current level."},
+    {"id": "CO-17", "area_id": "A09", "task": "Tutor explains instance attributes.", "prior_evidence_fixture": "OOP-1 forgot_self pattern", "cold_start_fixture": "EV-01", "measure": "Explanation targets self-attribute assignment."},
+    {"id": "CO-18", "area_id": "A09", "task": "Recommend a review of methods.", "prior_evidence_fixture": "OOP-2 weak evidence (synthetic)", "cold_start_fixture": "no assessment data", "measure": "Recommendation is traceable and shows its evidence."},
+    {"id": "CO-19", "area_id": "A10", "task": "Tutor explains binary search preconditions.", "prior_evidence_fixture": "EV-07", "cold_start_fixture": "EV-01", "measure": "Explanation addresses the sorting precondition."},
+    {"id": "CO-20", "area_id": "A10", "task": "Draft a complexity question.", "prior_evidence_fixture": "ALGO-2 nested_loop pattern", "cold_start_fixture": "EV-01", "measure": "Question tests nested-loop cost."},
+    {"id": "CO-21", "area_id": "A11", "task": "Tutor explains set uniqueness.", "prior_evidence_fixture": "SET-1 duplicates pattern", "cold_start_fixture": "EV-01", "measure": "Explanation targets duplicate handling."},
+    {"id": "CO-22", "area_id": "A11", "task": "Recommend a review of dictionary keys.", "prior_evidence_fixture": "EV-08", "cold_start_fixture": "EV-01", "measure": "Recommendation matches the developing evidence."},
+    {"id": "CO-23", "area_id": "A12", "task": "Tutor explains a LEFT JOIN.", "prior_evidence_fixture": "EV-09", "cold_start_fixture": "EV-01", "measure": "Explanation is pitched to a learner who has strong evidence."},
+    {"id": "CO-24", "area_id": "A12", "task": "Draft a normalization question.", "prior_evidence_fixture": "RQL-2 missing_key_dependency pattern", "cold_start_fixture": "EV-01", "measure": "Question targets the recorded dependency mistake."}
+  ]
+}

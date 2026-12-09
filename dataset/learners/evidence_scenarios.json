@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "note": "Synthetic evidence scenarios (P0-01 section 4). The expected values follow the P0-05 progress rules: pooled accuracy over completed quizzes; mastery Weak at 50% or below, Strong at 70% or above, Developing between; trend from the latest and previous quiz accuracy (+0.10 or more improving, -0.10 or less declining, otherwise stable; needs two quizzes). expected values are PROPOSED until approved under #5/#6; the validator recomputes them.",
+  "scenarios": [
+    {"id": "EV-01", "description": "New learner with no quizzes", "student_id": "syn-s01", "concept_id": "VAR-1", "quizzes": [], "expected_mastery": "unassessed", "expected_trend": "none"},
+    {"id": "EV-02", "description": "Improving learner", "student_id": "syn-s02", "concept_id": "VAR-1", "quizzes": [{"quiz_id": "Q1", "attempted": 5, "correct": 2}, {"quiz_id": "Q2", "attempted": 5, "correct": 4}], "expected_mastery": "developing", "expected_trend": "improving"},
+    {"id": "EV-03", "description": "Declining learner with a strong pooled result", "student_id": "syn-s03", "concept_id": "LOOP-1", "quizzes": [{"quiz_id": "Q1", "attempted": 5, "correct": 5}, {"quiz_id": "Q2", "attempted": 5, "correct": 3}], "expected_mastery": "strong", "expected_trend": "declining"},
+    {"id": "EV-04", "description": "Weak, stable recurring difficulty", "student_id": "syn-s04", "concept_id": "FILE-2", "quizzes": [{"quiz_id": "Q1", "attempted": 4, "correct": 1}, {"quiz_id": "Q2", "attempted": 4, "correct": 1}], "expected_mastery": "weak", "expected_trend": "stable"},
+    {"id": "EV-05", "description": "Historical strength with a recent drop (pooling hides the recent change; a known limit to review)", "student_id": "syn-s05", "concept_id": "COND-1", "quizzes": [{"quiz_id": "Q1", "attempted": 10, "correct": 9}, {"quiz_id": "Q2", "attempted": 5, "correct": 2}], "expected_mastery": "strong", "expected_trend": "declining"},
+    {"id": "EV-06", "description": "Completed quiz with zero attempts", "student_id": "syn-s06", "concept_id": "DS-2", "quizzes": [{"quiz_id": "Q1", "attempted": 0, "correct": 0}], "expected_mastery": "unassessed", "expected_trend": "none"},
+    {"id": "EV-07", "description": "Boundary: exactly 50% is Weak", "student_id": "syn-s07", "concept_id": "ALGO-1", "quizzes": [{"quiz_id": "Q1", "attempted": 10, "correct": 5}], "expected_mastery": "weak", "expected_trend": "none"},
+    {"id": "EV-08", "description": "Boundary: 51% is Developing", "student_id": "syn-s08", "concept_id": "ALGO-1", "quizzes": [{"quiz_id": "Q1", "attempted": 100, "correct": 51}], "expected_mastery": "developing", "expected_trend": "none"},
+    {"id": "EV-09", "description": "Boundary: exactly 70% is Strong", "student_id": "syn-s09", "concept_id": "RQL-1", "quizzes": [{"quiz_id": "Q1", "attempted": 10, "correct": 7}], "expected_mastery": "strong", "expected_trend": "none"},
+    {"id": "EV-10", "description": "Boundary: 69% is Developing", "student_id": "syn-s10", "concept_id": "RQL-1", "quizzes": [{"quiz_id": "Q1", "attempted": 100, "correct": 69}], "expected_mastery": "developing", "expected_trend": "none"}
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "area_id": "A03",
+  "synthetic": true,
+  "review_status": "draft_unreviewed",
+  "questions": [
+    {
+      "id": "FILE-1-E1",
+      "concept_id": "FILE-1",
+      "level": "easy",
+      "code": null,
+      "stem": "Which method reads an entire text file into one string?",
+      "options": [
+        "read()",
+        "readline() only",
+        "write()",
+        "open() only"
+      ],
+      "answer_index": 0,
+      "explanation": "read() with no size argument returns the whole file as one string.",
+      "mistake_type": "read_consumes_stream"
+    },
+    {
+      "id": "FILE-1-E2",
+      "concept_id": "FILE-1",
+      "level": "easy",
+      "code": null,
+      "stem": "What type does file.write() expect?",
+      "options": [
+        "A list",
+        "A string",
+        "An integer",
+        "A dictionary"
+      ],
+      "answer_index": 1,
+      "explanation": "Text files take strings. Other values must be converted first, for example with str().",
+      "mistake_type": "write_needs_string"
+    },
+    {
+      "id": "FILE-1-M1",
+      "concept_id": "FILE-1",
+      "level": "medium",
+      "code": "f = open('notes.txt')\nfirst = f.read()\nsecond = f.read()\nprint(repr(second))",
+      "stem": "What is printed?",
+      "options": [
+        "None",
+        "Error: file closed",
+        "'' (empty string)",
+        "the same text as first"
+      ],
+      "answer_index": 2,
+      "explanation": "The first read() consumed the whole file. The second read() starts at the end and returns an empty string.",
+      "mistake_type": "read_consumes_stream"
+    },
+    {
+      "id": "FILE-1-M2",
+      "concept_id": "FILE-1",
+      "level": "medium",
+      "code": "# notes.txt contains: apple\\n\nf = open('notes.txt')\nline = f.readline()\nprint(line == 'apple')",
+      "stem": "What is printed?",
+      "options": [
+        "Error",
+        "None",
+        "True",
+        "False"
+      ],
+      "answer_index": 3,
+      "explanation": "readline() keeps the trailing newline, so line is 'apple\\n', which is not equal to 'apple'.",
+      "mistake_type": "newline_not_stripped"
+    },
+    {
+      "id": "FILE-1-H1",
+      "concept_id": "FILE-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which expression turns the text of a file into a list of lines without the newline characters?",
+      "options": [
+        "f.read().splitlines()",
+        "f.readlines()",
+        "f.read(10)",
+        "f.read().split(' ')"
+      ],
+      "answer_index": 0,
+      "explanation": "splitlines() splits at line breaks and removes them. split(' ') splits on spaces, and readlines() keeps the newlines.",
+      "mistake_type": "newline_not_stripped"
+    },
+    {
+      "id": "FILE-1-H2",
+      "concept_id": "FILE-1",
+      "level": "hard",
+      "code": null,
+      "stem": "Which construct makes sure the file is closed even if an error happens inside the block?",
+      "options": [
+        "Call open() and never close it",
+        "with open(...) as f:",
+        "Use del f",
+        "Store the file in a global variable"
+      ],
+      "answer_index": 1,
+      "explanation": "A with-block closes the file automatically when the block ends, including when an exception is raised.",
+      "mistake_type": "forgot_close_or_with"
+    },
+    {
+      "id": "FILE-2-E1",
+      "concept_id": "FILE-2",
+      "level": "easy",
+      "code": null,
+      "stem": "Which open mode adds new text at the end of an existing file?",
+      "options": [
+        "'r'",
+        "'w'",
+        "'a'",
+        "'x' only"
+      ],
+      "answer_index": 2,
+      "explanation": "'a' (append) keeps the existing content and writes at the end.",
+      "mistake_type": "append_vs_write_confusion"
+    },
+    {
+      "id": "FILE-2-E2",
+      "concept_id": "FILE-2",
+      "level": "easy",
+      "code": null,
+      "stem": "What happens when a file is opened with 'r' but does not exist?",
+      "options": [
+        "An empty file is returned",
+        "It is opened in write mode",
+        "It is created",
+        "FileNotFoundError is raised"
+      ],
+      "answer_index": 3,
+      "explanation": "Read mode does not create files. Opening a missing file raises FileNotFoundError.",
+      "mistake_type": "missing_file_unhandled"
+    },
+    {
+      "id": "FILE-2-M1",
+      "concept_id": "FILE-2",
+      "level": "medium",
+      "code": "f = open('log.txt', 'w'); f.write('a'); f.close()\nf = open('log.txt', 'w'); f.write('b'); f.close()",
+      "stem": "What does log.txt contain at the end?",
+      "options": [
+        "b",
+        "a",
+        "Error",
+        "ab"
+      ],
+      "answer_index": 0,
+      "explanation": "Opening with 'w' erases the file each time. Only the last write remains.",
+      "mistake_type": "write_mode_truncates"
+    },
+    {
+      "id": "FILE-2-M2",
+      "concept_id": "FILE-2",
+      "level": "medium",
+      "code": null,
+      "stem": "Which statement about 'a' mode is correct?",
+      "options": [
+        "It erases the existing file",
+        "It keeps existing content and adds text at the end",
+        "It only reads",
+        "It cannot be used with text"
+      ],
+      "answer_index": 1,
+      "explanation": "Append mode keeps the content and adds to the end.",
+      "mistake_type": "append_vs_write_confusion"
+    },
+    {
+      "id": "FILE-2-H1",
+      "concept_id": "FILE-2",
+      "level": "hard",
+      "code": "for line in lines:\n    f = open('report.txt', 'w')\n    f.write(line + '\\n')\n    f.close()",
+      "stem": "The program is meant to save all lines in report.txt. What is the bug?",
+      "options": [
+        "The file must be opened in binary mode",
+        "Nothing. 'w' keeps all lines",
+        "Each open in 'w' erases the file, so only the last line remains",
+        "Loops cannot write files"
+      ],
+      "answer_index": 2,
+      "explanation": "Every iteration reopens the file in 'w' mode, which erases it. Open once in 'w' or use 'a'.",
+      "mistake_type": "write_mode_truncates"
+    },
+    {
+      "id": "FILE-2-H2",
+      "concept_id": "FILE-2",
+      "level": "hard",
+      "code": null,
+      "stem": "A program must read data.txt, which may be missing. Which approach handles this safely?",
+      "options": [
+        "Ignore the problem",
+        "Always open in 'w' mode",
+        "Remove the open call",
+        "try/except FileNotFoundError around the open call"
+      ],
+      "answer_index": 3,
+      "explanation": "Catching FileNotFoundError lets the program report the problem or fall back to something sensible.",
+      "mistake_type": "missing_file_unhandled"
+    }
+  ]
+}
