@@ -1,5 +1,12 @@
-import { useEffect, useRef } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect, useRef, type ReactNode } from "react";
+import {
+  Link,
+  Navigate,
+  NavLink,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 import { Button } from "../components/Button";
 import { Home } from "../features/home/Home";
 import { ServiceStatus } from "../features/status/ServiceStatus";
@@ -21,12 +28,143 @@ import {
   RequireTeacher,
   TeacherArea,
 } from "../features/auth/RequireAuth";
+import { StudentLayout } from "../features/student/StudentLayout";
+import { StudentHome } from "../features/student/StudentHome";
+import { SessionScreen, SessionStart } from "../features/student/Session";
+import {
+  AllSessions,
+  BoardRedirect,
+  SessionHistory,
+} from "../features/student/History";
 
 export function App() {
   return (
     <AuthProvider>
-      <AppShell />
+      <Routes>
+        {/* V1 design screens (design/README.md): no legacy header. */}
+        <Route
+          path="/login"
+          element={
+            <AuthLayout>
+              <LoginPage />
+            </AuthLayout>
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <AuthLayout>
+              <SignupPage />
+            </AuthLayout>
+          }
+        />
+        <Route
+          path="/reset-password"
+          element={
+            <AuthLayout>
+              <ResetRequestPage />
+            </AuthLayout>
+          }
+        />
+        <Route
+          path="/account/new-password"
+          element={
+            <AuthLayout>
+              <NewPasswordPage />
+            </AuthLayout>
+          }
+        />
+        <Route path="/dashboard" element={<RoleHome />} />
+        <Route
+          path="/student/*"
+          element={
+            <RequireSignedIn>
+              <StudentRoutes />
+            </RequireSignedIn>
+          }
+        />
+        <Route path="*" element={<AppShell />} />
+      </Routes>
     </AuthProvider>
+  );
+}
+
+// Design V1 "00 Sign in": the hero panel beside the existing account forms.
+function AuthLayout({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    document.title = "Sign in | InSync";
+  }, []);
+  return (
+    <div className="v1 auth-v1">
+      <aside className="auth-hero">
+        <Link to="/" className="v1-brand">
+          <span className="v1-brand-mark" aria-hidden="true">
+            in
+          </span>
+          InSync
+        </Link>
+        <div className="stack">
+          <p className="eyebrow-v1">InSync · Programming Fundamentals</p>
+          <h1 className="display display-xl">
+            Your board.
+            <br />
+            Your tutor.
+            <br />
+            Your group.
+          </h1>
+          <p>
+            Work through CS topics on your own board, ask the tutor when you're
+            stuck, and solve problems with your group.
+          </p>
+        </div>
+        <div className="auth-tree" aria-hidden="true">
+          <span>50</span>
+          <span>30</span>
+          <span>70</span>
+        </div>
+      </aside>
+      <div className="auth-panel">
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+// Sends each role to its own home. Hiding links is not access control; the API
+// checks every request (#21).
+function RoleHome() {
+  const { status, role } = useAuth();
+  if (status === "loading") return <p role="status">Loading…</p>;
+  if (status === "signed-out") return <Navigate to="/login" replace />;
+  if (role === "student") return <Navigate to="/student" replace />;
+  return <AppShell />;
+}
+
+function StudentRoutes() {
+  const { role } = useAuth();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = "InSync";
+  }, [pathname]);
+  if (role === "teacher") return <Navigate to="/dashboard" replace />;
+  const withLayout = (page: ReactNode) => <StudentLayout>{page}</StudentLayout>;
+  return (
+    <Routes>
+      <Route index element={withLayout(<StudentHome />)} />
+      <Route path="history" element={withLayout(<AllSessions />)} />
+      <Route path="board" element={<BoardRedirect />} />
+      <Route path="group" element={withLayout(<SharedEditorProof />)} />
+      <Route path="progress" element={withLayout(<ProgressPreview />)} />
+      <Route path="topics/:topicId/start" element={<SessionStart />} />
+      <Route path="sessions/:sessionId" element={<SessionScreen />} />
+      <Route
+        path="sessions/:sessionId/history"
+        element={withLayout(<SessionHistory />)}
+      />
+      <Route path="*" element={<Navigate to="/student" replace />} />
+    </Routes>
   );
 }
 
@@ -108,10 +246,6 @@ function AppShell() {
           <Route path="/grouping-preview" element={<GroupingPreview />} />
           <Route path="/quiz-preview" element={<QuizPreview />} />
           <Route path="/progress-preview" element={<ProgressPreview />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<SignupPage />} />
-          <Route path="/reset-password" element={<ResetRequestPage />} />
-          <Route path="/account/new-password" element={<NewPasswordPage />} />
           <Route
             path="/dashboard"
             element={

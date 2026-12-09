@@ -1,5 +1,5 @@
 // Local preview state only. These types are not approved API/persistence contracts.
-export type ObjectKind = "text" | "code" | "rectangle" | "ellipse";
+export type ObjectKind = "text" | "code" | "rectangle" | "ellipse" | "stroke";
 export type Point = { x: number; y: number };
 export type BoardObject = Point & {
   id: string;
@@ -7,7 +7,8 @@ export type BoardObject = Point & {
   content: string;
   width: number;
   height: number;
-  author: "learner" | "sample-tutor";
+  author: "learner" | "sample-tutor" | "lesson";
+  points?: Point[];
   editedByLearner?: boolean;
   anchorId?: string;
 };
@@ -178,7 +179,7 @@ export function boardReducer(
   }
 }
 
-// The preview selects object centers inside a deliberately closed freehand loop.
+// Select whole structured objects touched or enclosed by the freehand loop.
 // Production selection semantics remain subject to the interface decision.
 export function isClosedCircle(points: Point[]): boolean {
   if (points.length < 8) return false;
@@ -201,20 +202,62 @@ export function selectInside(
 ): BoardObject[] {
   if (!isClosedCircle(points)) return [];
   return objects.filter((object) => {
-    const x = object.x + object.width / 2;
-    const y = object.y + object.height / 2;
-    let inside = false;
-    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-      const a = points[i];
-      const b = points[j];
-      if (
-        a.y > y !== b.y > y &&
-        x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x
+    const right = object.x + object.width;
+    const bottom = object.y + object.height;
+    const corners = [
+      { x: object.x, y: object.y },
+      { x: right, y: object.y },
+      { x: right, y: bottom },
+      { x: object.x, y: bottom },
+    ];
+    return (
+      points.some(
+        (point) =>
+          point.x >= object.x &&
+          point.x <= right &&
+          point.y >= object.y &&
+          point.y <= bottom,
+      ) ||
+      corners.some((corner) => pointInPolygon(corner, points)) ||
+      points.some((point, index) =>
+        corners.some((corner, edge) =>
+          segmentsIntersect(
+            point,
+            points[(index + 1) % points.length],
+            corner,
+            corners[(edge + 1) % 4],
+          ),
+        ),
       )
-        inside = !inside;
-    }
-    return inside;
+    );
   });
+}
+
+function pointInPolygon(point: Point, points: Point[]): boolean {
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const a = points[i];
+    const b = points[j];
+    if (
+      a.y > point.y !== b.y > point.y &&
+      point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x
+    )
+      inside = !inside;
+  }
+  return inside;
+}
+
+function segmentsIntersect(a: Point, b: Point, c: Point, d: Point): boolean {
+  const cross = (p: Point, q: Point, r: Point) =>
+    (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  return (
+    cross(a, b, c) * cross(a, b, d) <= 0 &&
+    cross(c, d, a) * cross(c, d, b) <= 0 &&
+    Math.max(Math.min(a.x, b.x), Math.min(c.x, d.x)) <=
+      Math.min(Math.max(a.x, b.x), Math.max(c.x, d.x)) &&
+    Math.max(Math.min(a.y, b.y), Math.min(c.y, d.y)) <=
+      Math.min(Math.max(a.y, b.y), Math.max(c.y, d.y))
+  );
 }
 
 export function placeObject(

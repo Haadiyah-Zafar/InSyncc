@@ -92,6 +92,7 @@
 }
 .board-surface {
   position: relative;
+  isolation: isolate;
   background-color: #f9faf5;
   background-image: radial-gradient(#cdd7c7 1px, transparent 1px);
   background-size: 22px 22px;
@@ -205,13 +206,13 @@
   position: absolute;
   inset: 0;
   cursor: crosshair;
-  z-index: 2;
+  z-index: 5;
 }
 .circle-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 6;
 }
 .circle-overlay polyline {
   fill: #387c6914;

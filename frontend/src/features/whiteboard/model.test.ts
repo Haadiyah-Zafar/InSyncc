@@ -127,7 +127,7 @@ function circle(x: number, y: number, radius: number): Point[] {
     y: y + radius * Math.sin((i * Math.PI) / 16),
   }));
 }
-it("selects centers inside the actual circle, not just its rectangular bounds", () => {
+it("selects objects overlapping the actual circle, not just its rectangular bounds", () => {
   const centered = {
     ...object,
     id: "center",
@@ -136,10 +136,17 @@ it("selects centers inside the actual circle, not just its rectangular bounds", 
     width: 40,
     height: 40,
   };
-  const corner = { ...centered, id: "corner", x: 170, y: 170 };
+  const corner = { ...centered, id: "corner", x: 180, y: 180 };
   expect(
     selectInside(circle(100, 100, 100), [centered, corner]).map((o) => o.id),
   ).toEqual(["center"]);
+});
+it("selects a card when the learner circles words away from its center", () => {
+  expect(selectInside(circle(80, 90, 25), [object])).toEqual([object]);
+});
+it("selects a thin object crossing the loop even when neither contains the other's vertices", () => {
+  const thin = { ...object, x: 95, y: 0, width: 1, height: 200 };
+  expect(selectInside(circle(100, 100, 50), [thin])).toEqual([thin]);
 });
 it("does not submit a click, an open stroke, or an empty circle", () => {
   expect(selectInside([{ x: 40, y: 40 }], [object])).toEqual([]);
