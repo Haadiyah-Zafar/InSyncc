@@ -232,6 +232,10 @@ def seed_demo(
     return report
 
 
+def _no_embedder():
+    raise RuntimeError("the seed command never processes materials itself")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="demo:seed", description="Create the demo class from the pilot materials."
@@ -266,7 +270,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with checkpointer_connection(url) as checkpointer, sessions() as db:
             router = EventRouter(sessions, checkpointer)
-            ingestion.register(router, sessions, storage)
+            # Only submits jobs here; the backend's worker runs them.
+            ingestion.register(router, sessions, storage, _no_embedder)
             report = seed_demo(
                 db,
                 storage,

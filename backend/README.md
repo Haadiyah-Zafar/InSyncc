@@ -219,12 +219,29 @@ which the backend creates on first use. Only the backend reaches Storage, with
   `<class>/<topic>/<sha256>/<file name>`. Uploading identical content to the same
   topic again returns the existing material (200). To change a material, delete
   it and upload the new file (user decisions, 9 Dec 2026).
-- **Processing.** A new material is `processing` and a `material.uploaded` job is
-  queued for the background worker. The #27 step checks that the stored file is
-  intact; #28 adds text extraction, chunks and embeddings and marks it `ready`.
+- **Processing (issue #28).** A new material is `processing` and a
+  `material.uploaded` job is queued for the background worker, which:
+  1. checks the stored file is intact (its hash matches its path);
+  2. extracts the text: pypdf for PDF, python-docx for DOCX (paragraphs and
+     tables), UTF-8 for Markdown and TXT. There is no OCR, so a scanned PDF
+     fails with `no_text`;
+  3. splits it into chunks of about 500 tokens with 50 overlap (P0-07 S6),
+     estimated from words at 1.65 tokens per word (303-word chunks, 30-word
+     overlap), a ratio measured with the approved model on the pilot materials;
+  4. embeds the chunks with `nvidia/nemotron-3.5-embed-1b:free` (2048
+     dimensions, `OPENROUTER_API_KEY`), refusing any other model or dimension;
+  5. replaces the material's `material_chunk` rows and marks it `ready` in one
+     transaction. A failed or partial run stores nothing.
+
   A job that finally fails marks the material `failed`, and the teacher sees the
-  reason in `processing_error` (for example `file_missing`). If the queue itself
-  is unavailable, the material is `failed` with `not_queued`.
+  reason in `processing_error`: `storage_unavailable` and
+  `embedding_unavailable` are retried automatically first; `file_missing`,
+  `file_changed`, `unreadable_file`, `encrypted_file`, `no_text`,
+  `embedding_mismatch`, `embedding_failed` and `embeddings_not_configured` are
+  not. If the queue itself is unavailable, the material is `failed` with
+  `not_queued`. Chunks are stored in `extensions.vector(2048)` with no vector
+  index (S3) and are deleted with their material.
+
 - **Access** follows topics: enrolled students read and download, an invitee
   gets 403 `not_enrolled`, anyone else 404. Row-level security on
   `learning_material` gives clients the same read rights. An archived class
