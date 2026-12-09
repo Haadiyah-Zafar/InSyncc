@@ -13,7 +13,7 @@ from fastapi.exceptions import RequestValidationError
 from redis.asyncio import Redis
 from starlette.exceptions import HTTPException
 
-from app.api import jobs, me, yjs_proof
+from app.api import classes, jobs, me, topics, yjs_proof
 from app.api.health import router
 from app.api.yjs_proof import CollaborationHub
 from app.auth.tokens import TokenVerifier
@@ -134,6 +134,8 @@ def create_app(
     app.add_exception_handler(RequestValidationError, validation_error)
     app.include_router(router)
     app.include_router(me.router)
+    app.include_router(classes.router)
+    app.include_router(topics.router)
     app.include_router(jobs.router)
     if settings.environment == "development":
         # The #20 proof endpoints are development-only and are never mounted in test or production.

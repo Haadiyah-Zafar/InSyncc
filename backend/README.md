@@ -158,6 +158,42 @@ membership as a student cannot be promoted. It needs `INSYNC_SUPABASE_URL`,
 `INSYNC_SUPABASE_SERVICE_ROLE_KEY` and `INSYNC_DATABASE_URL` in `backend/.env`; for
 the local stack, copy `SERVICE_ROLE_KEY` from `npx --no-install supabase status -o env`.
 
+## Classes, invitations, topics and concepts (issue #23)
+
+All endpoints need a signed-in user. Every change needs an `Idempotency-Key`
+header (P0-09 C2); a create with a key already used returns the record it made
+(200) instead of a second one.
+
+| Method and path                             | Who                                         | What                                                             |
+| ------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
+| `POST /classes`                             | Teacher                                     | Create a class `{name}`                                          |
+| `GET /classes`                              | Anyone                                      | Own classes (teacher), or enrolled and invited classes (student) |
+| `GET /classes/{id}`                         | Class teacher, enrolled student, invitee    | The class and the caller's relation                              |
+| `PATCH /classes/{id}`                       | Class teacher                               | Rename                                                           |
+| `POST /classes/{id}/archive`                | Class teacher                               | Archive; `{confirm_name}` must repeat the class name             |
+| `GET /classes/{id}/members`                 | Class teacher                               | Invited, enrolled and declined students                          |
+| `POST /classes/{id}/invitations`            | Class teacher                               | Invite an existing student account `{email}`                     |
+| `DELETE /classes/{id}/members/{student_id}` | Class teacher                               | Withdraw an invitation or remove a student                       |
+| `GET /invitations`                          | Student                                     | Own open invitations                                             |
+| `POST /classes/{id}/invitation/accept`      | Invited student                             | Join the class                                                   |
+| `POST /classes/{id}/invitation/decline`     | Invited student                             | Decline; the record is kept as `declined`                        |
+| `GET`, `POST /classes/{id}/topics`          | Read: teacher and enrolled; create: teacher | Topics `{name, description?}`                                    |
+| `GET`, `PATCH /topics/{id}`                 | Read: teacher and enrolled; change: teacher | One topic                                                        |
+| `GET`, `POST /topics/{id}/concepts`         | Read: teacher and enrolled; create: teacher | Concepts `{name}`                                                |
+| `PATCH /concepts/{id}`                      | Class teacher                               | Rename a concept                                                 |
+
+- **Enrollment** is P0-03 B3: the teacher invites by email, the student accepts
+  or declines. Only existing student accounts can be invited (404
+  `student_not_found`); a declined student can be invited again (user decisions,
+  9 Dec 2026). Removing a student ends their access at once.
+- **Archiving** keeps every record. The class is then read-only: changes get 409
+  `class_archived`.
+- **Access** matches #21: a class with no relation is 404, a class you can see but
+  not act on is 403 (`teacher_only`, `not_enrolled`).
+- Topic and concept names are unique within their parent, ignoring case (409
+  `topic_exists`, `concept_exists`). Lists are sorted by name; empty lists are
+  `[]`. There is no delete for topics or concepts.
+
 ## Database and migrations
 
 Issue #16 adds SQLAlchemy 2 models (`app/db/models.py`), Alembic revisions
