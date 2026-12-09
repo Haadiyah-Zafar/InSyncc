@@ -29,6 +29,10 @@ import {
   TeacherArea,
 } from "../features/auth/RequireAuth";
 import { StudentLayout } from "../features/student/StudentLayout";
+import { TeacherLayout } from "../features/teacher/TeacherLayout";
+import { TeacherDashboard } from "../features/teacher/TeacherDashboard";
+import { ClassPage } from "../features/teacher/ClassPage";
+import { MaterialsPage } from "../features/teacher/MaterialsPage";
 import { StudentHome } from "../features/student/StudentHome";
 import { SessionScreen, SessionStart } from "../features/student/Session";
 import {
@@ -81,6 +85,14 @@ export function App() {
             <RequireSignedIn>
               <StudentRoutes />
             </RequireSignedIn>
+          }
+        />
+        <Route
+          path="/teacher/*"
+          element={
+            <RequireTeacher>
+              <TeacherRoutes />
+            </RequireTeacher>
           }
         />
         <Route path="*" element={<AppShell />} />
@@ -139,7 +151,35 @@ function RoleHome() {
   if (status === "loading") return <p role="status">Loading…</p>;
   if (status === "signed-out") return <Navigate to="/login" replace />;
   if (role === "student") return <Navigate to="/student" replace />;
-  return <AppShell />;
+  return <Navigate to="/teacher" replace />;
+}
+
+// Teacher screens (design V1 "Teacher"). Slice 2: Dashboard, Class and
+// Materials are live; the rest show the earlier previews until slice 3.
+function TeacherRoutes() {
+  const page = (content: ReactNode) => <TeacherLayout>{content}</TeacherLayout>;
+  const later = (title: string) =>
+    page(
+      <section className="card stack">
+        <h1 className="display display-m">{title}</h1>
+        <p className="muted-v1">This screen is coming next.</p>
+      </section>,
+    );
+  return (
+    <Routes>
+      <Route index element={page(<TeacherDashboard />)} />
+      <Route path="class" element={page(<ClassPage />)} />
+      <Route path="materials" element={page(<MaterialsPage />)} />
+      <Route path="questions" element={page(<QuizPreview />)} />
+      <Route path="groups" element={page(<GroupingPreview />)} />
+      <Route path="insights" element={page(<ProgressPreview />)} />
+      <Route path="recommendations" element={later("Recommendations")} />
+      <Route path="sessions" element={later("Learning sessions")} />
+      <Route path="live" element={later("Live groups")} />
+      <Route path="quizzes" element={later("Quizzes")} />
+      <Route path="*" element={<Navigate to="/teacher" replace />} />
+    </Routes>
+  );
 }
 
 function StudentRoutes() {
@@ -148,7 +188,7 @@ function StudentRoutes() {
   useEffect(() => {
     document.title = "InSync";
   }, [pathname]);
-  if (role === "teacher") return <Navigate to="/dashboard" replace />;
+  if (role === "teacher") return <Navigate to="/teacher" replace />;
   const withLayout = (page: ReactNode) => <StudentLayout>{page}</StudentLayout>;
   return (
     <Routes>
