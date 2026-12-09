@@ -9,13 +9,16 @@ Registered:
   is configured. Without an embedding key it still runs and fails each material
   with ``embeddings_not_configured``.
 
+- ``tutoring`` for ``tutoring.question_asked`` (#30): the Tutor Agent. Without a
+  model key, replies are the "tutor unavailable" message.
+
 Feature issues add their workflows here, for example quiz generation and
 progress analysis.
 """
 
 from dataclasses import dataclass
 
-from agents import materials
+from agents import materials, tutor
 from agents.core.router import EventRouter
 from app.llm import LLMServices
 from app.services.material_storage import MaterialStorage
@@ -31,6 +34,19 @@ class WorkflowServices:
 
 def register_workflows(router: EventRouter, services: WorkflowServices) -> None:
     """Register the application's workflows on ``router``."""
+    from app.llm.errors import LLMConfigurationError
+    from app.services.retrieval import Retriever
+
+    def no_model():
+        raise LLMConfigurationError("model gateway not configured")
+
+    llm_services = services.llm
+    agent = tutor.TutorAgent(
+        services.sessions,
+        Retriever(lambda: llm_services.embeddings if llm_services else no_model()),
+        lambda: llm_services.text if llm_services else no_model(),
+    )
+    tutor.register(router, agent)
     if services.storage is not None:
         llm = services.llm
 

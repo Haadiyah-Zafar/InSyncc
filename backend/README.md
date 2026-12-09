@@ -280,6 +280,47 @@ npm run demo:seed -- --teacher-email teacher@example.test   --other-teacher-emai
 `--invite` sends invitations to existing student accounts. Start the backend so
 its worker processes the queued materials.
 
+## Tutoring (issue #30)
+
+An enrolled student starts a tutoring session for a topic and asks questions;
+the Tutor Agent (`agents/tutor.py`) answers through the router. The class
+teacher can read sessions and the "not covered" flags.
+
+| Method and path                           | Who                            | What                                                           |
+| ----------------------------------------- | ------------------------------ | -------------------------------------------------------------- |
+| `POST /topics/{id}/tutoring-sessions`     | Enrolled student               | Start a session (optional `class_session_id` of that topic)    |
+| `GET /topics/{id}/tutoring-sessions`      | Enrolled student               | Own sessions, newest first                                     |
+| `GET /tutoring-sessions/{id}`             | The learner, the class teacher | The session and its history                                    |
+| `POST /tutoring-sessions/{id}/questions`  | The learner                    | `{question}`: the tutor's reply                                |
+| `POST /tutoring-interactions/{id}/answer` | The learner                    | `{selected_option}` (or `null` to skip): marked, level updated |
+| `POST /tutoring-sessions/{id}/end`        | The learner                    | End the session                                                |
+| `GET /classes/{id}/tutoring-flags`        | Class teacher                  | Questions the material didn't cover                            |
+| `POST /tutoring-flags/{id}/resolve`       | Class teacher                  | Mark a flag as handled                                         |
+
+A reply has a `kind`: `answer` (explanation, worked example, a multiple-choice
+check question and the cited sources, labelled `ai_generated`), `not_covered`
+(a flag goes to the teacher), `off_topic`, `unclear`, `not_ready` (materials
+still processing), `quiz_protected` (an answer to an in-progress quiz) or
+`unavailable` (the approved S22 message). The correct option is never in a
+reply; it is returned only after the learner answers or skips.
+
+- **Pipeline** (P0-05 A): retrieval (#29) is the deterministic gate; a model
+  then classifies the question as on-topic, off-topic or unclear; on-topic
+  questions get a reply generated from the retrieved excerpts only, which is
+  validated (sources, options, quiz answers) and checked for relevance by a
+  second model call. Each is regenerated once, then the default message.
+- **Levels** (P0-05 F): a session starts at the learner's quiz-difficulty level,
+  1 for a new learner. The same question again (same normalized text) lowers
+  the level when it is answered; a wrong check answer lowers it; two correct
+  in a row raise it; levels stay within 1-3, and counters reset on every
+  change. A skip, a "not covered" reply or a provider outage changes nothing.
+- **Records:** `learner_context` (per student, topic and class),
+  `tutoring_session`, `tutoring_interaction`, `tutoring_message` and
+  `tutoring_flag` (migration `0008`), backend-only.
+- **Model budget:** an answered question normally takes 3 text calls (topic
+  check, reply, relevance check) and one embedding; with every regeneration,
+  at most 7 text calls.
+
 ## Database and migrations
 
 Issue #16 adds SQLAlchemy 2 models (`app/db/models.py`), Alembic revisions

@@ -131,12 +131,15 @@ allow_provider_fallbacks = false
 max_output_tokens = 1200
 max_prompt_chars = 24000
 
+# The two tutor checks reply with one small JSON object, but free reasoning
+# models spend output tokens thinking first; at 200 they returned empty
+# replies in the #30 live check (9 Dec 2026), so they get 800.
 [operations.tutor_topic_check]
-max_output_tokens = 200
+max_output_tokens = 800
 max_prompt_chars = 4000
 
 [operations.tutor_relevance_check]
-max_output_tokens = 200
+max_output_tokens = 800
 max_prompt_chars = 24000
 
 [operations.quiz_draft]
