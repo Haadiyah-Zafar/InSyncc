@@ -31,11 +31,12 @@ def alembic_config(**kwargs) -> Config:
 def test_models_define_only_tables_with_a_revision():
     # Feature issues own their tables; extending this set needs their own revision.
     # #16: core tables. #17 (0004): workflow runs and review pauses.
-    # #27 (0006): learning materials.
+    # #27 (0006): learning materials. #28 (0007): material chunks.
     assert set(Base.metadata.tables) == CORE_TABLES | {
         "job",
         "workflow_review",
         "learning_material",
+        "material_chunk",
     }
 
 
@@ -58,7 +59,7 @@ def test_offline_sql_locks_down_every_core_table():
     command.upgrade(alembic_config(output_buffer=buffer), "head", sql=True)
     sql = buffer.getvalue()
     # Client-readable tables: the core tables and, from #27, learning materials.
-    readable = CORE_TABLES | {"learning_material"}
+    readable = CORE_TABLES | {"learning_material", "material_chunk"}
     for table in readable:
         quoted = '"user"' if table == "user" else table
         assert f"ALTER TABLE public.{quoted} ENABLE ROW LEVEL SECURITY" in sql

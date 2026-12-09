@@ -158,18 +158,34 @@ def test_revisions_apply_step_by_step_and_downgrade_cleanly(fresh_engine: Engine
         k: v for k, v in fourth.items() if k not in unchanged
     }
 
-    run_alembic(fresh_engine, "upgrade", "head")
-    head = snapshot(fresh_engine)
-    assert head["version"] == "0006_learning_material"
-    assert head["tables"] == fifth["tables"] | {"learning_material"}
-    assert head["types"] == fifth["types"] | {"material_status"}
+    run_alembic(fresh_engine, "upgrade", "0006_learning_material")
+    sixth = snapshot(fresh_engine)
+    assert sixth["version"] == "0006_learning_material"
+    assert sixth["tables"] == fifth["tables"] | {"learning_material"}
+    assert sixth["types"] == fifth["types"] | {"material_status"}
     # Read-only for clients, like topics: RLS on, one SELECT policy.
-    assert head["rls"] == fifth["rls"] | {"learning_material"}
-    assert head["policies"] == fifth["policies"] | {
+    assert sixth["rls"] == fifth["rls"] | {"learning_material"}
+    assert sixth["policies"] == fifth["policies"] | {
         "learning_material_select_class_readers"
     }
-    assert head["authenticated_select"] == CORE_TABLES | {"learning_material"}
+    assert sixth["authenticated_select"] == CORE_TABLES | {"learning_material"}
+    assert sixth["anon_grants"] == set()
+
+    run_alembic(fresh_engine, "upgrade", "head")
+    head = snapshot(fresh_engine)
+    assert head["version"] == "0007_material_chunk"
+    assert head["tables"] == sixth["tables"] | {"material_chunk"}
+    assert head["rls"] == sixth["rls"] | {"material_chunk"}
+    assert head["policies"] == sixth["policies"] | {
+        "material_chunk_select_class_readers"
+    }
+    assert head["authenticated_select"] == sixth["authenticated_select"] | {
+        "material_chunk"
+    }
     assert head["anon_grants"] == set()
+
+    run_alembic(fresh_engine, "downgrade", "0006_learning_material")
+    assert snapshot(fresh_engine) == sixth
 
     run_alembic(fresh_engine, "downgrade", "0005_background_jobs")
     assert snapshot(fresh_engine) == fifth

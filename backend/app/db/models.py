@@ -16,6 +16,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     CheckConstraint,
     DateTime,
@@ -34,6 +35,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db.base import Base
 
 GENERATED_UUID = text("gen_random_uuid()")
+# P0-07 S3a (approved 8 Dec 2026); changing it needs a re-embedding migration.
+EMBEDDING_DIMENSION = 2048
 
 
 class UserRole(enum.StrEnum):
@@ -186,6 +189,32 @@ class LearningMaterial(Base):
     uploaded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class MaterialChunk(Base):
+    """A piece of a material's text and its embedding (issue #28).
+
+    Candidate fields only, plus unique ``(material_id, chunk_index)`` (user
+    decision, 9 Dec 2026). ``embedding`` is ``extensions.vector(2048)``: the
+    approved space ``nvidia/nemotron-3.5-embed-1b:free`` (P0-07 S3a), with no
+    index for the pilot.
+    """
+
+    __tablename__ = "material_chunk"
+    __table_args__ = (
+        UniqueConstraint("material_id", "chunk_index"),
+        CheckConstraint("chunk_index >= 0", name="chunk_index_not_negative"),
+    )
+
+    chunk_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    material_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("learning_material.material_id", ondelete="CASCADE")
+    )
+    chunk_index: Mapped[int] = mapped_column(Integer)
+    chunk_text: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMENSION))
 
 
 class LearningSession(Base):

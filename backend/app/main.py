@@ -83,7 +83,7 @@ def create_app(
             # opened while no workflow is registered.
             register = workflows or (
                 lambda router: register_workflows(
-                    router, WorkflowServices(database.sessions, storage)
+                    router, WorkflowServices(database.sessions, storage, llm)
                 )
             )
             app.state.workflows = runtimes.enter_context(

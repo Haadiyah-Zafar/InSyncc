@@ -66,6 +66,7 @@ TEMPORARY_FAILURES = frozenset(
         "database_unavailable",
         "interrupted",  # the worker stopped mid-run (expired lease)
         "storage_unavailable",  # file storage did not answer (#27)
+        "embedding_unavailable",  # the embedding model is busy or down (#28)
     }
 )
 
