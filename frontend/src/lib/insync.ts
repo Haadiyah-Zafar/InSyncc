@@ -79,6 +79,21 @@ export type SessionMessage = {
   correct_option: number | null;
 };
 export type SessionDetail = TutoringSession & { messages: SessionMessage[] };
+export type Member = {
+  student_id: string;
+  full_name: string;
+  email: string;
+  status: "pending" | "enrolled" | "declined";
+  joined_at: string | null;
+};
+export type TutoringFlag = {
+  flag_id: string;
+  topic_id: string;
+  topic_name: string;
+  question: string;
+  created_at: string;
+  resolved_at: string | null;
+};
 export type CheckResult = {
   correct: boolean | null;
   selected_option: number | null;
@@ -140,4 +155,51 @@ export const api = {
     ),
   endTutoring: (sessionId: string) =>
     apiRequest<TutoringSession>("POST", `/tutoring-sessions/${sessionId}/end`),
+
+  // --- Teacher (#23, #27, #30) ---
+  createClass: (name: string) =>
+    apiRequest<ClassSummary>("POST", "/classes", { json: { name } }),
+  classDetail: (classId: string) =>
+    apiRequest<ClassSummary>("GET", `/classes/${classId}`),
+  renameClass: (classId: string, name: string) =>
+    apiRequest<ClassSummary>("PATCH", `/classes/${classId}`, {
+      json: { name },
+    }),
+  archiveClass: (classId: string, confirmName: string) =>
+    apiRequest<ClassSummary>("POST", `/classes/${classId}/archive`, {
+      json: { confirm_name: confirmName },
+    }),
+  members: (classId: string) =>
+    apiRequest<Member[]>("GET", `/classes/${classId}/members`),
+  invite: (classId: string, email: string) =>
+    apiRequest<Member>("POST", `/classes/${classId}/invitations`, {
+      json: { email },
+    }),
+  removeMember: (classId: string, studentId: string) =>
+    apiRequest<void>("DELETE", `/classes/${classId}/members/${studentId}`),
+  createTopic: (classId: string, name: string, description: string | null) =>
+    apiRequest<Topic>("POST", `/classes/${classId}/topics`, {
+      json: { name, description },
+    }),
+  createConcept: (topicId: string, name: string) =>
+    apiRequest<Concept>("POST", `/topics/${topicId}/concepts`, {
+      json: { name },
+    }),
+  uploadMaterial: (topicId: string, file: File, title: string) => {
+    const form = new FormData();
+    form.append("file", file);
+    if (title.trim()) form.append("title", title.trim());
+    return apiRequest<Material>("POST", `/topics/${topicId}/materials`, {
+      form,
+      timeoutMs: 120_000,
+    });
+  },
+  retryMaterial: (materialId: string) =>
+    apiRequest<Material>("POST", `/materials/${materialId}/retry`),
+  deleteMaterial: (materialId: string) =>
+    apiRequest<void>("DELETE", `/materials/${materialId}`),
+  tutoringFlags: (classId: string) =>
+    apiRequest<TutoringFlag[]>("GET", `/classes/${classId}/tutoring-flags`),
+  resolveFlag: (flagId: string) =>
+    apiRequest<TutoringFlag>("POST", `/tutoring-flags/${flagId}/resolve`),
 };

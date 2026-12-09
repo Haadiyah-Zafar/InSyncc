@@ -528,3 +528,99 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Teacher (slice 2) ---------- */
+.class-pick {
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: #fff;
+  font: 600 var(--text-body-s) / 1.2 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.class-pick[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+}
+.field {
+  min-height: var(--target-min);
+  width: 100%;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+textarea.field {
+  padding: var(--space-3);
+  min-height: 120px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  font: 700 var(--text-eyebrow) / 18px var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  border-bottom: 1px solid var(--line);
+}
+.table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-6);
+  align-items: start;
+}
+.dropzone {
+  display: grid;
+  place-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-l);
+  text-align: center;
+}
+.dropzone.is-over {
+  border-color: var(--personal);
+  background: var(--personal-tint);
+}
+.state-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+}
+.state-cell {
+  padding: var(--space-2);
+  border-radius: var(--radius-s);
+  text-align: center;
+  font-weight: 700;
+}
+@media (max-width: 1080px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
