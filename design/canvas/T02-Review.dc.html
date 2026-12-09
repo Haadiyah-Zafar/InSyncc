@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recommendations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html" aria-current="page">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">REVIEW · CS-200 · FROM THE PROGRESS ANALYSIS</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">Recommendations</h1></div>
+
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Waiting recommendations" style="flex: 1 1 340px; max-width: 400px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">{{ waitingText }}</span>
+<sc-for list="{{ recs }}" as="r" hint-placeholder-count="4">
+<button type="button" class="row" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="{{ r.rowStyle }}">
+<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><b>{{ r.who }}</b><span class="c" style="{{ r.statusStyle }}">{{ r.status }}</span></span>
+<span style="font-size: 14px; color: #4A453E; text-align: left">{{ r.why }} · {{ r.concept }}</span>
+<span style="font-size: 13px; color: #5B554C">{{ r.age }}</span>
+</button>
+</sc-for>
+</section>
+<section aria-labelledby="h-rec" style="flex: 2 1 520px; padding: 26px 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px"><span class="c" style="background: {{ cur.prBg }}">{{ cur.pr }} priority</span><span class="c" style="background: #EFEAE0">{{ cur.why }}</span><span style="font-size: 14px; color: #5B554C">{{ cur.age }}</span></div>
+<h2 id="h-rec" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1">{{ cur.who }} · {{ cur.concept }}</h2>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">EVIDENCE</span>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{ cur.evidence }}" as="e" hint-placeholder-count="2"><li>{{ e }}</li></sc-for></ul>
+<span style="font-size: 13px; color: #5B554C">Numbers come from saved answers and are calculated the same way every time. Only the wording is written by AI.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 16px; background: #ECEEFE"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C; color: #3F3B57">IF YOU APPROVE</span><b style="font-size: 18px">{{ cur.action }}</b><span style="font-size: 15px; color: #3F3B57">Carried out by: {{ cur.exec }}</span></div>
+<sc-if value="{{ curPending }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri" onClick="{{ approve }}">Approve</button><button type="button" class="b b-sec" onClick="{{ dismiss }}">Dismiss</button></div>
+<span style="font-size: 14px; color: #4A453E">While it waits, nothing happens for the student. Dismissing is final for this evidence; new evidence can raise a new recommendation.</span></sc-if>
+<sc-if value="{{ curApproved }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #ECFAB5; border: 1px solid #7FD09F"><b>Approved.</b><span>Sent to {{ cur.exec }}.</span></div></sc-if>
+<sc-if value="{{ curDismissed }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 14px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; color: #4A453E"><b style="color: #1D1B18">Dismissed.</b> Nothing will happen for the student, and this won’t come back for the same evidence.</div></sc-if>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const data = [{"who":"Noah Lee","concept":"Search path","pr":"High","prBg":"#FBE4E3","action":"Targeted tutoring on the misconception","exec":"Tutor Agent","why":"Recurring mistake","evidence":["Same mistake in 3 of his last 5 answers on this concept: goes left when the value is larger.","Search path: 5 of 11 correct · 0.45 · Weak"],"age":"Waiting 1 day","old":true},{"who":"Jordan Price","concept":"Insert position","pr":"High","prBg":"#FBE4E3","action":"Direct teacher attention","exec":"You. No agent acts on this one","why":"Continued decline after support","evidence":["Quiz accuracy fell in both quizzes since his tutoring on 1 Dec: 0.60 → 0.50 → 0.40.","Insert position: 6 of 14 correct · 0.43 · Weak"],"age":"Today, 2:10 PM"},{"who":"Amira Khan","concept":"Insert position","pr":"High","prBg":"#FBE4E3","action":"Revise with additional explanation","exec":"Tutor Agent","why":"Weak state","evidence":["Insert position: 4 of 10 correct · 0.40 · Weak","No recurring mistake found."],"age":"Today, 1:45 PM"},{"who":"Alex Morgan","concept":"Search path","pr":"Medium","prBg":"#FFF1A6","action":"Additional practice: the Quiz Agent drafts questions for you to review","exec":"Quiz Agent","why":"Developing state","evidence":["Search path: 6 of 10 correct · 0.60 · Developing","Trend: stable over his last two quizzes (0.60, 0.60)."],"age":"Today, 1:30 PM"}];
+const sel = st.sel ?? 0; const dec = st.dec || {};
+const label = { approved: ['Approved', 'background: #ECFAB5'], dismissed: ['Dismissed', 'background: #EFEAE0'] };
+const recs = data.map((r, i) => { const d = dec[i]; const on = i === sel;
+return Object.assign({}, r, { on, pick: () => this.setState({ sel: i }),
+status: d ? label[d][0] : (r.old ? 'Waiting over a day' : 'Waiting for you'),
+statusStyle: d ? label[d][1] : (r.old ? 'background: #FFF1A6; box-shadow: inset 0 0 0 1.5px #C9A600' : 'background: #F9D000'),
+rowStyle: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 14px 16px; border-radius: 16px; cursor: pointer; font-size: 16px; color: #1D1B18; background: #FFFFFF; border: ' + (on ? '2px solid #1D1B18' : '1px solid #E9DFC8') }); });
+const cur = data[sel]; const d = dec[sel];
+const n = data.filter((r, i) => !dec[i]).length;
+return { recs, cur, curPending: !d, curApproved: d === 'approved', curDismissed: d === 'dismissed',
+waitingText: n ? n + ' WAITING · OLDEST FIRST' : 'ALL DONE · NOTHING WAITING',
+approve: () => this.setState({ dec: Object.assign({}, dec, { [sel]: 'approved' }) }),
+dismiss: () => this.setState({ dec: Object.assign({}, dec, { [sel]: 'dismissed' }) }) };
+}
+}
+</script>
+</body>
+</html>

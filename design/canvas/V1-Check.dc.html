@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check understanding</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+/* Kit states: base look stays in each inline style; these add hover, pressed and focus. */
+.b{cursor:pointer;transition:background-color .12s}
+.b-pri:hover{background:#3A362F !important}.b-pri:active{background:#000000 !important;transform:scale(.98)}
+.b-sec:hover{background:#F4EEE2 !important}.b-sec:active{background:#E9DFC8 !important;transform:scale(.98)}
+.b-qui:hover{background:#FFFDF7 !important;border-color:#B8AC93 !important}.b-qui:active{background:#F4EEE2 !important;transform:scale(.98)}
+.b-tut:hover{background:#EBC400 !important}.b-tut:active{background:#DDB800 !important;transform:scale(.98)}
+.b-sha:hover{background:#F78B62 !important}.b-sha:active{background:#EE7A4F !important;transform:scale(.98)}
+.b-txt:hover{background:#F4EEE2 !important}
+.b:disabled{cursor:not-allowed;transform:none}
+.b:disabled:hover{background:#E9DFC8 !important}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 960px; display: flex; flex-direction: column; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #E9DFC8">
+<a href="V1-Home.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">Exit session</a>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 26px; text-transform: uppercase">02 · Find a value</span>
+<span style="font-size: 14px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 2px 12px">Only you can see this board</span>
+<span style="flex: 1"></span>
+<a href="V1-Check.dc.html" aria-current="true" class="b b-pri" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #1D1B18; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Check understanding</a>
+<a href="V1-History.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">History</a>
+<a href="V1-Tutor.dc.html" class="b b-tut" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #F9D000; text-decoration: none; font-weight: 700; font-size: 15px; gap: 8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"></path></svg>Ask tutor</a>
+</header>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px">
+<section aria-label="Lesson board" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">TOPIC 02 OF 03</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 48px; line-height: 0.95; text-transform: uppercase">Follow one branch at a time.</h1></div>
+<div style="position: relative; height: 600px; overflow: auto; border-radius: 20px; border: 1px solid #E9DFC8; background-color: #FFFFFF; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 24px 24px">
+<div style="position: relative; width: 820px; height: 560px">
+<div style="position: absolute; left: 28px; top: 28px; width: 300px; box-sizing: border-box; padding: 18px; background: #FFFFFF; border: 1px solid #E9DFC8; border-radius: 16px; box-shadow: 0 6px 16px rgba(29,27,24,0.08)">
+<span style="display: inline-block; font-size: 12px; font-weight: 700; background: #FFF8E8; border-radius: 999px; padding: 0 8px; margin-bottom: 8px">Lesson</span>
+<b style="display: block; font-size: 18px; margin-bottom: 6px">Find 70</b>
+<p style="margin: 0">Start at 50. Since 70 is larger, take the right branch. The next node contains 70, so the search stops.</p>
+</div>
+<div style="position: absolute; left: 360px; top: 28px; width: 430px; box-sizing: border-box; border-radius: 16px; background: #1D1B18; color: #F3EEE4; overflow: hidden; box-shadow: 0 6px 16px rgba(29,27,24,0.12)">
+<span style="display: flex; justify-content: space-between; padding: 8px 14px; background: #2E2A25; font-size: 13px; font-weight: 700"><span>Python · code card</span><span style="color: #C9BFAE">Lesson</span></span>
+<pre style="margin: 0; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 22px; white-space: pre">def contains(node, target):
+    while node is not None:
+        if node.value == target:
+            return True
+        if target &lt; node.value:
+            node = node.left
+        else:
+            node = node.right
+    return False</pre>
+</div>
+<div style="position: absolute; left: 360px; top: 330px; width: 300px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E9DFC8; border-radius: 14px; background: #FFFFFF; font-size: 14px; color: #4A453E">Code cards show code only. Running Python comes later, in its own sandbox.</div>
+</div>
+</div>
+</section>
+<aside aria-labelledby="h-check" style="flex: 1 1 400px; max-width: 460px; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 12px 32px rgba(29,27,24,0.10)">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="position: relative; width: 84px; height: 84px; flex: none"><svg aria-hidden="true" width="84" height="84" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><path d="M66 6 C 82 36, 96 50, 126 66 C 96 82, 82 96, 66 126 C 50 96, 36 82, 6 66 C 36 50, 50 36, 66 6 Z" fill="#ECFAB5" stroke="#ECFAB5" stroke-width="10" stroke-linejoin="round"></path></svg><b style="position: absolute; left: 0; top: 0; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">02</b></div>
+<div><h2 id="h-check" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 32px; line-height: 1; text-transform: uppercase">Check understanding</h2><span style="font-size: 14px; color: #5B554C">One practice question for this topic</span></div>
+<a href="V1-Lesson.dc.html" aria-label="Close check panel" style="margin-left: auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l10 10M14 4 4 14"/></svg></a>
+</div>
+<p style="margin: 0; padding: 14px 16px; border-radius: 16px; background: #ECFAB5; font-size: 17px; line-height: 26px"><b>Which nodes do you visit when searching for 70 in this sample tree, and why can you skip the left branch?</b></p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ans" style="font-weight: 700">Your answer</label>
+<textarea id="ans" rows="4" value="{{ answer }}" onChange="{{ onAnswer }}" placeholder="Explain each comparison in your own words." style="resize: vertical; padding: 12px; border: 1px solid #B8AC93; border-radius: 14px; font-size: 16px; line-height: 24px"></textarea>
+<span style="font-size: 14px; color: #5B554C">Drafts are kept if you close this panel or switch topics.</span>
+</div>
+<sc-if value="{{ canSubmit }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ submit }}" class="b b-pri" style="align-self: flex-start; min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: #1D1B18; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">Submit answer</button></sc-if>
+<sc-if value="{{ cannotSubmit }}" hint-placeholder-val="{{ false }}"><button type="button" disabled class="b b-off" style="align-self: flex-start; min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: #E9DFC8; color: #7A7266; font-size: 16px; font-weight: 700; cursor: not-allowed">Submit answer</button></sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #5B554C">SUBMITTED THIS SESSION</span>
+<sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid #E9DFC8">
+<span style="display: flex; justify-content: space-between; gap: 8px"><b>02 · Find a value</b><span style="font-size: 12px; font-weight: 700; background: #F9D000; border-radius: 999px; padding: 0 8px">Waiting for tutor</span></span>
+<span style="font-size: 15px; color: #4A453E">{{ lastAnswer }}</span>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid #E9DFC8">
+<span style="display: flex; justify-content: space-between; gap: 8px"><b>01 · The tree rule</b><span style="font-size: 12px; font-weight: 700; background: #F9D000; border-radius: 999px; padding: 0 8px">Waiting for tutor</span></span>
+<span style="font-size: 15px; color: #4A453E">“40 is less than 50 so left, then more than 30 so right.”</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #5B554C">Your tutor assesses answers. Submitting alone doesn’t change your progress.</p>
+</div>
+<a href="V1-History.dc.html" style="align-self: flex-start; font-weight: 700">See everything in Session history →</a>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const answer = st.answer ?? '50, then 70. 70 is bigger than 50, so everything on the left is too small.';
+const ok = answer.trim().length > 0;
+return {
+answer, canSubmit: ok, cannotSubmit: !ok, submitted: !!st.last, lastAnswer: st.last || '',
+onAnswer: (e) => this.setState({ answer: e.target.value }),
+submit: () => this.setState({ last: '“' + answer.trim() + '”', answer: '' })
+};
+}
+}
+</script>
+</body>
+</html>

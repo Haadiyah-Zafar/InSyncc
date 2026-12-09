@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher sign-in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-full{width:100%}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;cursor:not-allowed;transform:none}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.f.is-err{border:2px solid #B3261E;background:#FFF8F7}
+.lbl{font-weight:700}
+.hint{font-size:13px;line-height:18px;color:#5B554C}
+.fld{display:flex;flex-direction:column;gap:6px}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<aside style="flex: 0 0 560px; box-sizing: border-box; padding: 56px 56px 48px; display: flex; flex-direction: column; gap: 28px; background: #ECEEFE">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">InSync</span>
+<span style="flex: 1"></span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C; color: #3F3B57">INSYNC · FOR TEACHERS</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 76px; line-height: 0.9">Your class,<br>in sync.</h1>
+<p style="margin: 0; max-width: 420px; font-size: 18px; line-height: 28px; color: #3F3B57">Review what the tutor suggests, approve quiz questions and groups, and see how each topic is going.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #1D1B18; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 16px">01</span>Nothing reaches students until you approve it</li>
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #1D1B18; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 16px">02</span>Invite students by email</li>
+<li style="display: flex; gap: 12px; align-items: center"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #1D1B18; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 16px">03</span>Watch group work live, with a notice to students</li>
+</ul>
+</aside>
+<main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px">
+<div style="width: 440px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 18px" onSubmit="{{ noSubmit }}">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 48px; line-height: 0.95">Sign in</h2><span style="color: #4A453E">Use the teacher account the InSync team set up for you.</span></div>
+<sc-if value="{{ expired }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; color: #1D1B18"><span style="font-size: 15px; line-height: 22px"><b>You were signed out.</b> Your session expired, so sign in again to carry on. Your saved work is still there.</span></div>
+</sc-if>
+<sc-if value="{{ err }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FBE4E3; border: 1px solid #E8A39C; color: #8A1F17"><span style="font-size: 15px; line-height: 22px"><b>Email or password is incorrect.</b> Check both and try again, or reset your password.</span></div>
+</sc-if>
+<div class="fld"><label class="lbl" for="email">Email</label><input id="email" class="f" type="email" placeholder="name@school.edu" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}"></div>
+<div class="fld"><span style="display: flex; justify-content: space-between; align-items: baseline"><label class="lbl" for="pw">Password</label><button type="button" class="b b-txt" onClick="{{ toForgot }}" style="font-size: 14px">Forgot password?</button></span><span style="position: relative; display: block"><input id="pw" class="{{ pwClass }}" type="{{ pwType }}" autocomplete="current-password" aria-invalid="{{ err }}" style="padding-right: 76px"><button type="button" class="b b-txt" onClick="{{ togglePw }}" aria-label="{{ pwAria }}" style="position: absolute; right: 8px; top: 6px; font-size: 14px">{{ pwBtn }}</button></span></div>
+<button type="button" class="b b-pri b-full" onClick="{{ signIn }}">Sign in</button>
+<p style="margin: 0; padding: 14px 16px; border-radius: 14px; background: #ECEEFE; font-size: 15px; line-height: 22px; color: #3F3B57">Teacher accounts can’t be created here. Ask the InSync team if you need one.</p>
+<p style="margin: 0; font-size: 15px; color: #4A453E">Are you a student? <a href="V1-SignIn.dc.html" style="font-weight: 700">Go to student sign-in</a></p>
+</form>
+</sc-if>
+
+<sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}">
+<form style="display: flex; flex-direction: column; gap: 18px" onSubmit="{{ noSubmit }}">
+<button type="button" class="b b-txt" onClick="{{ toSignin }}" style="align-self: flex-start; font-size: 15px">← Back to sign in</button>
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 48px; line-height: 0.95">Reset your password</h2><span style="color: #4A453E">Enter your account email and we’ll send you a link to set a new password.</span></div>
+<div class="fld"><label class="lbl" for="email3">Email</label><input id="email3" class="f" type="email" placeholder="name@school.edu" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}"></div>
+<button type="button" class="b b-pri b-full" onClick="{{ toSent }}">Send reset link</button>
+</form>
+</sc-if>
+<sc-if value="{{ isSent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#1D1B18" stroke-width="3" stroke-linejoin="round"><rect x="8" y="16" width="56" height="40" rx="8" fill="#ECEEFE"/><path d="M10 20l26 20 26-20"/></svg>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 48px; line-height: 0.95">Check your email</h2>
+<p style="margin: 0; color: #4A453E">If there’s an account for <b>{{ emailShown }}</b>, a reset link is on its way. It works once and expires after a while.</p>
+<button type="button" class="b b-sec" onClick="{{ toReset }}" style="align-self: flex-start">Prototype: open the link</button>
+<button type="button" class="b b-txt" onClick="{{ toSignin }}" style="align-self: flex-start; font-size: 15px">← Back to sign in</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReset }}" hint-placeholder-val="{{ false }}">
+<form style="display: flex; flex-direction: column; gap: 18px" onSubmit="{{ noSubmit }}">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 48px; line-height: 0.95">Set a new password</h2><span style="color: #4A453E">For <b>{{ emailShown }}</b>.</span></div>
+<div class="fld"><label class="lbl" for="pw3">New password</label><span style="position: relative; display: block"><input id="pw3" class="f" type="{{ pwType }}" autocomplete="new-password" style="padding-right: 76px"><button type="button" class="b b-txt" onClick="{{ togglePw }}" aria-label="{{ pwAria }}" style="position: absolute; right: 8px; top: 6px; font-size: 14px">{{ pwBtn }}</button></span><span class="hint">At least 8 characters.</span></div>
+<button type="button" class="b b-pri b-full" onClick="{{ toSigninDone }}">Save and sign in</button>
+</form>
+</sc-if>
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">SIGNED IN AS PROF. CHEN · TEACHER</span>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 48px; line-height: 0.95">Teacher dashboard</h2>
+<p style="margin: 0; color: #4A453E">Your review queue, classes and groups are waiting.</p>
+<a href="T01-Dashboard.dc.html" class="b b-pri" style="align-self: flex-start">Go to your dashboard</a>
+<button type="button" class="b b-txt" onClick="{{ toSignin }}" style="align-self: flex-start; font-size: 15px">← Back to sign in</button>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["signin","signin-error","expired","forgot","sent","reset","signed-in"],"default":"signin","section":"Prototype state"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const p = this.props.screen || 'signin';
+const start = { 'signin-error': 'signin', expired: 'signin', 'signed-in': 'done' }[p] || p;
+const v = st.v || start;
+const err = st.v ? !!st.err : p === 'signin-error';
+const exp = st.v ? !!st.exp : p === 'expired';
+const go = (x, extra) => () => this.setState(Object.assign({ v: x, err: false, exp: false }, extra || {}));
+const email = st.email ?? 'l.chen@school.edu';
+const inv = st.inv || 'pending';
+return {
+isSignin: v === 'signin', isSignup: v === 'signup', isForgot: v === 'forgot', isSent: v === 'sent',
+isConfirm: v === 'confirm', isReset: v === 'reset', isInvite: v === 'invite', isDone: v === 'done',
+err, expired: exp && v === 'signin', pwClass: err ? 'f is-err' : 'f',
+email, emailShown: email || 'that email', onEmail: (e) => this.setState({ email: e.target.value, v }),
+pwType: st.show ? 'text' : 'password', pwBtn: st.show ? 'Hide' : 'Show', pwAria: st.show ? 'Hide password' : 'Show password',
+togglePw: () => this.setState({ show: !st.show, v }),
+noSubmit: (e) => e.preventDefault(),
+signIn: go('done'), toForgot: go('forgot'), toSignup: go('signup'), toSignin: go('signin'),
+toSent: go('sent'), toReset: go('reset'), toConfirm: go('confirm'), toInvite: go('invite'), toSigninDone: go('done'),
+invPending: inv === 'pending', invAccepted: inv === 'accepted', invDeclined: inv === 'declined',
+accept: () => this.setState({ inv: 'accepted', v }), decline: () => this.setState({ inv: 'declined', v }), undoInvite: () => this.setState({ inv: 'pending', v })
+};
+}
+}
+</script>
+</body>
+</html>

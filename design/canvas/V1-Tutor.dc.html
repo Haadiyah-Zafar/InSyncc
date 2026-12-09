@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tutor suggestion review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+/* Kit states: base look stays in each inline style; these add hover, pressed and focus. */
+.b{cursor:pointer;transition:background-color .12s}
+.b-pri:hover{background:#3A362F !important}.b-pri:active{background:#000000 !important;transform:scale(.98)}
+.b-sec:hover{background:#F4EEE2 !important}.b-sec:active{background:#E9DFC8 !important;transform:scale(.98)}
+.b-qui:hover{background:#FFFDF7 !important;border-color:#B8AC93 !important}.b-qui:active{background:#F4EEE2 !important;transform:scale(.98)}
+.b-tut:hover{background:#EBC400 !important}.b-tut:active{background:#DDB800 !important;transform:scale(.98)}
+.b-sha:hover{background:#F78B62 !important}.b-sha:active{background:#EE7A4F !important;transform:scale(.98)}
+.b-txt:hover{background:#F4EEE2 !important}
+.b:disabled{cursor:not-allowed;transform:none}
+.b:disabled:hover{background:#E9DFC8 !important}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1040px; display: flex; flex-direction: column; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #E9DFC8">
+<a href="V1-Home.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">Exit session</a>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 26px; text-transform: uppercase">01 · The tree rule</span>
+<span style="font-size: 14px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 2px 12px">Only you can see this board</span>
+<span style="flex: 1"></span>
+<a href="V1-Check.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">Check understanding</a>
+<a href="V1-History.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">History</a>
+<a href="V1-Tutor.dc.html" aria-current="true" class="b b-pri" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #1D1B18; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">Tutor open</a>
+</header>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px">
+<section aria-label="Lesson board" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ isApproved }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: #ECFAB5; border: 1px solid #7FD09F; font-weight: 700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1E6B3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>{{ addedText }}<button type="button" onClick="{{ undo }}" class="b b-sec" style="margin-left: auto; min-height: 44px; padding: 0 16px; border: 2px solid #1D1B18; border-radius: 12px; background: transparent; font-size: 15px; font-weight: 700">Undo</button></p>
+</sc-if>
+<div style="position: relative; height: 620px; overflow: auto; border-radius: 20px; border: 1px solid #E9DFC8; background-color: #FFFFFF; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 24px 24px">
+<div style="position: relative; width: 760px; height: 600px">
+<svg aria-hidden="true" width="760" height="600" viewBox="0 0 760 600" style="position: absolute; left: 0; top: 0"><g stroke="#1D1B18" stroke-width="2.5" fill="none"><path d="M505 105 L385 245"/><path d="M505 105 L625 245"/></g></svg>
+<div style="position: absolute; left: 24px; top: 24px; width: 250px; box-sizing: border-box; padding: 16px; background: #FFFFFF; border: 1px solid #E9DFC8; border-radius: 16px; box-shadow: 0 6px 16px rgba(29,27,24,0.08)">
+<span style="display: inline-block; font-size: 12px; font-weight: 700; background: #FFF8E8; border-radius: 999px; padding: 0 8px; margin-bottom: 8px">Lesson</span>
+<b style="display: block; font-size: 17px; margin-bottom: 4px">Start at the root</b>
+<p style="margin: 0; font-size: 15px">Compare a value with the current node. Follow the left or right branch until you find its place. <b>Where would 40 go?</b></p>
+</div>
+<span style="position: absolute; left: 460px; top: 60px; width: 90px; height: 90px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #1D1B18; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">50</span>
+<span style="position: absolute; left: 340px; top: 200px; width: 90px; height: 90px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #1D1B18; box-shadow: 0 0 0 4px #009EF4; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">30</span>
+<span style="position: absolute; left: 580px; top: 200px; width: 90px; height: 90px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #1D1B18; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">70</span>
+<div style="position: absolute; left: 480px; top: 450px; width: 250px; box-sizing: border-box; padding: 14px; background: #FFFFFF; border: 2px solid #009EF4; border-radius: 16px">
+<span style="display: inline-block; font-size: 12px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 0 8px; margin-bottom: 6px">You · asked about</span>
+<p style="margin: 0; font-size: 15px">40 &lt; 50, so go left. Then 40 &gt; 30… so it goes on 30’s right side?</p>
+</div>
+<sc-if value="{{ addedNode }}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="760" height="600" viewBox="0 0 760 600" style="position: absolute; left: 0; top: 0"><path d="M405 285 L445 345" stroke="#1D1B18" stroke-width="2.5"/></svg>
+<span class="m-applied" style="position: absolute; left: 420px; top: 335px; width: 90px; height: 90px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #1D1B18; box-shadow: 0 0 0 4px #F9D000; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">40</span>
+<span style="position: absolute; left: 520px; top: 362px; font-size: 12px; font-weight: 700; background: #F9D000; border-radius: 999px; padding: 0 8px">Tutor · you approved</span>
+</sc-if>
+<sc-if value="{{ addedNote }}" hint-placeholder-val="{{ false }}">
+<div class="m-in" style="position: absolute; left: 60px; top: 330px; width: 300px; box-sizing: border-box; padding: 14px; background: #FFFFFF; border: 2px solid #F9D000; border-radius: 16px; box-shadow: 0 8px 20px rgba(29,27,24,0.10)">
+<span style="display: inline-block; font-size: 12px; font-weight: 700; background: #F9D000; border-radius: 999px; padding: 0 8px; margin-bottom: 6px">Tutor · you approved</span>
+<p style="margin: 0; font-size: 15px">40 vs 50 → smaller, go left.<br>40 vs 30 → larger, go right.<br><b>40 becomes 30’s right child.</b></p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+<aside aria-labelledby="h-tutor" style="flex: 1 1 400px; max-width: 460px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 12px 32px rgba(29,27,24,0.10); overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 20px; background: #F9D000">
+<h2 id="h-tutor" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 32px; line-height: 1; text-transform: uppercase">Tutor</h2>
+<span style="font-size: 13px; font-weight: 700; background: #FFFFFF; border-radius: 999px; padding: 1px 10px">From Lecture 05 · Binary Search Trees</span>
+<a href="V1-Lesson.dc.html" aria-label="Close tutor" style="margin-left: auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l10 10M14 4 4 14"/></svg></a>
+</div>
+<div role="log" aria-label="Tutor conversation" style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #5B554C">YOU CIRCLED</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; border: 1px solid #009EF4; border-radius: 999px; padding: 0 10px">Node 30</span><span style="font-size: 14px; border: 1px solid #009EF4; border-radius: 999px; padding: 0 10px">Your note</span></span></div>
+<p style="margin: 0; align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #D9F0FF">Is 40 really on 30’s right side?</p>
+<sc-if value="{{ isUnsupported }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 14px; background: #FBE4E3; color: #8A1F17"><b>I can’t read that selection yet.</b> Your circle only caught pen marks. Circle a note, code card or shape and I’ll take a look.</p>
+</sc-if>
+<sc-if value="{{ hasAnswer }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; max-width: 92%; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #FFF8E8">Yes. 40 is smaller than 50, so you go left to 30. It’s larger than 30, so you take 30’s right branch. The same comparison happens at every node.</p>
+</sc-if>
+<sc-if value="{{ showProposal }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="h-prop" class="m-suggest" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px; border: 2px dashed #C9A600; background: #FFFFFF">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h3 id="h-prop" style="margin: 0; font-size: 13px; letter-spacing: 0.06em">SUGGESTED BOARD CHANGES · 2</h3><span style="font-size: 12px; font-weight: 700; background: {{ chipBg }}; border-radius: 999px; padding: 0 8px">{{ chip }}</span></span>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8; cursor: pointer"><input type="checkbox" checked="{{ k1 }}" onChange="{{ tk1 }}" disabled="{{ isStale }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1D1B18"><span style="font-size: 15px; line-height: 22px"><b>Add node 40</b><br><span style="font-size: 13px; color: #5B554C">As 30’s right child, with its branch</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8; cursor: pointer"><input type="checkbox" checked="{{ k2 }}" onChange="{{ tk2 }}" disabled="{{ isStale }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1D1B18"><span style="font-size: 15px; line-height: 22px"><b>Add a note card</b><br><span style="font-size: 13px; color: #5B554C">“40 vs 50 → smaller, go left. 40 vs 30 → larger, go right.”</span></span></label>
+<sc-if value="{{ isStale }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #FFF1A6; border: 1.5px solid #C9A600; font-size: 15px"><b>Out of date.</b> Node 30 moved after this was suggested, so Approve is off and nothing gets overwritten.</p>
+</sc-if>
+<span style="font-size: 14px; color: #4A453E">Untick anything you don’t want. Your board stays as it is unless you approve.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-if value="{{ canApprove }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-pri" onClick="{{ approve }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: #1D1B18; color: #FFFFFF; font-size: 16px; font-weight: 700">{{ approveLabel }}</button></sc-if>
+<sc-if value="{{ approveOff }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-off" disabled style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: #E9DFC8; color: #7A7266; font-size: 16px; font-weight: 700">{{ approveLabel }}</button></sc-if>
+<sc-if value="{{ isStale }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-sec" onClick="{{ refresh }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #1D1B18; border-radius: 14px; background: transparent; font-size: 16px; font-weight: 700">Get an updated suggestion</button></sc-if>
+<button type="button" class="b b-sec" onClick="{{ dismiss }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #1D1B18; border-radius: 14px; background: transparent; font-size: 16px; font-weight: 700">Dismiss</button>
+</span>
+</section>
+</sc-if>
+<sc-if value="{{ isDismissed }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 12px 14px; border-radius: 14px; border: 1px solid #E9DFC8; color: #4A453E">Dismissed. Your board is unchanged, and the explanation stays here. <button type="button" onClick="{{ undo }}" class="b b-txt" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; font-size: 15px; font-weight: 700; text-decoration: underline">Show it again</button></p>
+</sc-if>
+</div>
+<form style="display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border-top: 1px solid #E9DFC8">
+<label for="ask" style="font-weight: 700">Ask a follow-up</label>
+<span style="display: flex; gap: 8px"><textarea id="ask" rows="2" placeholder="e.g. What if the value equals a node?" style="flex: 1; resize: none; padding: 10px 12px; border: 1px solid #B8AC93; border-radius: 12px; font-size: 15px"></textarea><button type="button" class="b b-tut" style="min-width: 76px; border: 0; border-radius: 12px; background: #F9D000; font-size: 15px; font-weight: 700">Send</button></span>
+<a href="V1-Check.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 700">Try a check question →</a>
+</form>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"proposal":{"editor":"enum","options":["pending","approved","dismissed","stale","unsupported"],"default":"pending","section":"Prototype state"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const s = st.s || this.props.proposal || 'pending';
+const set = (v) => () => this.setState({ s: v });
+const k1 = st.k1 ?? true, k2 = st.k2 ?? true, n = (k1 ? 1 : 0) + (k2 ? 1 : 0);
+const pending = s === 'pending';
+return {
+isPending: pending, isApproved: s === 'approved', isDismissed: s === 'dismissed',
+isStale: s === 'stale', isUnsupported: s === 'unsupported',
+hasAnswer: s !== 'unsupported', showProposal: pending || s === 'stale',
+chip: s === 'stale' ? 'Out of date' : 'Waiting for you', chipBg: s === 'stale' ? '#FFF1A6' : '#F9D000',
+k1, k2, tk1: () => this.setState({ k1: !k1 }), tk2: () => this.setState({ k2: !k2 }),
+canApprove: pending && n > 0, approveOff: !pending || n === 0,
+approveLabel: n === 2 ? 'Approve both changes' : (n === 1 ? 'Approve 1 change' : 'Approve 0 changes'),
+addedNode: s === 'approved' && k1, addedNote: s === 'approved' && k2,
+addedText: k1 && k2 ? 'Node 40 and the note card are on your board.' : (k1 ? 'Node 40 is on your board.' : 'The note card is on your board.'),
+approve: set('approved'), dismiss: set('dismissed'), undo: set('pending'), refresh: () => this.setState({ s: 'pending', k1: true, k2: true })
+};
+}
+}
+</script>
+</body>
+</html>

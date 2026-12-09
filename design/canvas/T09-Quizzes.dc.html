@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quizzes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html" aria-current="page">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">CS-200 · DRAFTS, REVIEW AND RESULTS</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">Quizzes</h1></div>
+
+</header>
+
+<div style="display: flex; gap: 20px; align-items: flex-start">
+<section aria-label="Quizzes" style="flex: 0 0 380px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px"><a href="T10-NewQuiz.dc.html" class="b b-pri b-s">New quiz</a><span style="font-size: 13px; line-height: 18px; color: #5B554C">Write questions yourself or ask the Quiz Agent for drafts. Every AI draft comes to you for review.</span></div>
+<sc-for list="{{ quizzes }}" as="q" hint-placeholder-count="4">
+<button type="button" onClick="{{ q.pick }}" aria-pressed="{{ q.on }}" style="{{ q.rowStyle }}"><span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><b>{{ q.title }}</b><span class="c" style="{{ q.statusStyle }}">{{ q.status }}</span></span><span style="font-size: 14px; color: #4A453E">{{ q.sub }}</span></button>
+</sc-for>
+</section>
+<section aria-labelledby="h-q" style="flex: 1; min-width: 0; padding: 24px 26px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 16px">
+<span class="c" style="align-self: flex-start; {{ cur.statusStyle }}">{{ cur.status }}</span>
+<h2 id="h-q" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1">{{ cur.title }}</h2>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">
+<div style="padding: 14px; border-radius: 14px; background: #FFF8E8"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">QUESTIONS</span><br><b style="font-size: 20px">{{ cur.qs }}</b></div>
+<div style="padding: 14px; border-radius: 14px; background: #FFF8E8"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">PER ATTEMPT</span><br><b style="font-size: 20px">{{ cur.len }}</b></div>
+<div style="padding: 14px; border-radius: 14px; background: #FFF8E8"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">ATTEMPTS</span><br><b style="font-size: 20px">One each</b><br><span style="font-size: 13px; color: #4A453E">You can reopen for a student</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #4A453E">{{ cur.body }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-if value="{{ cur.review }}" hint-placeholder-val="{{ true }}"><a href="T03-Questions.dc.html" class="b b-pri">Review questions</a></sc-if><sc-if value="{{ cur.retry }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-pri" onClick="{{ cur.doRetry }}">Try again</button><a href="T10-NewQuiz.dc.html" class="b b-sec">Write them yourself</a></sc-if><sc-if value="{{ cur.results }}" hint-placeholder-val="{{ false }}"><a href="T07-Insights.dc.html" class="b b-sec">See results in insights</a></sc-if></div>
+<div style="padding: 14px 16px; border-radius: 14px; border: 2px dashed #E9DFC8; font-size: 14px; line-height: 20px; color: #4A453E"><b style="color: #1D1B18">Who takes it:</b> the whole class for now. Assigning a quiz to particular students or groups is still to be decided (Q12).</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}; const sel = st.sel ?? 0;
+const SS = { 'In review': 'background: #F9D000', Open: 'background: #ECFAB5', Draft: 'background: #EFEAE0', Closed: 'background: #ECEEFE', 'Needs retry': 'background: #FBE4E3', Drafting: 'background: #ECEEFE' };
+const data = [
+{ title: 'BST lab quiz', status: 'In review', sub: 'For Thu 10 Dec · 8 of 10 approved', qs: '10 · 8 approved', len: '10, set by you', review: true, results: false, body: 'Two questions are waiting for your review. Students can start it only after every question in it is approved.' },
+{ title: 'BST search quiz', status: 'Open', sub: '6 of 9 students finished · Priya is mid-attempt', qs: '24 in the bank', len: '10, set by you', review: true, results: true, body: 'Adaptive: students start at Medium, two right in a row moves them up a level, two wrong moves them down. One new question generated during Priya’s attempt is waiting for you.' },
+(st.retry ? { title: 'Draft from the 3 Dec session', status: 'Drafting', sub: 'Trying again now', qs: 'Being drafted', len: 'Not set', review: false, results: false, retry: false, body: 'The Quiz Agent is drafting this again. When it’s done the questions come to you for review; nothing is visible to students before that.' } : { title: 'Draft from the 3 Dec session', status: 'Needs retry', sub: 'Drafts couldn’t be made when the session ended', qs: 'None yet', len: 'Not set', review: false, results: false, retry: true, body: 'When the session ended, every model InSync can use was busy, so no questions were drafted. Nothing was lost. Try again, or write the questions yourself.' }),
+{ title: 'Tree basics quiz', status: 'Closed', sub: 'Closed 1 Dec · 9 of 9 finished', qs: '20 in the bank', len: '8, set by you', review: false, results: true, body: 'Results are in insights. Raw accuracy and weighted score are kept separately; weighted score counts Easy, Medium and Hard as 1, 2 and 3.' }
+];
+const quizzes = data.map((q, i) => Object.assign({}, q, { on: i === sel, pick: () => this.setState({ sel: i }), statusStyle: SS[q.status],
+rowStyle: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 14px 16px; border-radius: 16px; cursor: pointer; font-size: 16px; color: #1D1B18; text-align: left; background: #FFFFFF; border: ' + (i === sel ? '2px solid #1D1B18' : '1px solid #E9DFC8') }));
+return { quizzes, cur: Object.assign({}, quizzes[sel], { doRetry: () => this.setState({ retry: true }) }) };
+}
+}
+</script>
+</body>
+</html>

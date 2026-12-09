@@ -1,0 +1,622 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 840,
+      "title": "Student app · screen flow",
+      "w": 1904,
+      "x": 0,
+      "y": 0
+    },
+    "Piece-0d8r.dc.html": {
+      "frameless": true,
+      "h": 57,
+      "page": "comp",
+      "title": "Text (2)",
+      "w": 515,
+      "x": -196,
+      "y": 3352
+    },
+    "Piece-snno.dc.html": {
+      "frameless": true,
+      "h": 56,
+      "page": "comp",
+      "title": "Text",
+      "w": 563,
+      "x": -259,
+      "y": 3352
+    },
+    "R-Cards.dc.html": {
+      "h": 1540,
+      "page": "refine",
+      "title": "Card treatment options",
+      "w": 1800,
+      "x": 1880,
+      "y": 0
+    },
+    "R-Comp-Kit.dc.html": {
+      "expand": "fill",
+      "h": 3120,
+      "is_interactive": true,
+      "page": "comp",
+      "title": "Component kit · every state",
+      "w": 1600,
+      "x": 0,
+      "y": 0
+    },
+    "R-Comp-Options.dc.html": {
+      "expand": "fill",
+      "h": 2240,
+      "is_interactive": true,
+      "page": "comp",
+      "title": "Component options",
+      "w": 1800,
+      "x": 1680,
+      "y": 0
+    },
+    "R-Type.dc.html": {
+      "h": 1400,
+      "page": "refine",
+      "title": "Typography options",
+      "w": 1800,
+      "x": 0,
+      "y": 0
+    },
+    "Teacher.dc.html": {
+      "h": 1352,
+      "title": "Teacher app · screen flow",
+      "w": 1520,
+      "x": 0,
+      "y": 960
+    },
+    "V1-Check.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "06 · Check understanding",
+      "w": 1440,
+      "x": 3040,
+      "y": 1300
+    },
+    "V1-Group.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "08 · Shared group workspace",
+      "w": 1440,
+      "x": 1520,
+      "y": 2460
+    },
+    "V1-History.dc.html": {
+      "expand": "fill",
+      "h": 1220,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "07 · Session history",
+      "w": 1440,
+      "x": 0,
+      "y": 2460
+    },
+    "V1-Home.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "01 · Home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "V1-Lesson.dc.html": {
+      "expand": "fill",
+      "h": 1040,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "04 · Lesson board · Ask + circle",
+      "w": 1440,
+      "x": 0,
+      "y": 1300
+    },
+    "V1-Scratch.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "03 · Scratch board (empty state)",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "V1-Start.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "02 · Session welcome",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "V1-System.dc.html": {
+      "expand": "fill",
+      "h": 3760,
+      "page": "v1",
+      "title": "Design system starter",
+      "w": 1440,
+      "x": 3040,
+      "y": 2460
+    },
+    "V1-Tutor.dc.html": {
+      "expand": "fill",
+      "h": 1040,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "05 · Tutor suggestion · approve or dismiss",
+      "w": 1440,
+      "x": 1520,
+      "y": 1300
+    },
+    "V1-SignIn.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "v1",
+      "title": "00 · Sign in (students)",
+      "w": 1440,
+      "x": -1520,
+      "y": 0
+    },
+    "T-SignIn.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T00 · Sign in (teachers)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "T01-Dashboard.dc.html": {
+      "expand": "fill",
+      "h": 1280,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T01 · Dashboard",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "T02-Review.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T02 · Recommendations",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "T03-Questions.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T03 · Quiz question review",
+      "w": 1440,
+      "x": 0,
+      "y": 1400
+    },
+    "T04-Groups.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T04 · Group proposal",
+      "w": 1440,
+      "x": 1520,
+      "y": 1400
+    },
+    "T05-Class.dc.html": {
+      "expand": "fill",
+      "h": 1280,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T05 · Class students and invitations",
+      "w": 1440,
+      "x": 3040,
+      "y": 1400
+    },
+    "T06-Observe.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T06 · Observe a live group",
+      "w": 1440,
+      "x": 0,
+      "y": 3100
+    },
+    "T07-Insights.dc.html": {
+      "expand": "fill",
+      "h": 1340,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T07 · Class insights",
+      "w": 1440,
+      "x": 1520,
+      "y": 3100
+    },
+    "T08-Materials.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T08 · Materials",
+      "w": 1440,
+      "x": 3040,
+      "y": 3100
+    },
+    "T09-Quizzes.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T09 · Quizzes",
+      "w": 1440,
+      "x": 0,
+      "y": 4560
+    },
+    "T10-NewQuiz.dc.html": {
+      "expand": "fill",
+      "h": 1460,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T10 · New quiz",
+      "w": 1440,
+      "x": 1520,
+      "y": 4560
+    },
+    "T11-Session.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "teacher",
+      "title": "T11 · Learning session",
+      "w": 1440,
+      "x": 3040,
+      "y": 4560
+    },
+    "R-Motion.dc.html": {
+      "expand": "fill",
+      "h": 1990,
+      "is_interactive": true,
+      "page": "motion",
+      "title": "Motion · three feels",
+      "w": 1800,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-07T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "motion",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "access",
+    "gaps",
+    "note-7hygi4",
+    "note-ytwzs7",
+    "note-plejxl",
+    "image-t63907",
+    "image-lrnhec",
+    "note-5qlnuh",
+    "image-cxl27u",
+    "image-hc5ya7",
+    "note-ygybpn",
+    "image-bvdod0",
+    "note-ad97eo",
+    "note-swiuk5",
+    "note-t1a9yh",
+    "note-rmnuvq",
+    "v1-title",
+    "v1-guide-1",
+    "v1-guide-2",
+    "v1-guide-3",
+    "v1-assume",
+    "v1-check",
+    "v1-mascot",
+    "r-pick",
+    "comp-pick",
+    "note-ixxv4e",
+    "t-guide",
+    "t-decide",
+    "motion-pick"
+  ],
+  "notes": {
+    "access": {
+      "fill": "blue",
+      "text": "What I could open (7 Dec 2026)\n\n• Figma Make file: opens without sign-in, but only as a viewer. I can see and click the live preview (version 13), which is the STUDENT app. I can't see the Make chat, version history or design-file layers.\n\n• figma.site link: opens fully. It is the TEACHER app, 7 routes: /, /classes, /class/:id, /class/:id/groups, /insights, /students, /profile.\n\nThe two are separate apps with separate demo data (Alex Morgan, Group Maple / Sarah, Ali Ahmed, Group B).",
+      "w": 440,
+      "x": 1984,
+      "y": 0
+    },
+    "comp-pick": {
+      "fill": "green",
+      "page": "comp",
+      "text": "Decided 8 Dec 2026 ✓\n• Buttons: 1 Soft.\n• Edit control: 2 Corner chip.\n• Suggestion card: 3 Pick which changes, kept for now until PT1 decides whether one approval can cover several changes.\n• Still open: current-topic nav style (V1 ink fill or your Scratch edit).\nApplied to all eight V1 screens.\n\n— Original question —\nWhat to decide here\n\n1. Tutor suggestion card: 1 Dashed note, 2 Now → if you approve, or 3 Pick which changes?\n2. Edit-control status: 1 Status bar, 2 Corner chip, or 3 Baton and queue?\n3. Button feel: 1 Soft, 2 Pill, or 3 Pressable?\n4. Current topic in the nav: the V1 ink fill, or your Scratch edit (dark fill, dashed edge)? Both are on the kit board.\n\nMy recommendation\n• Suggestion card: 2 for single changes, falling back to 1’s words when a change is too big to draw. Keep 3 until PT1 decides whether one approval can cover several changes.\n• Edit control: 1, the status bar. It is the hardest to miss and the clearest for screen readers. 3 depends on the grant, transfer and time-out rules in #7, #9 and #10.\n• Buttons: 1 Soft. It matches the soft-lift cards; 3 mixes a hard shadow with soft cards.\n• Nav: your call. Your version gives the current topic more presence, but keep the label text at #E9DFC8 or lighter for contrast.\n\nAlso check the kit’s seven fixes (top of the left board). Once you pick, I’ll apply the kit and your choices to all eight V1 screens and the design-system starter.",
+      "w": 500,
+      "x": 3560,
+      "y": 0
+    },
+    "gaps": {
+      "fill": "orange",
+      "text": "Not in the prototype yet (checked against the repo's recorded decisions)\n\n1. Recommendations use Approve / Reject plus Save & approve. The approved wording is Approve / Dismiss. Decide which wins.\n2. No group-proposal flow (Teacher Assistant proposes groups, teacher picks Approve / Edit).\n3. No teacher review of AI-generated quiz questions, and no extra approval for questions generated during an attempt.\n4. Personal tutor whiteboard (#68): no Ask tool + circle, and no learner approval before a tutor change applies.\n5. Group activity shows editing chips but no request / grant / hand-over of edit control. No shared Python editor with run output.\n6. No sign-in, role choice, onboarding, empty, loading, error or model-unavailable states.\n7. Student shortcuts for Algorithms and Database Systems lead only to My classes.",
+      "w": 520,
+      "x": 1600,
+      "y": 960
+    },
+    "image-bvdod0": {
+      "alt": "Pasted image",
+      "h": 316,
+      "kind": "image",
+      "src": "/_blob/39919b1c5780815ca9106c4b56fc3ae2",
+      "w": 598,
+      "x": 1563,
+      "y": 2785
+    },
+    "image-cxl27u": {
+      "alt": "Pasted image",
+      "h": 675,
+      "kind": "image",
+      "src": "/_blob/26364ccb2bcd5b45adbf54c9b851059b",
+      "w": 1200,
+      "x": -176,
+      "y": 2662
+    },
+    "image-hc5ya7": {
+      "alt": "Pasted image",
+      "h": 886,
+      "kind": "image",
+      "src": "/_blob/86e5a11ad47dfa3b5432576e84f8f01c",
+      "w": 1107,
+      "x": 1055,
+      "y": 3537
+    },
+    "image-lrnhec": {
+      "alt": "Pasted image",
+      "h": 515,
+      "kind": "image",
+      "src": "/_blob/e7248db262695cbb625372ae4b47613f",
+      "w": 696,
+      "x": -134,
+      "y": 3537
+    },
+    "image-t63907": {
+      "alt": "Pasted image",
+      "h": 591,
+      "kind": "image",
+      "src": "/_blob/c2976a35329ee60f4bbf9c50bb9dd526",
+      "w": 213,
+      "x": -389,
+      "y": 3499
+    },
+    "note-5qlnuh": {
+      "text": "Mascot options",
+      "w": 240,
+      "x": 1055,
+      "y": 3419
+    },
+    "note-7hygi4": {
+      "text": "Welcome / session start\tFirst visit to /whiteboard\tExplains the sample session and shows Start session. No lesson is selected yet.\nScratch whiteboard\tAfter starting, with no topic selected\tA blank personal board where the learner can add notes, code cards, shapes, and pen marks.\nFocused lesson whiteboard\tLearner selects one of the three lesson topics\tLoads the authored tree-rule lesson cards and lets the learner edit, draw, move, zoom, undo/redo, and navigate between topics.\nTutor interaction panel\tLearner opens the tutor or uses Ask + circle\tUses the selected/circled board content to show the prepared tutor response and a proposed board addition. The learner must approve it before the board changes.",
+      "w": 240,
+      "x": 1984,
+      "y": 318
+    },
+    "note-ad97eo": {
+      "text": "Use the attached reference only as high-level inspiration for numerical information displays.\n\nWhere the product needs to show a meaningful statistic, score, step number, progress percentage, time, or count, present it as a large, bold number inside an original soft geometric shape. Use varied but consistent shapes—such as rounded hexagons, circles, four-point forms, or scalloped badges—to distinguish types of information.\n\nKeep the number highly legible and pair it with a short explanatory label. Use this sparingly for important information, not as decoration or for arbitrary numbers. Create original InSyncc shapes, colors, spacing, and labels; do not copy the reference’s exact artwork, text, colors, or layout.",
+      "w": 240,
+      "x": 2332,
+      "y": 2805
+    },
+    "note-ixxv4e": {
+      "page": "comp",
+      "text": "",
+      "w": 240,
+      "x": -147,
+      "y": 3431
+    },
+    "note-plejxl": {
+      "text": "Colour Option",
+      "w": 240,
+      "x": -38,
+      "y": 3459
+    },
+    "note-rmnuvq": {
+      "text": "Add a shared collaborative workspace to the user workflow.\n\nThis screen is used when learners enter a group activity. It provides a shared whiteboard/workspace where all group members can view the same content and collaborate in real time.\n\nInclude:\n\\- A visible participant list with names, avatars, or consistent colour indicators.\n\\- Live labelled pointers/cursors so learners can see where other participants are working.\n\\- A group chat box for written communication, showing sender identity, message timestamps, and a clear message input.\n\\- Presence states, such as active, viewing, or away.\n\\- A clear indication of who currently has editing control when the activity uses controlled editing.\n\\- A distinction between personal work and shared group work.\n\\- An accessible activity feed or text status for important collaborator actions, so understanding does not depend only on cursor movement.\n\nThe collaborative workspace should enter the journey after learners join or are assigned to a group activity, and before they return to their personal lesson, whiteboard, or progress view.",
+      "w": 240,
+      "x": 2254,
+      "y": 318
+    },
+    "note-swiuk5": {
+      "text": "Do not add or choose colours before final decisions about the prototype,styles and typography",
+      "w": 240,
+      "x": -345,
+      "y": 4185
+    },
+    "note-t1a9yh": {
+      "text": "Use the visual reference as loose inspiration for a friendly, expressive InSyncc mascot. The mascot should be original and support the product’s learning-focused identity; it must not copy the reference’s character, artwork, pose, or branding.\n\nFor now, treat the mascot as a design-direction exploration only. Do not add it to the final product interface or build animation yet.\n\nAfter the prototype, overall visual style, typography, and card system are approved, make a final decision on:\n\n\\- Whether a mascot improves the student experience.\n\\- Where it appears, such as welcome screens, tutor guidance, progress moments, or empty states.\n\\- Whether it should be static, lightly animated, or interactive.\n\\- What animation is needed, such as idle movement, simple reactions, or a short guided transition.\n\nIf animation is approved later, create the mascot as a reusable asset with a small set of purposeful animation states rather than adding movement everywhere.",
+      "w": 240,
+      "x": 2358,
+      "y": 3818
+    },
+    "note-ygybpn": {
+      "text": "Use the attached reference only for high-level visual inspiration.\n\nTake inspiration from:\n\\- Bold, oversized, condensed display typography for major headings and strong visual hierarchy.\n\\- Clean card structure: rounded white cards, soft shadows, generous inner spacing, and clear grouped information.\n\\- Friendly modern card styling: distinct card types for actions, information, progress, and content previews, while keeping layouts simple and easy to scan.\n\nDo not copy the reference’s branding, mascot/illustrations, wording, logos, exact colors, page layout, or specific UI elements. ",
+      "w": 240,
+      "x": 1194,
+      "y": 2679
+    },
+    "note-ytwzs7": {
+      "text": "Moodboards",
+      "w": 240,
+      "x": -38,
+      "y": 2500
+    },
+    "r-pick": {
+      "fill": "green",
+      "page": "refine",
+      "text": "Decided 7 Dec 2026 ✓\n• Display: B, Bricolage Grotesque condensed (wdth 75), 700–800.\n• Body: Figtree. Code and copyable IDs stay in JetBrains Mono (Figtree’s I and l look alike).\n• Cards: treatment 1, soft lift.\nApplied to all eight V1 screens and the design-system starter.\n\n— Original question —\nWhat to decide here\n\n1. Display font: A, B or C? Uppercase or sentence case? (Tweaks on the type board.)\n2. Body font: Atkinson Hyperlegible, Figtree or Lexend? You can mix, e.g. B’s display with A’s body.\n3. Card treatment: 1, 2 or 3, or a mix?\n\nMy recommendation\n• Display A, uppercase only for the one big heading per screen; sentence case for card titles.\n• Keep Atkinson for body: it’s the strongest choice for accessibility and code-adjacent text.\n• Cards: treatment 1 (soft lift) for boards and panels, borrowing treatment 3’s role fills for tutor, shared and teacher cards so types stay easy to tell apart.\n\nOnce you pick, I’ll apply it across all eight V1 screens and update the design-system starter.",
+      "w": 480,
+      "x": 3760,
+      "y": 0
+    },
+    "v1-assume": {
+      "fill": "orange",
+      "page": "v1",
+      "text": "Assumptions, open decisions, deferred\n\nAssumed\n• Learner Alex Morgan, Data Structures CS-200, Group Maple (from your Make prototype). Lesson text is the repo’s authored BST sample.\n• Colours are provisional, taken from your Colour option board, because your note says not to choose colours before type and style are decided. Type is now set; colours are next to settle.\n• Sign-in follows P0-03 (confirmed 7 Nov 2026): sign-up always makes a student account, teacher accounts are set up by the team, and students join by accepting a teacher’s email invitation. A declined invitation stays visible to the teacher.\n• Assumed, to confirm in #22: email confirmation after sign-up, a minimum of 8 characters for passwords, and one-time reset links.\n• Type chosen 7 Dec 2026: Bricolage Grotesque condensed (display) + Figtree (body), JetBrains Mono (code). Cards: soft lift.\n• Components chosen 8 Dec 2026: soft buttons, corner chip for edit control.\n• Motion: Calm, with Soft spring for tutor suggestions (decided 9 Dec 2026).\n\nOpen decisions\n• Board SDK (the tldraw licence question is still open).\n• Can one approval cover several changes? The Tutor screen uses the “pick which changes” card for now. If PT1 says one change per approval, it falls back to one change per card. Undo after approving is also open.\n• Suggestion preview: panel only (as drawn) or ghosted on the board?\n• Group control: H1 was decided on 9 Nov 2026 (the holder passes control on, it’s released on disconnect, and the teacher can always take it). A time-out and a queue aren’t decided.\n• Should students see the teacher’s pointer?\n\nDeferred\n• Mascot and animation, teacher dashboard (teacher sign-in is done), Python runner UI, phone layouts.\n• Current-topic nav style: V1 ink fill or your Scratch edit, still to pick.",
+      "w": 520,
+      "x": 4560,
+      "y": 3360
+    },
+    "v1-check": {
+      "fill": "green",
+      "page": "v1",
+      "text": "V1 review checklist, most important first\n\n1. Does the journey make sense: Home → Welcome → Scratch → Lesson → Ask → Approve → Check → History?\n2. Is it always clear what is private and what is shared?\n3. Does approve / dismiss feel clear and trustworthy? Try every state in Tweaks.\n4. Group screen: can you tell who is where and who can edit without looking at cursors?\n5. Display type: is condensed uppercase right for students, or too loud?\n6. Can you tell action, content, tutor, shared, teacher and empty cards apart?\n7. Number shapes: meaningful, or decoration? Too many anywhere?\n8. Keep the colour roles even if the colours change?\n9. Copy tone: encouraging? Anything that sounds like grading when it isn’t?\n10. Accessibility: keyboard path for Ask, contrast, 44 px targets.",
+      "w": 520,
+      "x": 4560,
+      "y": 4140
+    },
+    "v1-guide-1": {
+      "fill": "blue",
+      "page": "v1",
+      "text": "Row 1 · Getting in\n\n00 Sign in (left of Home) — email and password. Create a student account, reset a password, the expired-session notice, then accept or decline a class invitation. Teachers have their own sign-in on the Teacher V1 page. → Accept the invitation → Home (01).\n\n01 Home — where a learner lands. Resume the personal session, join the live group activity, glance at progress and anything from the teacher. → Resume session (04) or Join the group board (08).\n\n02 Session welcome — says the board is private and that tutor changes need approval. Has the optional mascot slot. → Start session (03).\n\n03 Scratch board — the empty state with clear next steps. Try “Add a note”. → pick a topic (04).",
+      "w": 460,
+      "x": 4560,
+      "y": 0
+    },
+    "v1-guide-2": {
+      "fill": "blue",
+      "page": "v1",
+      "text": "Row 2 · Learning with the tutor\n\n04 Lesson board — topic 01 with Ask + circle on: a loop around node 30 and the learner’s note, plus checkboxes for keyboard users. → Ask about these (05).\n\n05 Tutor suggestion — what was circled, the explanation, and a suggested card that stays in the panel until Approve addition or Dismiss. Open Tweaks to see pending, approved, dismissed, out of date and unreadable selection. → Try a check question (06).\n\n06 Check understanding — one practice question per topic. Draft, submit, then it waits for the tutor. → Session history (07).",
+      "w": 460,
+      "x": 4560,
+      "y": 1300
+    },
+    "v1-guide-3": {
+      "fill": "blue",
+      "page": "v1",
+      "text": "Row 3 · Looking back and working together\n\n07 Session history — a filterable timeline of every tutor suggestion and what happened to it. Counts describe activity, not mastery. → back to any topic.\n\n08 Group workspace — shared board with name-tagged items and labelled cursors, presence list, a Live activity feed in words, separate control for Whiteboard and Python editor, and group chat with a group hint. Tweaks: control state, empty chat. → My personal board (04) or Leave (01).\n\nDesign system starter — the frame on the left of this note.",
+      "w": 460,
+      "x": 4560,
+      "y": 2460
+    },
+    "v1-mascot": {
+      "fill": "purple",
+      "page": "v1",
+      "text": "Mascot · concept only, not in V1\n\nOnce type, cards and style are approved, a mascot could help in four places: the session welcome (slot drawn on 02), beside tutor guidance (a small mark, never speaking for the tutor), after a check is assessed, and in empty states (scratch board, empty chat).\n\nIf animation is approved later, keep four reusable states: idle, encouragement, success, guidance. It must be original and never suggest the learner approved something they didn’t.",
+      "w": 520,
+      "x": 4560,
+      "y": 4900
+    },
+    "v1-title": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "v1",
+      "text": "InSync · Prototype V1",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-guide": {
+      "fill": "orange",
+      "page": "teacher",
+      "w": 500,
+      "x": 4560,
+      "y": 0,
+      "text": "Teacher V1 · how to walk it\n\nT00 Sign in — no “create account”, because teacher accounts are set up by the InSync team (P0-03 A1). → T01.\n\nT01 Dashboard — what is waiting (recommendations, quiz questions, group proposals), the urgent mid-quiz question at the top, a concept snapshot for the current topic, the live session, and material gaps. Every count links to its screen.\n\nT02 Recommendations — oldest first. Evidence with exact fractions, what happens if you approve, and who carries it out. Approve / Dismiss. Click through all four.\n\nT03 Quiz questions — the question Priya is waiting on, plus a draft for Thursday. Approve / Edit (makes v2) / Reject. The correct answer is visible only to the teacher.\n\nT04 Group proposal — balanced groups of 3 with sizes kept within one. Mei has no data, so you must place her before Approve works. Try putting her in a full group.\n\nT05 Class — enrolled, invited and declined students, and invite by email. Type an email and send.\n\nT06 Live group — the students see a notice while you observe. Switch between whiteboard and Python editor: each has its own holder, and you can take either one and hand it back (H1).\n\nT07 Insights — every student × concept with exact fractions, quiz average and trend, an AI-written summary (numbers are calculated), and a class-level proposal: Approve / Dismiss.\n\nT08 Materials — ready, processing and failed files with a reason and Retry. Upload: PDF, DOCX, Markdown or TXT up to 10 MB (S5). Choose a file, then Upload.\n\nT09 Quizzes — in review, open, session draft and closed quizzes. Click each one.\n\nT10 New quiz — topic, concepts and questions per attempt, then drafts from the Quiz Agent or writing your own. Try Ask for drafts without a topic to see the error. The “outcome” tweak switches between drafts ready and every model busy.\n\nT11 Learning session — set up (topic, problem for the groups, approved groups), start, running, confirm end, ended. Ending makes a draft quiz that waits in Quizzes. The “stage” tweak jumps to any step.\n\nNot designed yet: choosing balanced or strength-based grouping (T04 shows balanced), class settings and creating a class, a student’s own detail page, and reopening a quiz attempt."
+    },
+    "t-decide": {
+      "fill": "orange",
+      "page": "teacher",
+      "w": 500,
+      "x": 4560,
+      "y": 1100,
+      "text": "Teacher V1 · decisions used and still open\n\nUsed (confirmed in the repo)\n• Recommendations: Approve / Dismiss; pending or dismissed does nothing; dismissal is final for the same evidence; reminder after one day (P0-05 K, P0-02).\n• Executors: Tutor Agent for weak and recurring mistakes, Quiz Agent drafts practice for you to review, “direct teacher attention” is yours alone (P0-05 I).\n• States: strong ≥ 0.70, weak ≤ 0.50, unassessed means no answers, under two answers is low evidence (P0-05 C).\n• Questions: each edit is a new version that needs approval; mid-quiz, the nearest approved question is used first, then the student waits; a rejected question is discarded (P0-04 A, B).\n• Groups: Approve / Edit; spread evenly; no-data students placed by you; one group per student per session; fixed once the session starts (P0-06 A–F, P0-03).\n• Group scores: correct answers out of all answers on the topic, across classes (context §6.5, P0-06 E1). T04 is worked out with the balanced rule from the T07 numbers.\n• Joining: invite by email; students accept or decline; declined stays visible (P0-03 B3).\n• Observation: students see a notice, the visit is logged (P0-03 E). Teacher can always take control, per surface (P0-06 G1, H1).\n• Uploads: PDF, DOCX, Markdown, TXT, 10 MB (P0-07 S5).\n• Class-level revision is a Teacher Assistant proposal only (P0-05 row 7).\n• Quizzes: teacher sets the number per attempt (P0-04 C1); adaptive levels and weights as in the report; a session’s end makes a draft only (context §5.2).\n• Sessions: no topic means no start; groups fixed while running (P0-03).\n\nStill open\n• Q05 mechanics: exactly what the waiting student sees, and how you’re alerted (T01 banner drawn as a proposal).\n• Do quiz questions need the one-day reminder too? (noted in P0-05 K).\n• Whether you can edit a recommendation before approving. Your earlier prototype had “Save & approve”; the decision only has Approve / Dismiss, so it’s left out.\n• Pause or resume a group and the guidance box from your earlier prototype aren’t in any decision yet.\n• The weekly calendar from your earlier prototype is out of the pilot’s scope list, so it isn’t included.\n• How many weak students trigger a class-level proposal (row 7 has no approved number; T07 uses three as an example).\n• Whether a teacher can run code or post in a group’s chat while observing.\n• Assigning a quiz to particular students or groups (Q12). T09 says “whole class for now”.\n• Mistake types per concept need an approved list before T07 can show them widely.\n• Whether a session can start before its groups are approved, or without groups. T11 shows them already approved.\n• How the boards and code from a session are kept afterwards (#10).\n• How a student’s own tutoring links to a class session (Q12).\n• Teacher name: your prototype used “Sarah”; V1 uses Prof. L. Chen to match the student screens."
+    },
+    "motion-pick": {
+      "fill": "orange",
+      "page": "motion",
+      "w": 480,
+      "x": 1880,
+      "y": 0,
+      "text": "Decided 9 Dec 2026 ✓ Calm everywhere, with Soft spring only when a tutor suggestion arrives.\n\nApplied to every student and teacher screen: buttons press, banners and results fade in, the tutor’s suggestion springs in, an approved change gets one ring, loading spins, and screens fade in under a still sidebar. Timings are on the system board (Prototype V1 page).\n\nIf the computer asks for less motion, everything becomes a short fade.\n\nNot animated yet: rows closing up after Approve or Dismiss, and control changing hands in the corner chip. Both need the real app to keep the old item on screen for a moment.\n\nStill to do later: the mascot (optional) and celebration moments, such as finishing a quiz."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Teacher.dc.html",
+    "V1-Home.dc.html",
+    "V1-Start.dc.html",
+    "V1-Scratch.dc.html",
+    "V1-Lesson.dc.html",
+    "V1-Tutor.dc.html",
+    "V1-Check.dc.html",
+    "V1-History.dc.html",
+    "V1-Group.dc.html",
+    "V1-System.dc.html",
+    "R-Type.dc.html",
+    "R-Cards.dc.html",
+    "R-Comp-Kit.dc.html",
+    "R-Comp-Options.dc.html",
+    "Piece-0d8r.dc.html",
+    "Piece-snno.dc.html",
+    "V1-SignIn.dc.html",
+    "T-SignIn.dc.html",
+    "T01-Dashboard.dc.html",
+    "T02-Review.dc.html",
+    "T03-Questions.dc.html",
+    "T04-Groups.dc.html",
+    "T05-Class.dc.html",
+    "T06-Observe.dc.html",
+    "T07-Insights.dc.html",
+    "T08-Materials.dc.html",
+    "T09-Quizzes.dc.html",
+    "T10-NewQuiz.dc.html",
+    "T11-Session.dc.html",
+    "R-Motion.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "flow",
+      "name": "Flow map & references"
+    },
+    {
+      "id": "v1",
+      "name": "Prototype V1"
+    },
+    {
+      "id": "refine",
+      "name": "Refine · Type & cards"
+    },
+    {
+      "id": "comp",
+      "name": "Refine · Components"
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher V1"
+    },
+    {
+      "id": "motion",
+      "name": "Refine · Motion"
+    }
+  ],
+  "title": "InSync — Prototype Flow Map"
+}

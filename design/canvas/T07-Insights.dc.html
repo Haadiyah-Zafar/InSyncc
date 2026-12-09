@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Class insights</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1340px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html" aria-current="page">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">INSIGHTS · CS-200 · CURRENT TOPIC</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">Binary search trees</h1></div>
+
+</header>
+
+<div style="display: flex; gap: 20px; align-items: flex-start">
+<section aria-labelledby="h-grid" style="flex: 1; min-width: 0; padding: 20px 22px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px"><h2 id="h-grid" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Students × concepts</h2><span style="font-size: 14px; color: #4A453E">Correct answers out of all answers on each concept, across every class the student is in</span></div>
+<table><thead><tr><th>STUDENT</th><th>INSERT POSITION</th><th>SEARCH PATH</th><th>IN-ORDER TRAVERSAL</th><th>QUIZ AVERAGE</th><th>TREND</th></tr></thead><tbody>
+<tr><td><b>Alex Morgan</b></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">7/10 · 0.70</span></td><td><span class="c" style="background: #FFF1A6">Developing</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">6/10 · 0.60</span></td><td><span class="c" style="background: #FFF1A6">Developing</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">2/3 · 0.67</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.60</td><td><b style="font-size: 14px">→ stable</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace">0.60, 0.60</span></td></tr>
+<tr><td><b>Amira Khan</b></td><td><span class="c" style="background: #FBE4E3">Weak</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">4/10 · 0.40</span></td><td><span class="c" style="background: #FFF1A6">Developing</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">5/9 · 0.56</span></td><td><span class="c" style="background: #ECFAB5">Strong · low evidence</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">1/1 · 1.00</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.45</td><td><b style="font-size: 14px">↑ improving</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace">0.40 → 0.50</span></td></tr>
+<tr><td><b>Jordan Price</b></td><td><span class="c" style="background: #FBE4E3">Weak</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">6/14 · 0.43</span></td><td><span class="c" style="background: #FBE4E3">Weak</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">5/10 · 0.50</span></td><td><span class="c" style="background: #EFEAE0">Unassessed</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.50</td><td><b style="font-size: 14px">↓ declining</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace">0.60 → 0.50 → 0.40</span></td></tr>
+<tr><td><b>Lena Fischer</b></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">8/10 · 0.80</span></td><td><span class="c" style="background: #FFF1A6">Developing</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">7/11 · 0.64</span></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">5/7 · 0.71</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.70</td><td><b style="font-size: 14px">→ stable</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace">0.70, 0.70</span></td></tr>
+<tr><td><b>Mei Tan</b></td><td><span class="c" style="background: #EFEAE0">Unassessed</span></td><td><span class="c" style="background: #EFEAE0">Unassessed</span></td><td><span class="c" style="background: #EFEAE0">Unassessed</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">no quizzes yet</td><td><b style="font-size: 14px"></b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace"></span></td></tr>
+<tr><td><b>Noah Lee</b></td><td><span class="c" style="background: #FFF1A6">Developing</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">6/9 · 0.67</span></td><td><span class="c" style="background: #FBE4E3">Weak</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">5/11 · 0.45</span></td><td><span class="c" style="background: #FBE4E3">Weak</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">2/4 · 0.50</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.55</td><td><b style="font-size: 14px">→ stable</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace">0.55, 0.55</span></td></tr>
+<tr><td><b>Omar Haddad</b></td><td><span class="c" style="background: #FBE4E3">Weak</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">3/9 · 0.33</span></td><td><span class="c" style="background: #FBE4E3">Weak</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">4/10 · 0.40</span></td><td><span class="c" style="background: #EFEAE0">Unassessed</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.40</td><td><b style="font-size: 14px">first result</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace"></span></td></tr>
+<tr><td><b>Priya Nair</b></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">9/10 · 0.90</span></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">13/16 · 0.81</span></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">4/4 · 1.00</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.85</td><td><b style="font-size: 14px">→ stable</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace">0.85, 0.85</span></td></tr>
+<tr><td><b>Sam Okafor</b></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">10/12 · 0.83</span></td><td><span class="c" style="background: #FFF1A6">Developing</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">9/13 · 0.69</span></td><td><span class="c" style="background: #ECFAB5">Strong</span><br><span style="font-size: 13px; color: #4A453E; font-family: 'JetBrains Mono', monospace">3/4 · 0.75</span></td><td style="font-family: 'JetBrains Mono', monospace; font-size: 14px">0.75</td><td><b style="font-size: 14px">↑ improving</b><br><span style="font-size: 12px; color: #5B554C; font-family: 'JetBrains Mono', monospace">0.65 → 0.85</span></td></tr>
+</tbody></table>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #5B554C">Strong ≥ 0.70 · weak ≤ 0.50 · developing in between · fewer than two answers is low evidence. Average quiz accuracy is the mean of completed quizzes on this topic, not all answers pooled. Trend compares the two latest quizzes: a change of 0.10 or more either way.</p>
+</section>
+<aside style="flex: 0 0 280px; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="h-sum" style="padding: 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 8px">
+<h2 id="h-sum" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1">Summary</h2>
+<p style="margin: 0; font-size: 15px; line-height: 22px">Insert position is going well for four students. Search path is the weak spot: three students are weak on it and four are still developing. Traversal hasn’t been assessed for three students yet.</p>
+<span style="font-size: 12px; color: #5B554C">Written by AI from the numbers in the table. The numbers themselves are calculated, not generated.</span>
+</section>
+<section aria-labelledby="h-cls" style="padding: 20px; border-radius: 24px; background: #ECEEFE; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C; color: #3F3B57">CLASS-LEVEL PROPOSAL · TEACHER ASSISTANT</span>
+<h2 id="h-cls" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1">Revise search path with the class</h2>
+<span style="font-size: 15px; line-height: 22px; color: #3F3B57">Jordan, Noah and Omar are weak on search path. How many students it takes to raise this isn’t decided yet; three is an example.</span>
+<sc-if value="{{ clsPending }}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 10px"><button type="button" class="b b-pri b-s" onClick="{{ clsApprove }}">Approve</button><button type="button" class="b b-sec b-s" onClick="{{ clsDismiss }}">Dismiss</button></span></sc-if>
+<sc-if value="{{ clsDone }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; font-size: 14px">{{ clsText }}</p></sc-if>
+</section>
+<section aria-labelledby="h-mis" style="padding: 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px">
+<h2 id="h-mis" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1">Recurring mistakes</h2>
+<span><b>Goes left when the value is larger</b> · Noah, 3 of his last 5 answers on search path</span>
+<span style="color: #5B554C">Mistake types come from your approved list for each concept. Not set up yet for traversal.</span>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {}; const c = st.cls || 'pending';
+return { clsPending: c === 'pending', clsDone: c !== 'pending',
+clsText: c === 'approved' ? 'Approved. It’s a proposal for you to act on: no agent changes anything for the class.' : 'Dismissed. It won’t come back for the same evidence.',
+clsApprove: () => this.setState({ cls: 'approved' }), clsDismiss: () => this.setState({ cls: 'dismissed' }) };
+}
+}
+</script>
+</body>
+</html>

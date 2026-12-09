@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New quiz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1460px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html" aria-current="page">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">CS-200 · QUIZ SETUP</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">New quiz</h1></div>
+
+</header>
+
+<div style="display: flex; gap: 20px; align-items: flex-start">
+<section aria-labelledby="h-set" style="flex: 1; min-width: 0; padding: 24px 26px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 12px">
+<h2 id="h-set" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Settings</h2>
+<label for="qt" style="font-weight: 700">Title</label><input id="qt" class="f" value="BST practice quiz">
+<label for="qtp" style="font-weight: 700">Topic</label><select id="qtp" class="f" onChange="{{ setTopic }}" aria-describedby="qtp-err"><option value="">Choose a topic</option><option value="bst">Binary search trees</option><option value="heap">Heaps and priority queues</option></select>
+<sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span id="qtp-err" style="font-size: 14px; font-weight: 700; color: #A3302B">Choose a topic first. The quiz only uses material from that topic.</span></sc-if>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-weight: 700; margin-bottom: 8px">Concepts to cover</legend>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8; cursor: pointer"><input type="checkbox" checked="{{ c1 }}" onChange="{{ tc1 }}" style="width: 20px; height: 20px; margin: 0; accent-color: #1D1B18"><span>Insert position</span></label><label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8; cursor: pointer"><input type="checkbox" checked="{{ c2 }}" onChange="{{ tc2 }}" style="width: 20px; height: 20px; margin: 0; accent-color: #1D1B18"><span>Search path</span></label><label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8; cursor: pointer"><input type="checkbox" checked="{{ c3 }}" onChange="{{ tc3 }}" style="width: 20px; height: 20px; margin: 0; accent-color: #1D1B18"><span>In-order traversal</span></label></div>
+<sc-if value="{{ noConcept }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 700; color: #A3302B">Pick at least one concept.</span></sc-if>
+</fieldset>
+<label for="qn" style="font-weight: 700">Questions per attempt</label><input id="qn" class="f" type="number" value="10" min="1" style="max-width: 160px">
+<span style="font-size: 13px; line-height: 18px; color: #5B554C">Each student answers this many. Difficulty adapts as they go, so keep more questions in the bank than this.</span>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-weight: 700; margin-bottom: 8px">Where the questions come from</legend>
+<label style="{{ wayAStyle }}"><input type="radio" name="way" checked="{{ wayA }}" onChange="{{ pickA }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1D1B18"><span><b>Ask the Quiz Agent for drafts</b><br><span style="font-size: 14px; color: #4A453E">It drafts 12 questions from your ready files on this topic, each with one concept and a level. You review every one.</span></span></label>
+<label style="{{ wayMStyle }}"><input type="radio" name="way" checked="{{ wayM }}" onChange="{{ pickM }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1D1B18"><span><b>Write them yourself</b><br><span style="font-size: 14px; color: #4A453E">Add questions one at a time. They’re approved as you save them.</span></span></label>
+</fieldset>
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 10px">
+<sc-if value="{{ canGo }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-pri" onClick="{{ go }}">{{ goLabel }}</button></sc-if>
+<sc-if value="{{ cantGo }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-off" disabled>{{ goLabel }}</button></sc-if>
+<a href="T09-Quizzes.dc.html" class="b b-sec">Cancel</a></span></sc-if>
+<sc-if value="{{ isGen }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #ECEEFE"><span aria-hidden="true" class="m-spin" style="width: 20px; height: 20px; border-radius: 50%; border: 3px solid #3F3B57; border-right-color: transparent"></span><span><b>Drafting 12 questions…</b> from 2 ready files on Binary search trees. You can leave this page; the drafts will wait in Quizzes.</span></div></sc-if>
+<sc-if value="{{ isReady }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: #ECFAB5"><b>12 drafts ready · 3 Easy, 5 Medium, 4 Hard</b><span>Nothing is visible to students. Approve, edit or reject each one; students can start once every question in the quiz is approved.</span><span style="display: flex; gap: 10px"><a href="T03-Questions.dc.html" class="b b-pri b-s">Review drafts</a><button type="button" class="b b-sec b-s" onClick="{{ reset }}">Back to settings</button></span></div></sc-if>
+<sc-if value="{{ isFailed }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: #FBE4E3"><b>The drafts couldn’t be made right now.</b><span>Every model InSync can use is busy. Your settings are saved, and nothing was sent to students.</span><span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri b-s" onClick="{{ go }}">Try again</button><button type="button" class="b b-sec b-s" onClick="{{ toManual }}">Write them yourself</button></span></div></sc-if>
+<sc-if value="{{ isManual }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: #FFF8E8; border: 1px solid #E9DFC8">
+<span style="display: flex; justify-content: space-between; gap: 10px"><b>Question {{ nextNo }}</b><span class="c" style="background: #ECFAB5">{{ savedText }}</span></span>
+<label for="mq" style="font-weight: 700">Question</label><textarea id="mq" rows="2" class="f" style="padding: 10px 14px; min-height: 0">Which node do you visit third when searching for 60 in a tree built from 50, 30, 70, 60?</textarea>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><span style="display: flex; flex-direction: column; gap: 6px"><label for="mc" style="font-weight: 700">Concept</label><select id="mc" class="f"><option>Search path</option><option>Insert position</option><option>In-order traversal</option></select></span><span style="display: flex; flex-direction: column; gap: 6px"><label for="md" style="font-weight: 700">Level</label><select id="md" class="f"><option>Medium · weight 2</option><option>Easy · weight 1</option><option>Hard · weight 3</option></select></span></div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><legend style="font-weight: 700; margin-bottom: 8px">Options · mark the correct one</legend>
+<label style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E9DFC8"><input type="radio" name="ok" style="width: 18px; height: 18px; margin: 0; accent-color: #1D1B18"><span style="font-family: 'JetBrains Mono', monospace">A. 50</span></label><label style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E9DFC8"><input type="radio" name="ok" style="width: 18px; height: 18px; margin: 0; accent-color: #1D1B18"><span style="font-family: 'JetBrains Mono', monospace">B. 70</span></label><label style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E9DFC8"><input type="radio" name="ok" checked style="width: 18px; height: 18px; margin: 0; accent-color: #1D1B18"><span style="font-family: 'JetBrains Mono', monospace">C. 60</span></label><label style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E9DFC8"><input type="radio" name="ok" style="width: 18px; height: 18px; margin: 0; accent-color: #1D1B18"><span style="font-family: 'JetBrains Mono', monospace">D. 30</span></label>
+</fieldset>
+<span style="font-size: 13px; line-height: 18px; color: #5B554C">The correct answer is stored separately and never sent to students.</span>
+<span style="display: flex; gap: 10px"><button type="button" class="b b-pri b-s" onClick="{{ save }}">Save and approve</button><a href="T09-Quizzes.dc.html" class="b b-sec b-s">Done</a></span>
+</div></sc-if>
+</section>
+<aside style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="h-how" style="padding: 20px; border-radius: 24px; background: #ECEEFE; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22px; color: #3F3B57">
+<h2 id="h-how" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1; color: #1D1B18">How it adapts</h2>
+<span>New students start at <b>Medium</b>; others start at the level they reached last time.</span>
+<span>Two right in a row at the current level moves up one; two wrong moves down one.</span>
+<span>Easy, Medium and Hard count 1, 2 and 3 in the weighted score. Raw accuracy is kept separately.</span>
+<span>One attempt each. You can reopen it for a student.</span>
+</section>
+<section aria-labelledby="h-who" style="padding: 20px; border-radius: 24px; border: 2px dashed #E9DFC8; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; color: #4A453E">
+<h2 id="h-who" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1; color: #1D1B18">Who takes it</h2>
+<span>The whole class for now. Assigning a quiz to particular students or groups is still to be decided (Q12).</span>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"enum","options":["ready","failed"],"default":"ready","section":"Prototype state"},"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const g = st.g || 'form'; const way = st.way || 'A'; const topic = st.topic ?? '';
+const c1 = st.c1 ?? true, c2 = st.c2 ?? true, c3 = st.c3 ?? true; const anyC = c1 || c2 || c3;
+const ok = !!topic && anyC;
+const wayStyle = (on) => 'display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; cursor: pointer; background: #FFFFFF; border: ' + (on ? '2px solid #1D1B18' : '1px solid #E9DFC8');
+const n = st.n || 0;
+return {
+setTopic: (e) => this.setState({ topic: e && e.target ? e.target.value : 'bst' }),
+noTopic: !topic && !!st.tried, noConcept: !anyC,
+c1, c2, c3, tc1: () => this.setState({ c1: !c1 }), tc2: () => this.setState({ c2: !c2 }), tc3: () => this.setState({ c3: !c3 }),
+wayA: way === 'A', wayM: way === 'M', wayAStyle: wayStyle(way === 'A'), wayMStyle: wayStyle(way === 'M'),
+pickA: () => this.setState({ way: 'A' }), pickM: () => this.setState({ way: 'M' }),
+isForm: g === 'form', isGen: g === 'gen', isReady: g === 'ready', isFailed: g === 'failed', isManual: g === 'manual',
+canGo: ok, cantGo: !ok, goLabel: way === 'A' ? 'Ask for drafts' : 'Start writing',
+go: () => { if (!ok) { this.setState({ tried: true }); return; } if (way === 'M') { this.setState({ g: 'manual' }); return; } this.setState({ g: 'gen' }); setTimeout(() => this.setState({ g: this.props.outcome || 'ready' }), 1600); },
+reset: () => this.setState({ g: 'form' }), toManual: () => this.setState({ g: 'manual', way: 'M' }),
+nextNo: n + 1, savedText: n ? n + ' saved' : 'None saved yet', save: () => this.setState({ n: n + 1 })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InSync home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+/* Kit states: base look stays in each inline style; these add hover, pressed and focus. */
+.b{cursor:pointer;transition:background-color .12s}
+.b-pri:hover{background:#3A362F !important}.b-pri:active{background:#000000 !important;transform:scale(.98)}
+.b-sec:hover{background:#F4EEE2 !important}.b-sec:active{background:#E9DFC8 !important;transform:scale(.98)}
+.b-qui:hover{background:#FFFDF7 !important;border-color:#B8AC93 !important}.b-qui:active{background:#F4EEE2 !important;transform:scale(.98)}
+.b-tut:hover{background:#EBC400 !important}.b-tut:active{background:#DDB800 !important;transform:scale(.98)}
+.b-sha:hover{background:#F78B62 !important}.b-sha:active{background:#EE7A4F !important;transform:scale(.98)}
+.b-txt:hover{background:#F4EEE2 !important}
+.b:disabled{cursor:not-allowed;transform:none}
+.b:disabled:hover{background:#E9DFC8 !important}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1180px; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<aside style="flex: 1 1 232px; box-sizing: border-box; padding: 28px 20px; background: #FFFFFF; border-right: 1px solid #E9DFC8; display: flex; flex-direction: column; gap: 28px">
+<a href="V1-Home.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1D1B18" stroke-width="3" stroke-linecap="round"><path d="M7 14a10 10 0 0 1 18-5"/><path d="M27 20a10 10 0 0 1-18 5"/><path d="M25 3v6h-6"/><path d="M9 31v-6h6"/></svg><span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 30px; line-height: 30px; letter-spacing: 0.01em">INSYNC</span></a>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+<a href="V1-Home.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #1D1B18; color: #FFFFFF; text-decoration: none; font-weight: 700">Home</a>
+<a href="V1-Start.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; text-decoration: none">Personal board</a>
+<a href="V1-Group.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 14px; border-radius: 12px; text-decoration: none">Group work <span style="font-size: 13px; font-weight: 700; background: #FF9D77; border-radius: 999px; padding: 0 8px">Live</span></a>
+<a href="#progress" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; text-decoration: none">My progress</a>
+<a href="V1-History.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; text-decoration: none">Session history</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">YOUR CLASS</span>
+<span style="display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid #E9DFC8; border-radius: 12px"><b>Data Structures</b><span style="font-size: 14px; color: #5B554C">CS-200 · Prof. Chen</span></span>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #009EF4; display: flex; align-items: center; justify-content: center; font-weight: 700">AM</span><span style="display: flex; flex-direction: column; line-height: 20px"><b>Alex Morgan</b><span style="font-size: 14px; color: #5B554C">Student · <a href="V1-SignIn.dc.html" style="color: #5B554C">Sign out</a></span></span></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px 48px 56px">
+<div style="max-width: 1120px; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">DATA STRUCTURES · WEEK 6</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 70px; line-height: 0.92; text-transform: uppercase">Good afternoon, Alex.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #4A453E; max-width: 620px">Pick up your personal session, then join Group Maple at 3:00 PM. Your tutor suggests; you decide what goes on your board.</p>
+</header>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<section aria-labelledby="h-continue" style="grid-column: span 2; display: flex; flex-direction: column; gap: 16px; padding: 28px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06)">
+<span style="display: flex; gap: 8px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 2px 10px">Personal · only you</span><span style="font-size: 13px; font-weight: 700; border: 1px solid #E9DFC8; border-radius: 999px; padding: 1px 10px">Paused 20 min ago</span></span>
+<h2 id="h-continue" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 36px; line-height: 1; text-transform: uppercase">Binary search trees</h2>
+<p style="margin: 0; color: #4A453E">Next topic: <b>02 · Find a value</b>. Follow one branch at a time: compare, choose a direction, and repeat.</p>
+<div style="display: flex; gap: 8px" aria-label="Topics in this session">
+<span style="flex: 1; height: 8px; border-radius: 4px; background: #009EF4"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #009EF4"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E9DFC8"></span>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="V1-Lesson.dc.html" class="b b-pri" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 14px; background: #1D1B18; color: #FFFFFF; font-weight: 700; text-decoration: none; font-size: 16px">Resume session</a>
+<a href="V1-Start.dc.html" class="b b-sec" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 14px; border: 2px solid #1D1B18; font-weight: 700; text-decoration: none; font-size: 16px">Start a new session</a>
+</div>
+</section>
+<section aria-label="Session numbers" style="display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px; padding: 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06)">
+<div style="position: relative; width: 132px; height: 132px"><svg aria-hidden="true" width="132" height="132" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><polygon points="66,10 116,38 116,94 66,122 16,94 16,38" fill="#D9F0FF" stroke="#D9F0FF" stroke-width="16" stroke-linejoin="round"></polygon></svg><span style="position: absolute; left: 0; top: 0; width: 132px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 46px; line-height: 46px">2/3</b><span style="font-size: 13px; line-height: 16px">topics opened</span></span></div>
+<div style="position: relative; width: 132px; height: 132px"><svg aria-hidden="true" width="132" height="132" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><g fill="#FBE4E3"><circle cx="66" cy="66" r="52"></circle><circle cx="118" cy="66" r="14"></circle><circle cx="111" cy="92" r="14"></circle><circle cx="92" cy="111" r="14"></circle><circle cx="66" cy="118" r="14"></circle><circle cx="40" cy="111" r="14"></circle><circle cx="21" cy="92" r="14"></circle><circle cx="14" cy="66" r="14"></circle><circle cx="21" cy="40" r="14"></circle><circle cx="40" cy="21" r="14"></circle><circle cx="66" cy="14" r="14"></circle><circle cx="92" cy="21" r="14"></circle><circle cx="111" cy="40" r="14"></circle></g></svg><span style="position: absolute; left: 0; top: 0; width: 132px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; line-height: 42px">3:00</b><span style="font-size: 13px; line-height: 16px">group activity</span></span></div>
+</section>
+<section aria-labelledby="h-group" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border-radius: 24px; border: 2px solid #FF9D77">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; background: #FBE4E3; border-radius: 999px; padding: 2px 10px">Shared · Group Maple</span>
+<h2 id="h-group" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 30px; line-height: 1.05; text-transform: uppercase">Build a binary search tree together</h2>
+<p style="margin: 0; color: #4A453E; font-size: 15px">Place 50, 30, 70 and 60, then explain each choice in chat.</p>
+<div style="display: flex; align-items: center; gap: 8px"><span title="Amira Khan, active" style="width: 36px; height: 36px; border-radius: 50%; background: #FF9D77; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">AK</span><span title="Noah Lee, away" style="width: 36px; height: 36px; border-radius: 50%; background: #7FD09F; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">NL</span><span style="font-size: 14px; color: #5B554C">2 of 3 already in</span></div>
+<a href="V1-Group.dc.html" class="b b-sha" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 14px; background: #FF9D77; font-weight: 700; text-decoration: none; font-size: 16px">Join the group board</a>
+</section>
+<section id="progress" aria-labelledby="h-prog" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06)">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="h-prog" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 30px; text-transform: uppercase">My progress</h2><span style="font-size: 14px; color: #5B554C">From quizzes</span></span>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; font-size: 15px"><span>BST insertion</span><b>87% · strong</b></span><span style="height: 8px; border-radius: 4px; background: #ECFAB5"><span style="display: block; width: 87%; height: 8px; border-radius: 4px; background: #7FD09F"></span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; font-size: 15px"><span>Searching</span><b>64% · developing</b></span><span style="height: 8px; border-radius: 4px; background: #ECFAB5"><span style="display: block; width: 64%; height: 8px; border-radius: 4px; background: #7FD09F"></span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; font-size: 15px"><span>BST deletion</span><b>46% · practise</b></span><span style="height: 8px; border-radius: 4px; background: #ECFAB5"><span style="display: block; width: 46%; height: 8px; border-radius: 4px; background: #7FD09F"></span></span></div>
+</section>
+<section aria-labelledby="h-teacher" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #ECEEFE; border-radius: 24px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; background: #FFFFFF; border-radius: 999px; padding: 2px 10px">From your teacher</span>
+<h2 id="h-teacher" style="margin: 0; font-size: 18px; line-height: 26px">Nothing from Prof. Chen yet</h2>
+<p style="margin: 0; font-size: 15px; color: #3F3B57">When your teacher approves extra practice or a review for you, it shows up here. You won’t get any automatic assignments.</p>
+</section>
+<section aria-labelledby="h-mat" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06)">
+<h2 id="h-mat" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 30px; text-transform: uppercase">Class materials</h2>
+<a href="V1-Lesson.dc.html" style="display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid #E9DFC8; border-radius: 14px; text-decoration: none"><b>Lecture 05 — Binary Search Trees</b><span style="font-size: 14px; color: #5B554C">Prof. Chen · PDF · added today</span></a>
+<a href="V1-Lesson.dc.html" style="display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid #E9DFC8; border-radius: 14px; text-decoration: none"><b>Worked example: search in Python</b><span style="font-size: 14px; color: #5B554C">Code · used by your tutor</span></a>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
