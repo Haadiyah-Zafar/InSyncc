@@ -247,6 +247,25 @@ which the backend creates on first use. Only the backend reaches Storage, with
   `learning_material` gives clients the same read rights. An archived class
   takes no uploads or deletes.
 
+**Retrieval (issue #29).** `app.services.retrieval.Retriever` finds the top 3
+chunks (P0-07 S6) for a question, for the Tutor Agent (#30). It has no API
+endpoint of its own (user decision, 9 Dec 2026).
+
+- It checks access on every call: the class teacher or an enrolled student
+  _now_. Others get `RetrievalDenied` (`not_found`, or `not_enrolled` for
+  invitees), so a removed student loses retrieval at once.
+- The SQL limits candidates to the current topic's `ready` materials **before**
+  ranking by cosine similarity, so a closer chunk from another topic or class is
+  never compared.
+- Chunks must score at least **0.15** (user decision, 9 Dec 2026, measured with
+  the approved model: on-topic questions scored 0.19–0.53, off-topic ones at
+  most 0.10). Fewer than three is normal.
+- Results are `found`, `no_match` (ready material, nothing relevant),
+  `no_material` or `not_ready` (materials still processing or failed). A failed
+  embedding call raises `RetrievalUnavailable` (`embedding_unavailable`,
+  `embedding_mismatch`, `embeddings_not_configured`), so a provider outage is
+  never reported as "not covered".
+
 **Demo class.** After seeding a teacher, one command creates the class
 "InSync demo: Programming Fundamentals" with the twelve syllabus topics, their
 concept units and the synthetic materials from `fixtures/materials`, uploaded
