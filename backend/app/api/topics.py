@@ -105,7 +105,7 @@ def _ensure_active(db: Session, class_id: UUID) -> None:
         raise CLASS_ARCHIVED
 
 
-def _topic_for(db: Session, user: Principal, topic_id: UUID, *, write: bool) -> Topic:
+def topic_for(db: Session, user: Principal, topic_id: UUID, *, write: bool) -> Topic:
     """The topic, if the caller may read it (or change it, with ``write``)."""
     topic = db.get(Topic, topic_id)
     not_found = AppError(404, "topic_not_found", "Topic not found.")
@@ -128,7 +128,7 @@ def _concept_for(db: Session, user: Principal, concept_id: UUID) -> Concept:
     if concept is None:
         raise AppError(404, "concept_not_found", "Concept not found.")
     try:
-        _topic_for(db, user, concept.topic_id, write=True)
+        topic_for(db, user, concept.topic_id, write=True)
     except AppError as error:
         if error.code == "topic_not_found":
             raise AppError(404, "concept_not_found", "Concept not found.") from None
@@ -205,7 +205,7 @@ def read_topic(
     topic_id: UUID, user: CurrentUser, db: DbSession, response: Response
 ) -> TopicOut:
     _no_store(response)
-    return _topic_out(_topic_for(db, user, topic_id, write=False))
+    return _topic_out(topic_for(db, user, topic_id, write=False))
 
 
 @router.patch("/topics/{topic_id}", response_model=TopicOut)
@@ -217,7 +217,7 @@ def update_topic(
     response: Response,
     idempotency_key: IdempotencyKey,
 ) -> TopicOut:
-    topic = _topic_for(db, user, topic_id, write=True)
+    topic = topic_for(db, user, topic_id, write=True)
     _ensure_active(db, topic.class_id)
     if body.name is not None:
         if _name_taken(db, Topic, Topic.class_id, topic.class_id, body.name, topic_id):
@@ -240,7 +240,7 @@ def list_concepts(
     topic_id: UUID, user: CurrentUser, db: DbSession, response: Response
 ) -> list[ConceptOut]:
     """The topic's concepts by name; an empty list when there are none."""
-    _topic_for(db, user, topic_id, write=False)
+    topic_for(db, user, topic_id, write=False)
     _no_store(response)
     concepts = db.scalars(
         select(Concept)
@@ -259,7 +259,7 @@ def create_concept(
     response: Response,
     idempotency_key: IdempotencyKey,
 ) -> ConceptOut:
-    topic = _topic_for(db, user, topic_id, write=True)
+    topic = topic_for(db, user, topic_id, write=True)
     _ensure_active(db, topic.class_id)
     concept_id = record_id("concept", user.user_id, idempotency_key)
     existing = db.get(Concept, concept_id)

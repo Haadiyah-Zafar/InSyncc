@@ -156,6 +156,38 @@ class Concept(Base):
     name: Mapped[str] = mapped_column(Text)
 
 
+class MaterialStatus(enum.StrEnum):
+    processing = "processing"
+    ready = "ready"
+    failed = "failed"
+
+
+class LearningMaterial(Base):
+    """An uploaded material file (issue #27; candidate schema fields only).
+
+    ``file_path`` is ``<class_id>/<topic_id>/<sha256>/<file name>`` in the private
+    ``materials`` storage bucket, so an identical re-upload to the topic is found
+    by its path prefix.
+    """
+
+    __tablename__ = "learning_material"
+
+    material_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
+    )
+    topic_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("topic.topic_id", ondelete="CASCADE"), index=True
+    )
+    title: Mapped[str] = mapped_column(Text)
+    file_path: Mapped[str] = mapped_column(Text, unique=True)
+    status: Mapped[MaterialStatus] = mapped_column(
+        _pg_enum(MaterialStatus, "material_status")
+    )
+    uploaded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
 class LearningSession(Base):
     """Teacher-controlled class session. Tutoring sessions are separate (S9).
 

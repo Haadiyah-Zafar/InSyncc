@@ -31,7 +31,12 @@ def alembic_config(**kwargs) -> Config:
 def test_models_define_only_tables_with_a_revision():
     # Feature issues own their tables; extending this set needs their own revision.
     # #16: core tables. #17 (0004): workflow runs and review pauses.
-    assert set(Base.metadata.tables) == CORE_TABLES | {"job", "workflow_review"}
+    # #27 (0006): learning materials.
+    assert set(Base.metadata.tables) == CORE_TABLES | {
+        "job",
+        "workflow_review",
+        "learning_material",
+    }
 
 
 def test_revision_history_is_linear_and_named_by_convention():
@@ -52,11 +57,13 @@ def test_offline_sql_locks_down_every_core_table():
     buffer = io.StringIO()
     command.upgrade(alembic_config(output_buffer=buffer), "head", sql=True)
     sql = buffer.getvalue()
-    for table in CORE_TABLES:
+    # Client-readable tables: the core tables and, from #27, learning materials.
+    readable = CORE_TABLES | {"learning_material"}
+    for table in readable:
         quoted = '"user"' if table == "user" else table
         assert f"ALTER TABLE public.{quoted} ENABLE ROW LEVEL SECURITY" in sql
-    assert sql.count("CREATE POLICY") == len(CORE_TABLES)
-    assert sql.count("FOR SELECT TO authenticated") == len(CORE_TABLES)
+    assert sql.count("CREATE POLICY") == len(readable)
+    assert sql.count("FOR SELECT TO authenticated") == len(readable)
     assert "FROM PUBLIC, anon, authenticated" in sql
     assert "TO anon" not in sql
 

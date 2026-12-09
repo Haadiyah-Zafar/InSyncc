@@ -147,16 +147,32 @@ def test_revisions_apply_step_by_step_and_downgrade_cleanly(fresh_engine: Engine
     assert fourth["job_columns"] == S16_JOB_COLUMNS
     assert fourth["job_statuses"] == S16_JOB_STATUSES
 
-    run_alembic(fresh_engine, "upgrade", "head")
-    head = snapshot(fresh_engine)
-    assert head["version"] == "0005_background_jobs"
-    assert head["job_columns"] == S16_JOB_COLUMNS | BACKGROUND_JOB_COLUMNS
-    assert head["job_statuses"] == S16_JOB_STATUSES | {"cancelled"}
+    run_alembic(fresh_engine, "upgrade", "0005_background_jobs")
+    fifth = snapshot(fresh_engine)
+    assert fifth["version"] == "0005_background_jobs"
+    assert fifth["job_columns"] == S16_JOB_COLUMNS | BACKGROUND_JOB_COLUMNS
+    assert fifth["job_statuses"] == S16_JOB_STATUSES | {"cancelled"}
     # 0005 changes only the job table: access stays deny by default.
     unchanged = ("version", "job_columns", "job_statuses")
-    assert {k: v for k, v in head.items() if k not in unchanged} == {
+    assert {k: v for k, v in fifth.items() if k not in unchanged} == {
         k: v for k, v in fourth.items() if k not in unchanged
     }
+
+    run_alembic(fresh_engine, "upgrade", "head")
+    head = snapshot(fresh_engine)
+    assert head["version"] == "0006_learning_material"
+    assert head["tables"] == fifth["tables"] | {"learning_material"}
+    assert head["types"] == fifth["types"] | {"material_status"}
+    # Read-only for clients, like topics: RLS on, one SELECT policy.
+    assert head["rls"] == fifth["rls"] | {"learning_material"}
+    assert head["policies"] == fifth["policies"] | {
+        "learning_material_select_class_readers"
+    }
+    assert head["authenticated_select"] == CORE_TABLES | {"learning_material"}
+    assert head["anon_grants"] == set()
+
+    run_alembic(fresh_engine, "downgrade", "0005_background_jobs")
+    assert snapshot(fresh_engine) == fifth
 
     run_alembic(fresh_engine, "downgrade", "0004_workflow_infrastructure")
     assert snapshot(fresh_engine) == fourth

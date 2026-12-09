@@ -33,7 +33,7 @@ import logging
 import os
 import threading
 import uuid
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
@@ -65,8 +65,14 @@ TEMPORARY_FAILURES = frozenset(
         "model_unavailable",  # every eligible model busy or down (#18)
         "database_unavailable",
         "interrupted",  # the worker stopped mid-run (expired lease)
+        "storage_unavailable",  # file storage did not answer (#27)
     }
 )
+
+# Called once a job has finally failed (no automatic retry left), with the job's
+# event payload and the safe failure code. Workflows use it to record the
+# failure on their own records, for example a material's status (#27).
+FailureHook = Callable[[dict[str, Any], str], None]
 
 
 @dataclass(frozen=True)
@@ -210,6 +216,7 @@ class EventRouter:
         self._checkpointer = checkpointer
         self._workflows: dict[str, CompiledStateGraph] = {}
         self._routes: dict[tuple[str, int], Route] = {}
+        self._failure_hooks: dict[str, FailureHook] = {}
         self.lease = lease
         self.retry = retry or RetryPolicy()
 
@@ -233,6 +240,12 @@ class EventRouter:
         if (event_type, version) in self._routes:
             raise ValueError(f"event {event_type} v{version} is already routed")
         self._routes[(event_type, version)] = Route(workflow, frozenset(producers))
+
+    def on_failure(self, workflow: str, hook: FailureHook) -> None:
+        """Run ``hook`` when a job of ``workflow`` finally fails."""
+        if workflow not in self._workflows:
+            raise ValueError(f"unknown workflow {workflow!r}")
+        self._failure_hooks[workflow] = hook
 
     def registered_events(self) -> set[tuple[str, int]]:
         return set(self._routes)
@@ -408,6 +421,16 @@ class EventRouter:
             claim.attempt,
             code,
         )
+        hook = self._failure_hooks.get(claim.kind)
+        if hook is not None:
+            try:
+                hook(claim.payload, code)
+            except Exception as error:
+                logger.warning(
+                    "workflow_failure_hook_failed job_id=%s error=%s",
+                    claim.job_id,
+                    type(error).__name__,
+                )
         raise WorkflowFailed(claim.job_id, code)
 
     def _initial_state(self, claim: jobs.Claim) -> InSyncState:
