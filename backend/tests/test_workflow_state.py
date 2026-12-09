@@ -11,7 +11,10 @@ from agents.core.state import (
     merge_outputs,
     merge_reviews,
 )
+from agents.core.worker import workflow_runtime
 from pydantic import BaseModel
+from sqlalchemy import make_url
+from sqlalchemy.orm import sessionmaker
 
 
 def item(source: str, key: str, n: int) -> dict:
@@ -118,3 +121,10 @@ def test_call_async_works_outside_the_application_loop():
         return x * 2
 
     assert BaseAgent.call_async(double, 4) == 8
+
+
+def test_without_registered_workflows_the_runtime_opens_no_connections():
+    # Port 1 is closed: any connection attempt would fail or hang.
+    url = make_url("postgresql+psycopg://nobody:unused@127.0.0.1:1/none")
+    with workflow_runtime(url, sessionmaker(), lambda router: None) as runtime:
+        assert runtime is None

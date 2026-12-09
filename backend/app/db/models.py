@@ -21,6 +21,7 @@ from sqlalchemy import (
     DateTime,
     Enum,
     ForeignKey,
+    Index,
     Integer,
     Text,
     UniqueConstraint,
@@ -198,6 +199,9 @@ class JobStatus(enum.StrEnum):
     paused_for_review = "paused_for_review"
     failed = "failed"
     completed = "completed"
+    # Stopped by its requester or the class teacher (user decision for #19,
+    # 9 Dec 2026). Never run again.
+    cancelled = "cancelled"
 
 
 class ReviewerRole(enum.StrEnum):
@@ -215,12 +219,24 @@ class Job(Base):
     LangGraph thread ID, so the run's checkpoints are keyed by it.
 
     ``idempotency_key`` is a hash of the event type, the actor and the client's
-    key (P0-09 C2), so a repeated event finds the existing run. The lease is
-    managed by the background worker (#19).
+    key (P0-09 C2), so a repeated event finds the existing run.
+
+    Background execution (#19, user decisions of 9 Dec 2026, beyond S16):
+
+    - ``requested_by`` and ``class_id`` say who may see, cancel or retry the job:
+      the requester and the class teacher.
+    - ``payload`` is the event the job runs (never returned by the API).
+    - ``run_after`` delays an automatic retry; ``last_error_code`` is the safe
+      code of the latest failure.
+    - The worker holds ``lease_expires_at`` while it runs the job; an expired
+      lease means the worker stopped, and another one continues the job.
     """
 
     __tablename__ = "job"
-    __table_args__ = (CheckConstraint("attempts >= 0", name="attempts_not_negative"),)
+    __table_args__ = (
+        CheckConstraint("attempts >= 0", name="attempts_not_negative"),
+        Index("ix_job_due", "status", "run_after"),
+    )
 
     job_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, server_default=GENERATED_UUID
@@ -233,6 +249,15 @@ class Job(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    requested_by: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("user.user_id", ondelete="RESTRICT"), index=True
+    )
+    class_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("class.class_id", ondelete="CASCADE"), index=True
+    )
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    run_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_error_code: Mapped[str | None] = mapped_column(Text)
 
 
 class WorkflowReview(Base):

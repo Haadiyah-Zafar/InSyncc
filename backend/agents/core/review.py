@@ -21,6 +21,10 @@ survives a restart (P0-02 scenario 2). An unanswered review simply waits; the
 - **Replay.** Resuming continues from the checkpoint taken at the pause: steps
   before the review are not run again (C1). If the process stops after the
   decision is stored but before the run resumes, ``resume_decided`` applies it.
+- **Background (#19).** ``decide(..., run_now=False)`` only records the
+  decision; the background worker resumes the run, so the request does not wait
+  for the rest of the workflow. A cancelled job's review can no longer be
+  decided (``ReviewClosed``).
 """
 
 import uuid
@@ -30,7 +34,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from agents.core.context import WorkflowContext
-from agents.core.router import EventRouter, RunResult
+from agents.core.router import EventRouter, RunResult, WorkflowFailed
 from agents.core.state import InSyncState, ReviewResult
 from app.auth.access import ClassRelation, class_relation
 from app.auth.dependencies import Principal
@@ -73,6 +77,10 @@ class ReviewAlreadyDecided(RuntimeError):
 
 class InvalidDecision(ValueError):
     pass
+
+
+class ReviewClosed(RuntimeError):
+    """The review's job was cancelled; nothing can resume it."""
 
 
 Scope = Callable[[InSyncState], tuple[uuid.UUID | None, uuid.UUID | None]]
@@ -174,7 +182,10 @@ class ReviewService:
         decision: str,
         decision_key: str,
         payload: dict[str, Any] | None = None,
+        run_now: bool = True,
     ) -> DecisionResult:
+        """Record a decision, then resume the run in this thread (``run_now``) or
+        leave it to the background worker."""
         with self._sessions() as session:
             review = session.get(WorkflowReview, review_id, with_for_update=True)
             if review is None:
@@ -185,10 +196,14 @@ class ReviewService:
                     job_id, value = review.job_id, _resume_value(review)
                     session.commit()
                     # The first call may have stopped before resuming the run.
-                    return DecisionResult(
-                        review_id, job_id, True, self._router.resume(job_id, value)
-                    )
+                    run = self._router.resume(job_id, value) if run_now else None
+                    return DecisionResult(review_id, job_id, True, run)
                 raise ReviewAlreadyDecided(str(review_id))
+            job_status = session.scalar(
+                select(Job.status).where(Job.job_id == review.job_id)
+            )
+            if job_status is JobStatus.cancelled:
+                raise ReviewClosed(str(review_id))
             if decision not in REVIEW_DECISIONS.get(review.kind, frozenset()):
                 raise InvalidDecision(decision)
             review.status = ReviewStatus.decided
@@ -199,12 +214,14 @@ class ReviewService:
             review.decided_at = datetime.now(UTC)
             job_id, value = review.job_id, _resume_value(review)
             session.commit()
-        return DecisionResult(
-            review_id, job_id, False, self._router.resume(job_id, value)
-        )
+        run = self._router.resume(job_id, value) if run_now else None
+        return DecisionResult(review_id, job_id, False, run)
 
     def resume_decided(self) -> list[RunResult]:
-        """Apply decisions recorded before a crash (for the #19 worker)."""
+        """Resume every paused run whose decision is recorded: decisions left to
+        the worker (``run_now=False``) and those interrupted by a crash. Called by
+        the background worker. A failed run is recorded on its job and does not
+        stop the others."""
         with self._sessions() as session:
             rows = session.scalars(
                 select(WorkflowReview)
@@ -217,7 +234,10 @@ class ReviewService:
             pending = [(row.job_id, _resume_value(row)) for row in rows]
         results = []
         for job_id, value in pending:
-            result = self._router.resume(job_id, value)
+            try:
+                result = self._router.resume(job_id, value)
+            except WorkflowFailed as failed:
+                result = RunResult(job_id, JobStatus.failed, error_code=failed.code)
             if result is not None:
                 results.append(result)
         return results

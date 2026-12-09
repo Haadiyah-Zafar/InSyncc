@@ -29,45 +29,16 @@ from agents.core.router import (
 )
 from app.auth.dependencies import Principal
 from app.db.models import JobStatus, UserRole
-from dbsupport import World, insert_world
+from dbsupport import World
 from langgraph.checkpoint.postgres.base import MIGRATIONS
 from pydantic import ValidationError
 from sqlalchemy import URL, Engine, text
-from workflowsupport import (
-    BOARD_KIND,
-    SUPPORT_SQL,
-    recommend_event,
-    run_counts,
-    running_router,
-)
+from workflowsupport import BOARD_KIND, recommend_event, run_counts, running_router
 
 pytestmark = pytest.mark.db
 
 TESTS_DIR = Path(__file__).resolve().parents[1]
 BACKEND_DIR = TESTS_DIR.parent
-
-
-@pytest.fixture(scope="session")
-def support(migrated_engine: Engine) -> Engine:
-    with migrated_engine.begin() as connection:
-        for statement in SUPPORT_SQL.split(";"):
-            if statement.strip():
-                connection.execute(text(statement))
-    return migrated_engine
-
-
-@pytest.fixture
-def committed_world(support: Engine) -> World:
-    # Workflows commit in their own transactions, so their world must be
-    # committed too. IDs are random, so worlds never collide.
-    with support.begin() as connection:
-        return insert_world(connection)
-
-
-@pytest.fixture
-def runtime(test_database_url: URL, support: Engine):
-    with running_router(test_database_url) as parts:
-        yield parts
 
 
 def principal(user_id: uuid.UUID, role: UserRole = UserRole.teacher) -> Principal:
