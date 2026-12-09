@@ -1,0 +1,116 @@
+/*
+ * InSync design tokens, V1 (9 Dec 2026).
+ * Source of truth: the InSync design canvas (see design/README.md).
+ * Decided: type and cards, component kit (Soft buttons), motion (Calm + spring).
+ * Provisional: colours. Keep every colour behind a token so the palette can change in one place.
+ */
+
+/* Fonts: load Bricolage Grotesque (wdth 75..100, wght 400..800), Figtree (400..800) and JetBrains Mono (400, 600) from Google Fonts. */
+:root {
+  /* ---------- Type ---------- */
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif; /* condensed: font-stretch 75%; 'wdth' 75; weight 800; uppercase; only at 26 px and up */
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* code, IDs, anything a learner copies (Figtree I and l look alike) */
+
+  --text-display-xl: 72px;  /* page titles on boards */
+  --text-display-l: 52px;   /* teacher page titles, line-height 0.95 */
+  --text-display-m: 36px;   /* card titles */
+  --text-display-s: 26px;   /* smallest condensed size allowed */
+  --text-body-l: 18px;      /* line-height 27px */
+  --text-body: 16px;        /* line-height 24px */
+  --text-body-s: 15px;      /* line-height 22px */
+  --text-caption: 13px;     /* line-height 18px */
+  --text-eyebrow: 13px;     /* weight 700, letter-spacing 0.08em, uppercase */
+
+  /* ---------- Colour (provisional) ---------- */
+  --ink: #1D1B18;            /* text, primary buttons, focus of attention */
+  --ink-hover: #3A362F;
+  --ground: #FFF8E8;         /* page background */
+  --surface: #FFFFFF;        /* cards */
+  --surface-warm: #FFFDF7;   /* hover on quiet surfaces */
+  --line: #E9DFC8;           /* card and field borders */
+  --line-strong: #B8AC93;    /* inputs, dashed empty states */
+  --text-muted: #4A453E;     /* secondary text, 4.5:1 on ground and surface */
+  --text-subtle: #5B554C;    /* captions and eyebrows */
+
+  --tutor: #F9D000;          /* tutor actions and tutor-made objects */
+  --tutor-hover: #EBC400;
+  --attention: #FFF1A6;      /* waiting, out of date, needs you */
+  --attention-line: #C9A600;
+  --personal: #009EF4;       /* the learner's own board; also the focus ring */
+  --personal-tint: #D9F0FF;
+  --shared: #FF9D77;         /* group work and shared surfaces */
+  --shared-hover: #F78B62;
+  --teacher: #3F3B57;        /* teacher sidebar */
+  --teacher-tint: #ECEEFE;   /* teacher-side panels, observation notice */
+
+  --success-tint: #ECFAB5;   --success-line: #2E9E5B;  --success-text: #1E6B3E;
+  --danger-tint: #FBE4E3;    --danger-line: #C0473F;   --danger-text: #8A1F17;
+  --neutral-tint: #EFEAE0;   /* unassessed, drafts */
+
+  /* Concept states (P0-05): Strong >= 0.70, Weak <= 0.50, Developing between, Unassessed = no answers */
+  --state-strong: var(--success-tint);
+  --state-developing: var(--attention);
+  --state-weak: var(--danger-tint);
+  --state-unassessed: var(--neutral-tint);
+
+  /* ---------- Shape and depth ---------- */
+  --radius-s: 12px;          /* 44 px buttons, fields */
+  --radius-m: 14px;          /* 48-52 px buttons, inner panels */
+  --radius-l: 18px;          /* banners, suggestion cards */
+  --radius-xl: 24px;         /* cards */
+  --radius-pill: 999px;      /* chips, badges, control chip */
+  --shadow-card: 0 1px 2px rgba(29, 27, 24, 0.06), 0 8px 24px rgba(29, 27, 24, 0.06); /* soft lift */
+  --shadow-float: 0 1px 2px rgba(29, 27, 24, 0.08), 0 6px 16px rgba(29, 27, 24, 0.12); /* floating chips */
+  --focus-ring: 3px solid var(--personal);
+
+  /* ---------- Spacing (4 px base) ---------- */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --target-min: 44px;        /* every control */
+
+  /* ---------- Motion: Calm everywhere, Soft spring only when a tutor suggestion arrives ---------- */
+  --m-quick: 160ms;          /* press, hover, colour */
+  --m-std: 240ms;            /* banners, results, screens, panels */
+  --m-spring-dur: 340ms;     /* tutor suggestion arriving */
+  --m-ease: cubic-bezier(.2, .7, .2, 1);
+  --m-spring: cubic-bezier(.34, 1.5, .64, 1);
+  --m-rise: 8px;
+}
+
+/* ---------- Buttons (Soft) ---------- */
+.b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;
+  min-height: 48px; padding: 0 20px; border: 2px solid transparent; border-radius: var(--radius-m);
+  font: 700 16px/1 var(--font-body); color: var(--ink); background: transparent; cursor: pointer; text-decoration: none;
+  transition: background-color var(--m-quick) var(--m-ease), box-shadow var(--m-quick) var(--m-ease), transform var(--m-quick) var(--m-ease); }
+.b:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.b:active { transform: scale(.98); }
+.b-l { min-height: 52px; padding: 0 26px; font-size: 17px; }
+.b-s { min-height: 44px; padding: 0 16px; font-size: 15px; border-radius: var(--radius-s); }
+.b-pri { background: var(--ink); color: #FFFFFF; }               .b-pri:hover { background: var(--ink-hover); }
+.b-sec { border-color: var(--ink); }                               .b-sec:hover { background: #F4EEE2; }
+.b-qui { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); } .b-qui:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.b-tut { background: var(--tutor); }                               .b-tut:hover { background: var(--tutor-hover); } /* "Ask tutor" always carries its speech icon */
+.b-sha { background: var(--shared); }                              .b-sha:hover { background: var(--shared-hover); }
+.b-txt { min-height: 36px; padding: 0 4px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.b:disabled { background: var(--line); color: #7A7266; border-color: transparent; box-shadow: none; cursor: not-allowed; transform: none; }
+
+/* ---------- Chips ---------- */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px; border-radius: var(--radius-pill);
+  font: 700 12px/20px var(--font-body); white-space: nowrap; }
+
+/* ---------- Motion ---------- */
+@keyframes m-enter { from { opacity: 0; transform: translateY(var(--m-rise)); } to { opacity: 1; transform: none; } }
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m-spring-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes m-ring { 0% { box-shadow: 0 0 0 4px var(--tutor), 0 0 0 4px rgba(249, 208, 0, .9); } 100% { box-shadow: 0 0 0 4px var(--tutor), 0 0 0 20px rgba(249, 208, 0, 0); } }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+.m-enter   { animation: m-enter var(--m-std) var(--m-ease) both; }          /* screens (not the sidebar), banners, results, errors */
+.m-suggest { animation: m-spring-in var(--m-spring-dur) var(--m-spring) both; } /* tutor suggestion card only */
+.m-applied { animation: m-ring calc(var(--m-std) * 2.4) var(--m-ease) both; }  /* object added after learner approval */
+.m-spin    { animation: m-spin .9s linear infinite; }                       /* always next to text saying what is happening */
+@media (prefers-reduced-motion: reduce) {
+  .m-enter, .m-suggest, .m-applied { animation: m-fade 120ms linear both; }
+  .m-spin { animation: none; }
+  .b:active { transform: none; }
+}

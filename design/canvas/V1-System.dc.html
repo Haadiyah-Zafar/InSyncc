@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system starter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 3760px; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<main style="box-sizing: border-box; max-width: 1280px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">INSYNC · VERSION 1 · FOR REVIEW</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 88px; line-height: 0.9; text-transform: uppercase">Design system starter</h1>
+<p style="margin: 0; max-width: 760px; font-size: 18px; line-height: 28px; color: #4A453E">The patterns every V1 screen uses. Type is <b>decided</b> (7 Dec 2026): Bricolage Grotesque condensed for display, Figtree for body, JetBrains Mono for code, with soft-lift cards. Components are <b>decided</b> (8 Dec 2026): soft buttons with hover, pressed, focus, disabled and loading states (see the component kit), and edit control as a corner chip on the shared board. Colours are still <b>provisional</b>: they come from your Colour option board and are applied by role, so they can be swapped later.</p>
+</header>
+<section aria-labelledby="s-type" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-type" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Typography</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div style="padding: 24px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">DISPLAY · BRICOLAGE GROTESQUE CONDENSED, UPPERCASE</span>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 78px; line-height: 0.9; text-transform: uppercase">Ready</span><span style="font-size: 14px; color: #5B554C">XL 76–96 / 0.9 · one per screen, the big moment</span>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 48px; line-height: 0.95; text-transform: uppercase">Every value has its place</span><span style="font-size: 14px; color: #5B554C">L 48–52 · screen and topic titles</span>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase">Group chat</span><span style="font-size: 14px; color: #5B554C">M 26–34 · card and panel titles</span>
+</div>
+<div style="padding: 24px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">BODY · FIGTREE</span>
+<span style="font-size: 18px; line-height: 28px">Body L 18/28 — intros and tutor questions.</span>
+<span>Body 16/24 — everything you read in panels and cards.</span>
+<span style="font-size: 14px; line-height: 20px">Small 14/20 — meta lines, timestamps, helper text.</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em">LABEL 13 · CAPS · SECTION EYEBROWS</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 22px">if target &lt; node.value:  # Mono 14/22</span>
+<span style="font-size: 14px; color: #5B554C">Display is for headings only. Never set body copy, buttons or labels condensed.</span>
+</div>
+</div>
+</section>
+<section aria-labelledby="s-col" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-col" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Colour roles · provisional</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #1D1B18"></span><span style="width: 48px; height: 48px; border-radius: 12px; background: #5B554C"></span></span><b>Ink · text and primary actions</b><span style="font-size: 14px; color: #4A453E">#1D1B18 · muted #5B554C</span></div>
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #FFF8E8; border: 1px solid #E9DFC8"></span><span style="width: 48px; height: 48px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E9DFC8"></span><span style="width: 48px; height: 48px; border-radius: 12px; background: #E9DFC8"></span></span><b>Ground, surface, line</b><span style="font-size: 14px; color: #4A453E">#FFF8E8 · #FFFFFF · #E9DFC8</span></div>
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #009EF4"></span><span style="width: 48px; height: 48px; border-radius: 12px; background: #D9F0FF"></span></span><b>Personal · you</b><span style="font-size: 14px; color: #4A453E">Private board, your items, selection</span></div>
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #F9D000"></span><span style="width: 48px; height: 48px; border-radius: 12px; border: 2px dashed #C9A600"></span></span><b>Tutor guidance</b><span style="font-size: 14px; color: #4A453E">Tutor panel, Ask mode, suggestions</span></div>
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #FF9D77"></span><span style="width: 48px; height: 48px; border-radius: 12px; background: #FBE4E3"></span></span><b>Shared · group work</b><span style="font-size: 14px; color: #4A453E">Group board frame, group actions</span></div>
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #7FD09F"></span><span style="width: 48px; height: 48px; border-radius: 12px; background: #ECFAB5"></span></span><b>Progress · success</b><span style="font-size: 14px; color: #4A453E">Bars, checks, approved</span></div>
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #ECEEFE"></span></span><b>Teacher</b><span style="font-size: 14px; color: #4A453E">Anything from Prof. Chen</span></div>
+<div style="padding: 16px; background: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; gap: 6px"><span style="width: 48px; height: 48px; border-radius: 12px; background: #FBE4E3; display: flex; align-items: center; justify-content: center; color: #8A1F17; font-weight: 700">!</span></span><b>Error · feedback</b><span style="font-size: 14px; color: #4A453E">#8A1F17 text on #FBE4E3</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4A453E">Text on every fill is ink (#1D1B18). The light blue, yellow, coral and green from the board fail contrast as text colours, so they are only fills, borders and dots.</p>
+</section>
+<section aria-labelledby="s-space" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-space" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Spacing and shape</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 24px; background: #FFFFFF; border-radius: 24px">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 4px; height: 4px; background: #009EF4"></span>4</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 8px; height: 8px; background: #009EF4"></span>8</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; background: #009EF4"></span>12</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 16px; height: 16px; background: #009EF4"></span>16</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 20px; height: 20px; background: #009EF4"></span>20</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 24px; height: 24px; background: #009EF4"></span>24</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 32px; height: 32px; background: #009EF4"></span>32</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px"><span style="width: 48px; height: 48px; background: #009EF4"></span>48</span>
+<p style="flex: 1 1 360px; margin: 0; font-size: 15px; color: #4A453E">4-point scale. Inside cards 20–28, between cards 20, between sections 32–48. Corners: tools 10, buttons and inputs 12–14, board objects 16, cards and panels 20–24, hero 28. Controls are at least 44 px tall.</p>
+</div>
+</section>
+<section aria-labelledby="s-cards" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-cards" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Card types</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="padding: 22px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">Action</b><span style="font-size: 15px; color: #4A453E">White, soft shadow, display title, one primary button. “Resume session.”</span></div>
+<div style="padding: 22px; background: #FFFFFF; border-radius: 24px; border: 1px solid #E9DFC8; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">Content preview</b><span style="font-size: 15px; color: #4A453E">White with a hairline, no shadow. Materials, lesson cards.</span></div>
+<div style="padding: 22px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">Progress</b><span style="height: 8px; border-radius: 4px; background: #ECFAB5"><span style="display: block; width: 64%; height: 8px; border-radius: 4px; background: #7FD09F"></span></span><span style="font-size: 15px; color: #4A453E">Bars with a written value and level.</span></div>
+<div style="background: #FFFFFF; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column"><b style="padding: 12px 22px; background: #F9D000; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">Tutor</b><span style="padding: 12px 22px 22px; font-size: 15px; color: #4A453E">Yellow header. Suggestions sit in a dashed box until approved.</span></div>
+<div style="padding: 22px; background: #FFFFFF; border-radius: 24px; border: 2px solid #FF9D77; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">Shared</b><span style="font-size: 15px; color: #4A453E">Coral frame plus a “Shared” badge. Group activity.</span></div>
+<div style="padding: 22px; background: #ECEEFE; border-radius: 24px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">Teacher</b><span style="font-size: 15px; color: #3F3B57">Lavender fill. Only content your teacher approved.</span></div>
+<div style="padding: 22px; border: 2px dashed #E9DFC8; border-radius: 24px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">Empty</b><span style="font-size: 15px; color: #4A453E">Dashed, says what will appear and offers the next step.</span></div>
+</div>
+</section>
+<section aria-labelledby="s-btn" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-btn" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Buttons and badges</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 24px; background: #FFFFFF; border-radius: 24px">
+<button type="button" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: #1D1B18; color: #FFFFFF; font-size: 16px; font-weight: 700">Primary</button>
+<button type="button" style="min-height: 48px; padding: 0 22px; border: 2px solid #1D1B18; border-radius: 14px; background: transparent; font-size: 16px; font-weight: 700">Secondary</button>
+<button type="button" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: #F9D000; font-size: 16px; font-weight: 700">Ask tutor</button>
+<button type="button" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: #FF9D77; font-size: 16px; font-weight: 700">Join group</button>
+<button type="button" disabled style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: #E9DFC8; color: #7A7266; font-size: 16px; font-weight: 700">Disabled</button>
+<button type="button" aria-label="Close panel" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #E9DFC8; border-radius: 12px; background: #FFFFFF"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+<span style="width: 1px; height: 36px; background: #E9DFC8"></span>
+<span style="font-size: 12px; font-weight: 700; background: #F9D000; border-radius: 999px; padding: 1px 10px">Waiting for you</span>
+<span style="font-size: 12px; font-weight: 700; background: #ECFAB5; border-radius: 999px; padding: 1px 10px">Approved</span>
+<span style="font-size: 12px; font-weight: 700; background: #EFEAE0; border-radius: 999px; padding: 1px 10px">Dismissed</span>
+<span style="font-size: 12px; font-weight: 700; background: #FBE4E3; border-radius: 999px; padding: 1px 10px">Out of date</span>
+<span style="font-size: 12px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 1px 10px">Only you</span>
+<span style="font-size: 12px; font-weight: 700; background: #FBE4E3; border: 1px solid #FF9D77; border-radius: 999px; padding: 0 10px">Shared</span>
+</div>
+</section>
+<section aria-labelledby="s-num" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-num" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Number shapes</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; background: #FFFFFF; border-radius: 24px">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 150px; text-align: center"><span style="position: relative; width: 132px; height: 132px"><svg aria-hidden="true" width="132" height="132" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><polygon points="66,10 116,38 116,94 66,122 16,94 16,38" fill="#D9F0FF" stroke="#D9F0FF" stroke-width="16" stroke-linejoin="round"></polygon></svg><b style="position: absolute; left: 0; top: 0; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 46px">2/3</b></span><span style="font-size: 14px; line-height: 20px"><b>Hexagon</b> · counts and parts of a whole</span></span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 150px; text-align: center"><span style="width: 132px; height: 132px; border-radius: 50%; background: #FBE4E3; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 46px">18</span><span style="font-size: 14px; line-height: 20px"><b>Circle</b> · time and duration</span></span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 150px; text-align: center"><span style="position: relative; width: 132px; height: 132px"><svg aria-hidden="true" width="132" height="132" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><path d="M66 6 C 82 36, 96 50, 126 66 C 96 82, 82 96, 66 126 C 50 96, 36 82, 6 66 C 36 50, 50 36, 66 6 Z" fill="#ECFAB5" stroke="#ECFAB5" stroke-width="10" stroke-linejoin="round"></path></svg><b style="position: absolute; left: 0; top: 0; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 42px">02</b></span><span style="font-size: 14px; line-height: 20px"><b>Four-point</b> · step or topic number</span></span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 150px; text-align: center"><span style="position: relative; width: 132px; height: 132px"><svg aria-hidden="true" width="132" height="132" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><g fill="#FFF1A6"><circle cx="66" cy="66" r="52"></circle><circle cx="118" cy="66" r="14"></circle><circle cx="111" cy="92" r="14"></circle><circle cx="92" cy="111" r="14"></circle><circle cx="66" cy="118" r="14"></circle><circle cx="40" cy="111" r="14"></circle><circle cx="21" cy="92" r="14"></circle><circle cx="14" cy="66" r="14"></circle><circle cx="21" cy="40" r="14"></circle><circle cx="40" cy="21" r="14"></circle><circle cx="66" cy="14" r="14"></circle><circle cx="92" cy="21" r="14"></circle><circle cx="111" cy="40" r="14"></circle></g></svg><b style="position: absolute; left: 0; top: 0; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 46px">1</b></span><span style="font-size: 14px; line-height: 20px"><b>Scallop</b> · things waiting or earned</span></span>
+<p style="flex: 1 1 260px; margin: 0; font-size: 15px; color: #4A453E">Use only for a number that matters on that screen, at most four together, always with a short label. Shape signals the kind of number; the label carries the meaning. Never used for scores the tutor hasn’t assessed.</p>
+</div>
+</section>
+<section aria-labelledby="s-board" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-board" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Board objects, presence and chat</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<div style="padding: 22px; background: #FFFFFF; border-radius: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start">
+<span style="padding: 10px 12px; border: 1px solid #E9DFC8; border-radius: 16px; font-size: 14px"><span style="font-size: 12px; font-weight: 700; background: #FFF8E8; border-radius: 999px; padding: 0 8px">Lesson</span><br>Authored note</span>
+<span style="padding: 10px 12px; border: 2px solid #009EF4; border-radius: 16px; font-size: 14px"><span style="font-size: 12px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 0 8px">You · selected</span><br>Your note</span>
+<span style="padding: 10px 12px; border: 2px solid #F9D000; border-radius: 16px; font-size: 14px"><span style="font-size: 12px; font-weight: 700; background: #F9D000; border-radius: 999px; padding: 0 8px">Tutor · approved</span><br>Added card</span>
+<span style="padding: 10px 12px; border: 2px dashed #C9A600; border-radius: 16px; font-size: 14px">Suggestion<br>(panel only)</span>
+<span style="width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #1D1B18; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 26px">50</span>
+<span style="font-size: 14px; color: #4A453E; flex-basis: 100%">Every object shows who made it. Tutor content enters the board only after approval.</span>
+</div>
+<div style="padding: 22px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #2E9E5B"></span><b>Active</b> — filled dot + the word</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 8px; height: 8px; border-radius: 50%; border: 2px solid #7A7266"></span><b>Away</b> — hollow ring + minutes away</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ECEEFE; border: 1px solid #1D1B18"></span><b>Viewing</b> — no dot, says “viewing only”</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="22" height="26" viewBox="0 0 22 26"><path d="M2 2 L2 22 L8 16 L13 25 L17 23 L12 14 L20 14 Z" fill="#FF9D77" stroke="#1D1B18" stroke-width="1.5" stroke-linejoin="round"/></svg><span style="font-size: 13px; font-weight: 700; background: #FF9D77; border-radius: 8px; padding: 1px 8px">Amira · editing</span> cursor always carries a name</span>
+<span style="font-size: 14px; color: #4A453E">Cursors are decoration. The Live activity list says the same thing in words.</span>
+</div>
+<div style="padding: 22px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; padding: 8px 12px; border-radius: 4px 14px 14px 14px; background: #FFF8E8; font-size: 15px"><b>Noah</b> <span style="color: #5B554C; font-size: 13px">2:35 PM</span><br>Then we follow the branch.</p>
+<p style="margin: 0; align-self: flex-end; padding: 8px 12px; border-radius: 14px 4px 14px 14px; background: #D9F0FF; font-size: 15px"><b>You</b> <span style="color: #5B554C; font-size: 13px">2:40 PM</span><br>60 goes left of 70.</p>
+<p style="margin: 0; padding: 8px 12px; border-radius: 14px; border: 2px dashed #C9A600; font-size: 15px"><b>Group hint · for everyone</b><br>Compare it with the root first.</p>
+<p style="margin: 0; text-align: center; font-size: 13px; color: #5B554C">Amira took whiteboard control · 2:39 PM</p>
+<p style="margin: 0; padding: 14px; text-align: center; border: 2px dashed #E9DFC8; border-radius: 14px; font-size: 14px">No messages yet. Say hi, or explain your first placement.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="s-motion" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-motion" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Motion · Calm + spring</h2>
+<p style="margin: 0; font-size: 17px; line-height: 26px; color: #4A453E">Decided 9 Dec 2026: Calm everywhere, with Soft spring only when a tutor suggestion arrives. See the Motion page for side-by-side demos.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+<table style="border-collapse: collapse; background: #FFFFFF; border-radius: 24px; overflow: hidden"><tbody><tr><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-weight: 700">Quick</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-family: 'JetBrains Mono', monospace; font-size: 14px">160 ms</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-size: 15px; color: #4A453E">Press, hover, colour changes</td></tr><tr><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-weight: 700">Standard</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-family: 'JetBrains Mono', monospace; font-size: 14px">240 ms</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-size: 15px; color: #4A453E">Banners, results, screens and panels appearing</td></tr><tr><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-weight: 700">Spring</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-family: 'JetBrains Mono', monospace; font-size: 14px">340 ms with a small overshoot</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-size: 15px; color: #4A453E">Only a tutor suggestion arriving</td></tr><tr><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-weight: 700">Ease</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-family: 'JetBrains Mono', monospace; font-size: 14px">cubic-bezier(.2, .7, .2, 1)</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-size: 15px; color: #4A453E">Everything except the spring</td></tr><tr><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-weight: 700">Distance</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-family: 'JetBrains Mono', monospace; font-size: 14px">8 px</td><td style="padding: 12px 18px; border-bottom: 1px solid #F0E9DA; font-size: 15px; color: #4A453E">How far things rise as they appear</td></tr></tbody></table>
+<ul style="margin: 0; padding: 24px 24px 24px 44px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 8px">
+<li>Buttons shrink very slightly while pressed.</li>
+<li>Banners, results and errors fade in and rise 8 px.</li>
+<li>An approved tutor change gets one yellow ring that fades out.</li>
+<li>Loading shows a spinner next to text that says what is happening.</li>
+<li>The sidebar and top bar never move.</li>
+<li>Never animated: scores, quiz timers, cursors.</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="s-a11y" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="s-a11y" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; text-transform: uppercase">Accessibility rules</h2>
+<ul style="margin: 0; padding: 24px 24px 24px 44px; background: #FFFFFF; border-radius: 24px; display: flex; flex-direction: column; gap: 8px">
+<li>Text is ink on light fills, at least 4.5:1. Colour never carries meaning alone: every status has a word, every person a name.</li>
+<li>Every pointer action has a keyboard path: Ask + circle has “Choose without drawing” checkboxes; objects move with arrow keys.</li>
+<li>Controls are at least 44 px. Focus shows a 3 px blue ring.</li>
+<li>Panels open one at a time, close with Esc, and return focus to the button that opened them.</li>
+<li>Live changes (tutor replies, collaborator actions, chat) are announced through polite live regions.</li>
+<li>Motion is never the only signal. If the computer asks for less motion, slides become short fades and loops stop.</li>
+<li>Figtree for reading; condensed display only at 26 px and up.</li>
+<li>Figtree’s capital I and lowercase l look alike, so code, IDs and anything to copy use JetBrains Mono.</li>
+</ul>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

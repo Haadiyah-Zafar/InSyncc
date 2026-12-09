@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Component kit · every state</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-l{min-height:52px;padding:0 26px;font-size:17px}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-ico{width:44px;padding:0}
+.b-pri{background:#1D1B18;color:#FFFFFF}
+.b-pri:hover,.b-pri.is-hover{background:#3A362F}
+.b-pri:active,.b-pri.is-press{background:#000000;transform:translateY(1px)}
+.b-sec{border-color:#1D1B18}
+.b-sec:hover,.b-sec.is-hover{background:#F4EEE2}
+.b-sec:active,.b-sec.is-press{background:#E9DFC8;transform:translateY(1px)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}
+.b-qui:hover,.b-qui.is-hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-qui:active,.b-qui.is-press{background:#F4EEE2;transform:translateY(1px)}
+.b-tut{background:#F9D000}
+.b-tut:hover,.b-tut.is-hover{background:#EBC400}
+.b-tut:active,.b-tut.is-press{background:#DDB800;transform:translateY(1px)}
+.b-sha{background:#FF9D77}
+.b-sha:hover,.b-sha.is-hover{background:#F78B62}
+.b-sha:active,.b-sha.is-press{background:#EE7A4F;transform:translateY(1px)}
+.b-txt{padding:0 6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.b-txt:hover,.b-txt.is-hover{text-decoration-color:#C9A600;background:#F4EEE2}
+.b-txt:active,.b-txt.is-press{background:#E9DFC8}
+.b.is-focus,.b:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b.is-busy{cursor:progress}
+.b:disabled,.b.is-off{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.b-txt:disabled,.b-txt.is-off{background:transparent;color:#9A9285;text-decoration:none}
+.c{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.tab{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:14px;border:2px solid #E9DFC8;background:transparent;font-size:15px;font-weight:700;color:#1D1B18;cursor:pointer}
+.tab:hover,.tab.is-hover{border-color:#B8AC93;background:#FFFFFF}
+.tab[aria-selected="true"]{border-color:#1D1B18;background:#FFFFFF}
+.t{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#1D1B18;font-size:14px;font-weight:700;cursor:pointer}
+.t:hover,.t.is-hover{background:#F4EEE2}
+.t[aria-pressed="true"]{background:#1D1B18;color:#FFFFFF}
+.t-ask{box-shadow:inset 0 0 0 2px #F9D000;background:#FFFFFF}
+.t:disabled{color:#9A9285;background:transparent;cursor:not-allowed}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus,.f.is-focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.f.is-err{border:2px solid #B3261E;background:#FFF8F7}
+.f:disabled{background:#F4EEE2;border-color:#E9DFC8;color:#7A7266}
+.nav{display:flex;flex-direction:column;padding:12px 14px;border-radius:14px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8;cursor:pointer}
+.nav-sub{font-size:14px;color:#5B554C}
+.nav:hover,.nav.is-hover{box-shadow:inset 0 0 0 1px #B8AC93;background:#FFFDF7}
+.nav-cur-v1{background:#1D1B18;color:#FFFFFF;box-shadow:none}
+.nav-cur-v1 .nav-sub{color:#E9DFC8}
+.nav-cur-you{background:#3F3B57;color:#E9DFC8;box-shadow:none;border:1px dashed #141413}
+.nav-cur-you .nav-sub{color:#E9DFC8}
+.who{display:inline-flex;align-items:center;gap:10px;line-height:20px}
+.av{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#1D1B18;box-shadow:inset 0 0 0 1.5px #1D1B18}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2E9E5B;margin-right:6px}
+.dot-away{background:transparent;box-shadow:inset 0 0 0 2px #7A7266}
+</style>
+</helmet>
+<div style="min-height: 3120px; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<main style="box-sizing: border-box; padding: 56px 48px 64px; display: flex; flex-direction: column; gap: 44px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">REFINE · COMPONENTS · 1 OF 2</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 80px; line-height: 0.9">Component kit, every state</h1>
+<p style="margin: 0; max-width: 900px; font-size: 18px; line-height: 28px; color: #4A453E">Each piece the V1 screens use, made consistent and shown in every state it can be in. Type is decided; colours are still provisional. Nothing here is applied to the V1 screens yet. That happens once you sign off this sheet and the options board.</p>
+</header>
+<section aria-labelledby="k-fix" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="k-fix" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1">What this sheet fixes</h2><span style="font-size: 15px; color: #4A453E">Found by auditing all eight V1 screens</span></div>
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); padding: 24px 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 40px">
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 18px">1</span><span><b>Button sizes had no rule</b><br><span style="font-size: 15px; line-height: 22px; color: #4A453E">V1 used 44, 48 and 52 px with padding anywhere from 14 to 28. Now three sizes, each tied to a job, with fixed padding.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 18px">2</span><span><b>Two looks for “secondary”</b><br><span style="font-size: 15px; line-height: 22px; color: #4A453E">Some were a hairline, some a 2 px ink outline. Now Secondary (ink outline) sits beside a primary; Quiet (hairline) is header navigation only.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 18px">3</span><span><b>Ask tutor changed shape</b><br><span style="font-size: 15px; line-height: 22px; color: #4A453E">Sometimes it had the speech icon, sometimes not. Now it always has the icon, so you can spot it at a glance.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 18px">4</span><span><b>Out-of-date used the error colour</b><br><span style="font-size: 15px; line-height: 22px; color: #4A453E">Nothing has failed, so it now uses the yellow Attention style. Pink is kept for real failures.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 18px">5</span><span><b>No hover, pressed or loading states</b><br><span style="font-size: 15px; line-height: 22px; color: #4A453E">V1 showed only default and disabled. Every button now has all six states, and a loading label says what is happening.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 18px">6</span><span><b>No “tutor unavailable” message</b><br><span style="font-size: 15px; line-height: 22px; color: #4A453E">Added a calm, neutral state that says your work is saved. This covers the case where every model fallback is used up.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 18px">7</span><span><b>Send in the tutor panel was a one-off</b><br><span style="font-size: 15px; line-height: 22px; color: #4A453E">It now uses the Tutor button at size S.</span></span></div>
+</div>
+</section>
+<section aria-labelledby="k-btn" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="k-btn" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1">Buttons</h2><span style="font-size: 15px; color: #4A453E">Six kinds × six states, three sizes</span></div>
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); padding: 24px 28px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: grid; grid-template-columns: 250px repeat(6, 1fr); align-items: center; row-gap: 14px; column-gap: 12px"><div style="display: contents"><span></span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">DEFAULT</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">HOVER</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">PRESSED</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">FOCUS (KEYBOARD)</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">DISABLED</span><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">LOADING</span></div><div style="display: contents"><span style="display: flex; flex-direction: column; gap: 2px; padding-right: 12px"><b>Primary</b><span style="font-size: 13px; line-height: 18px; color: #5B554C">One per area: the main next step. Approve, Start, Submit.</span></span><span style="display: flex; align-items: center"><button type="button" class="b b-pri">Approve addition</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-pri is-hover">Approve addition</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-pri is-press">Approve addition</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-pri is-focus">Approve addition</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-pri is-off" disabled="">Approve addition</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-pri is-busy" aria-busy="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="7" stroke="#FFFFFF" opacity="0.3"></circle><path d="M9 2a7 7 0 0 1 7 7" stroke="#FFFFFF"></path></svg>Approving…</button></span></div><div style="display: contents"><span style="display: flex; flex-direction: column; gap: 2px; padding-right: 12px"><b>Secondary</b><span style="font-size: 13px; line-height: 18px; color: #5B554C">The other choice beside a primary. Dismiss, Cancel request.</span></span><span style="display: flex; align-items: center"><button type="button" class="b b-sec">Dismiss</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sec is-hover">Dismiss</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sec is-press">Dismiss</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sec is-focus">Dismiss</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sec is-off" disabled="">Dismiss</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sec is-busy" aria-busy="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="7" stroke="#1D1B18" opacity="0.3"></circle><path d="M9 2a7 7 0 0 1 7 7" stroke="#1D1B18"></path></svg>Dismissing…</button></span></div><div style="display: contents"><span style="display: flex; flex-direction: column; gap: 2px; padding-right: 12px"><b>Quiet</b><span style="font-size: 13px; line-height: 18px; color: #5B554C">Page navigation in headers only. Exit, History.</span></span><span style="display: flex; align-items: center"><button type="button" class="b b-qui">History</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-qui is-hover">History</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-qui is-press">History</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-qui is-focus">History</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-qui is-off" disabled="">History</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-qui is-busy" aria-busy="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="7" stroke="#1D1B18" opacity="0.3"></circle><path d="M9 2a7 7 0 0 1 7 7" stroke="#1D1B18"></path></svg>Opening…</button></span></div><div style="display: contents"><span style="display: flex; flex-direction: column; gap: 2px; padding-right: 12px"><b>Tutor</b><span style="font-size: 13px; line-height: 18px; color: #5B554C">Anything that asks the tutor. Always with its icon.</span></span><span style="display: flex; align-items: center"><button type="button" class="b b-tut"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"></path></svg>Ask tutor</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-tut is-hover"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"></path></svg>Ask tutor</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-tut is-press"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"></path></svg>Ask tutor</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-tut is-focus"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"></path></svg>Ask tutor</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-tut is-off" disabled=""><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"></path></svg>Ask tutor</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-tut is-busy" aria-busy="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="7" stroke="#1D1B18" opacity="0.3"></circle><path d="M9 2a7 7 0 0 1 7 7" stroke="#1D1B18"></path></svg>Asking…</button></span></div><div style="display: contents"><span style="display: flex; flex-direction: column; gap: 2px; padding-right: 12px"><b>Shared</b><span style="font-size: 13px; line-height: 18px; color: #5B554C">Entering group work. Join the group board.</span></span><span style="display: flex; align-items: center"><button type="button" class="b b-sha">Join group</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sha is-hover">Join group</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sha is-press">Join group</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sha is-focus">Join group</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sha is-off" disabled="">Join group</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-sha is-busy" aria-busy="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="7" stroke="#1D1B18" opacity="0.3"></circle><path d="M9 2a7 7 0 0 1 7 7" stroke="#1D1B18"></path></svg>Joining…</button></span></div><div style="display: contents"><span style="display: flex; flex-direction: column; gap: 2px; padding-right: 12px"><b>Text</b><span style="font-size: 13px; line-height: 18px; color: #5B554C">Low-stakes undo or “see more” inside a message.</span></span><span style="display: flex; align-items: center"><button type="button" class="b b-txt">Show it again</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-txt is-hover">Show it again</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-txt is-press">Show it again</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-txt is-focus">Show it again</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-txt is-off" disabled="">Show it again</button></span><span style="display: flex; align-items: center"><button type="button" class="b b-txt is-busy" aria-busy="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="7" stroke="#1D1B18" opacity="0.3"></circle><path d="M9 2a7 7 0 0 1 7 7" stroke="#1D1B18"></path></svg>Restoring…</button></span></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-top: 20px; border-top: 1px solid #E9DFC8">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">SIZES</span>
+<span style="display: flex; align-items: center; gap: 10px"><button type="button" class="b b-pri b-l">Start session</button><span style="font-size: 14px; color: #4A453E"><b>L · 52</b> one hero action per screen</span></span>
+<span style="display: flex; align-items: center; gap: 10px"><button type="button" class="b b-pri">Submit answer</button><span style="font-size: 14px; color: #4A453E"><b>M · 48</b> default in cards and panels</span></span>
+<span style="display: flex; align-items: center; gap: 10px"><button type="button" class="b b-pri b-s">Request control</button><span style="font-size: 14px; color: #4A453E"><b>S · 44</b> headers, toolbars, status bars</span></span>
+<span style="display: flex; align-items: center; gap: 10px"><button type="button" class="b b-qui b-s b-ico" aria-label="Close panel"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l10 10M14 4 4 14"></path></svg></button><span style="font-size: 14px; color: #4A453E"><b>Icon · 44×44</b> always with a label for screen readers</span></span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B554C">The Default column is live: hover, press and Tab through it. The other columns hold each state still so you can compare them.</p>
+</div>
+</section>
+<section aria-labelledby="k-chip" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="k-chip" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1">Chips, tabs, people, tools</h2><span style="font-size: 15px; color: #4A453E">Small pieces that carry status</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); flex: 1 1 520px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">STATUS CHIPS · 12 / 700, ALWAYS A WORD</span>
+<div style="display: grid; grid-template-columns: 170px 1fr; gap: 10px 14px; align-items: center; font-size: 14px; color: #4A453E">
+<span class="c" style="background: #F9D000">Waiting for you</span><span>A tutor suggestion needs your Approve or Dismiss</span>
+<span class="c" style="background: #FFF1A6">Waiting for tutor</span><span>You submitted; nothing is assessed yet</span>
+<span class="c" style="background: #ECFAB5">Approved</span><span>You approved it, and it’s on your board</span>
+<span class="c" style="background: #EFEAE0">Dismissed</span><span>Nothing changed; it stays in history</span>
+<span class="c" style="background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #C9A600">Out of date</span><span>The board moved on; get an updated suggestion</span>
+<span class="c" style="background: #D9F0FF">Only you</span><span>Personal surface</span>
+<span class="c" style="background: #FBE4E3; box-shadow: inset 0 0 0 1px #FF9D77">Shared</span><span>Group surface</span>
+<span class="c" style="background: #ECEEFE">Teacher approved</span><span>Released by your teacher</span>
+</div>
+</div><div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); flex: 1 1 520px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">SURFACE TABS · SELECTED, HOVER, DEFAULT</span>
+<div role="tablist" aria-label="Shared surfaces example" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" role="tab" aria-selected="true" class="tab">Whiteboard <span class="c" style="background: #FBE4E3">Amira has control</span></button>
+<button type="button" role="tab" aria-selected="false" class="tab is-hover">Python editor <span class="c" style="background: #EFEAE0">Free</span></button>
+<button type="button" role="tab" aria-selected="false" class="tab">Notes <span class="c" style="background: #EFEAE0">Free</span></button>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A453E">Each shared surface has its own control holder, so the holder sits in its own tab. Selected = ink frame, the same rule as a pressed tool.</p>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C; margin-top: 8px">PERSON TOKEN</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<span class="who"><span class="av" style="background: #FF9D77">A</span><span><b>Amira</b><br><span style="font-size: 13px; color: #4A453E"><span class="dot"></span>Active · editing whiteboard</span></span></span>
+<span class="who"><span class="av" style="background: #D9F0FF">Y</span><span><b>You</b><br><span style="font-size: 13px; color: #4A453E"><span class="dot"></span>Active · viewing</span></span></span>
+<span class="who"><span class="av" style="background: #EFEAE0">N</span><span><b>Noah</b><br><span style="font-size: 13px; color: #4A453E"><span class="dot dot-away"></span>Away · 4 min</span></span></span>
+</div>
+</div></div>
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">BOARD TOOLBAR · PRESSED = CURRENT TOOL, HOVER, DISABLED</span>
+<div role="toolbar" aria-label="Board tools example" style="align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 6px 16px rgba(29,27,24,0.08)">
+<button type="button" class="t" aria-pressed="true">Select</button><button type="button" class="t" aria-pressed="false">Note</button><button type="button" class="t is-hover" aria-pressed="false">Code</button><button type="button" class="t" aria-pressed="false">Shape</button><button type="button" class="t" aria-pressed="false">Pen</button>
+<span aria-hidden="true" style="width: 1px; height: 28px; background: #E9DFC8; margin: 0 4px"></span>
+<button type="button" class="t t-ask" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2" stroke-dasharray="3 3"><ellipse cx="9" cy="9" rx="7" ry="6"></ellipse></svg>Ask + circle</button>
+<button type="button" class="t t-ask" aria-pressed="false">Choose without drawing</button>
+<span aria-hidden="true" style="width: 1px; height: 28px; background: #E9DFC8; margin: 0 4px"></span>
+<button type="button" class="t" disabled="">Undo</button><button type="button" class="t">Redo</button>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A453E">Ask + circle keeps its yellow frame so help is always easy to find. “Choose without drawing” is the keyboard path to the same request (PT2).</p>
+</div>
+</section>
+<section aria-labelledby="k-in" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="k-in" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1">Fields and navigation</h2><span style="font-size: 15px; color: #4A453E">Inputs and the topic list</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); flex: 3 1 820px; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">DEFAULT</span>
+<label style="font-weight: 700">Your answer</label>
+<input class="f" placeholder="Explain each comparison">
+<span style="font-size: 13px; line-height: 18px; color: #5B554C">Drafts save as you type.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">FOCUS</span>
+<label style="font-weight: 700">Your answer</label>
+<input class="f is-focus" value="50, then 70">
+<span style="font-size: 13px; line-height: 18px; color: #5B554C">Ink border + blue ring.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">ERROR</span>
+<label style="font-weight: 700">Your answer</label>
+<input class="f is-err" value="" placeholder="Explain each comparison" aria-invalid="true">
+<span style="font-size: 13px; line-height: 18px; color: #8A1F17"><b>Write a few words first.</b> The tutor needs your reasoning.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">LOCKED</span>
+<label style="font-weight: 700">Code card</label>
+<input class="f" disabled="" value="def contains(node, target):">
+<span style="font-size: 13px; line-height: 18px; color: #5B554C">Read-only while Amira has control.</span>
+</div>
+</div><div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); flex: 1 1 560px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">TOPIC NAV ITEM · DEFAULT, HOVER, CURRENT</span>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
+<span class="nav "><b>01 · The tree rule</b><span class="nav-sub">Opened</span></span>
+<span class="nav is-hover"><b>02 · Find a value</b><span class="nav-sub">Not opened</span></span>
+<span class="nav nav-cur-v1"><b>Scratch board</b><span class="nav-sub">Current · V1 style</span></span>
+<span class="nav nav-cur-you"><b>Scratch board</b><span class="nav-sub">Current · your Scratch edit</span></span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A453E">You restyled the current item on Scratch (dark fill, dashed edge). It’s shown beside the V1 style: pick one and every screen follows.</p>
+</div></div>
+</section>
+<section aria-labelledby="k-msg" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="k-msg" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1">Messages</h2><span style="font-size: 15px; color: #4A453E">Feedback after something happens. Each has a word, an icon and a colour</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #ECFAB5; box-shadow: inset 0 0 0 1px #7FD09F; color: #1D1B18">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9"></circle><path d="M7 11.5l3 3 5-6"></path></svg><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b>Added to your board</b><span style="font-size: 15px; line-height: 22px">The tutor’s card is next to node 30.</span><button type="button" class="b b-txt" style="align-self: flex-start; min-height: 36px; padding: 0">Undo</button></span></div>
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8; color: #1D1B18">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9"></circle><path d="M11 10v5M11 7v.5"></path></svg><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b>Dismissed</b><span style="font-size: 15px; line-height: 22px">Your board is unchanged. The explanation stays here.</span></span></div>
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #FFF1A6; box-shadow: inset 0 0 0 1.5px #C9A600; color: #1D1B18">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M11 3l9 16H2z"></path><path d="M11 9v4M11 16v.5"></path></svg><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b>This suggestion is out of date</b><span style="font-size: 15px; line-height: 22px">Node 30 moved after it was made, so Approve is off. Nothing is overwritten.</span></span></div>
+<div role="alert" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #FBE4E3; box-shadow: inset 0 0 0 1px #E8A39C; color: #8A1F17">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#8A1F17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="11" cy="11" r="9"></circle><path d="M8 8l6 6M14 8l-6 6"></path></svg><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b>I can’t read that selection yet</b><span style="font-size: 15px; line-height: 22px">Your circle only caught pen marks. Circle a note, code card or shape.</span></span></div>
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #EFEAE0; box-shadow: inset 0 0 0 1px #D6CCB6; color: #1D1B18">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><rect x="3" y="5" width="16" height="12" rx="3"></rect><path d="M7 11h8"></path></svg><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b>The tutor is unavailable right now</b><span style="font-size: 15px; line-height: 22px">Your board and drafts are saved. Try again in about a minute.</span><button type="button" class="b b-sec b-s" style="align-self: flex-start; margin-top: 6px">Try again</button></span></div>
+<div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8; color: #1D1B18">
+<span class="av" style="background: #FF9D77; width: 28px; height: 28px; font-size: 13px; flex: none">A</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><b>Amira handed you control</b><span style="font-size: 15px; line-height: 22px">You can edit the whiteboard now. Others can watch and chat.</span></span></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":3120}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

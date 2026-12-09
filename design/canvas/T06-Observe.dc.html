@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Observe a live group</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html" aria-current="page">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">BST LAB · THU 10 DEC · 2:41 PM · OBSERVING</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">Group 3 · live</h1></div>
+
+</header>
+
+<div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; border-radius: 16px; background: #ECEEFE">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M1.5 11S5 4.5 11 4.5 20.5 11 20.5 11 17 17.5 11 17.5 1.5 11 1.5 11z"/><circle cx="11" cy="11" r="3"/></svg>
+<span style="flex: 1 1 360px"><b>Lena, Alex and Omar can see that you’re observing.</b> Your visit is logged. You see their board, code and chat; you don’t change anything unless you take control.</span>
+<a href="T01-Dashboard.dc.html" class="b b-qui b-s">Stop observing</a>
+</div>
+<div style="display: flex; gap: 20px; align-items: flex-start">
+<section aria-label="Groups in this session" style="flex: 0 0 230px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">3 GROUPS LIVE</span>
+<a href="T06-Observe.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; text-decoration: none"><b>Group 1</b><span style="font-size: 13px; color: #4A453E">Priya, Amira, Mei</span><span class="c" style="align-self: flex-start; background: #FFF1A6; box-shadow: inset 0 0 0 1.5px #C9A600">Quiet 3 min · hint sent</span></a>
+<a href="T06-Observe.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; text-decoration: none"><b>Group 2</b><span style="font-size: 13px; color: #4A453E">Sam, Noah, Jordan</span><span class="c" style="align-self: flex-start; background: #ECFAB5">Talking · 4 placed</span></a>
+<a href="T06-Observe.dc.html" aria-current="page" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: #1D1B18; color: #FFFFFF; text-decoration: none"><b>Group 3</b><span style="font-size: 13px; color: #E9DFC8">Lena, Alex, Omar</span><span class="c" style="align-self: flex-start; background: #ECEEFE; color: #1D1B18">You’re observing</span></a>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 18px; color: #5B554C">Groups are fixed for this session. Hints come from the Discussion Agent and never name a student.</p>
+</section>
+<section aria-label="Shared workspace" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div role="tablist" aria-label="Shared surfaces" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" role="tab" aria-selected="{{ onBoard }}" onClick="{{ toBoard }}" style="{{ tabBoard }}">Whiteboard <span class="c" style="background: #FBE4E3">{{ boardHolder }}</span></button>
+<button type="button" role="tab" aria-selected="{{ onCode }}" onClick="{{ toCode }}" style="{{ tabCode }}">Python editor <span class="c" style="background: #EFEAE0">{{ codeHolder }}</span></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8">
+<span style="flex: 1 1 300px; font-size: 15px">{{ controlText }}</span>
+<sc-if value="{{ canTake }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-sec b-s" onClick="{{ take }}">{{ takeLabel }}</button></sc-if>
+<sc-if value="{{ hasControl }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-pri b-s" onClick="{{ giveBack }}">{{ backLabel }}</button></sc-if>
+</div>
+<sc-if value="{{ onBoard }}" hint-placeholder-val="{{ true }}"><div style="position: relative; height: 470px; border-radius: 20px; border: 3px solid {{ frame }}; background-color: #FFFFFF; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 24px 24px; overflow: hidden">
+<span class="c" style="position: absolute; left: 14px; top: 12px; background: #FBE4E3">SHARED BOARD · {{ boardMode }}</span>
+<svg aria-hidden="true" width="100%" height="470" style="position: absolute; left: 0; top: 0"><g stroke="#1D1B18" stroke-width="2.5" fill="none"><path d="M330 120 L230 230"/><path d="M370 120 L470 230"/><path d="M490 300 L430 380" stroke-dasharray="6 5"/></g></svg>
+<div style="position: absolute; left: 24px; top: 52px; width: 210px; padding: 12px; border-radius: 14px; background: #ECEEFE; font-size: 14px; line-height: 20px"><b>Problem · from you</b><br>Build a BST from 50, 30, 70, 60. Explain each placement in chat.</div>
+<span style="position: absolute; left: 312px; top: 60px; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 4px solid #7FD09F; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px">50</span><span style="position: absolute; left: 200px; top: 220px; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 4px solid #009EF4; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px">30</span><span style="position: absolute; left: 450px; top: 220px; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 4px solid #7FD09F; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px">70</span>
+<span style="position: absolute; left: 392px; top: 368px; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; border: 3px dashed #FF9D77; background: #FFF6F1; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px">60</span>
+<span class="c" style="position: absolute; left: 476px; top: 396px; background: #FF9D77">Omar · moving</span>
+<span style="position: absolute; left: 560px; top: 60px; font-size: 13px; line-height: 20px; color: #4A453E">Outline colour = who placed it<br><span style="color: #1E6B3E; font-weight: 700">●</span> Lena &nbsp;<span style="color: #00639A; font-weight: 700">●</span> Alex &nbsp;<span style="color: #B4532A; font-weight: 700">●</span> Omar</span>
+</div></sc-if>
+<sc-if value="{{ onCode }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; border: 3px solid {{ frame }}">
+<pre style="margin: 0; padding: 16px 18px; min-height: 250px; background: #1D1B18; color: #F3EEE4; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 22px; white-space: pre">def insert(node, value):
+    if node is None:
+        return Node(value)
+    if value &lt; node.value:
+        node.left = insert(node.left, value)
+    else:
+        node.right = insert(node.right, value)
+    return node
+
+root = None
+for v in [50, 30, 70, 60]:
+    root = insert(root, v)
+print(in_order(root))</pre>
+<div style="padding: 12px 18px; background: #2E2A25; color: #F3EEE4; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 22px"><span style="color: #C9BFAE">Last run by Lena · 2:39 PM · finished</span><br>[30, 50, 60, 70]</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5B554C">Running code is a separate permission from editing. Whether a teacher can run code here is still to be decided.</p></sc-if>
+</section>
+<aside aria-label="Group chat and activity" style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px">
+<section aria-labelledby="h-chat" style="padding: 16px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 10px">
+<h2 id="h-chat" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1">Chat · read only</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px"><b>Lena</b> <span style="color: #5B554C">2:34</span><br>50 is the root, then 30 goes left.</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px"><b>Alex</b> <span style="color: #5B554C">2:36</span><br>70 right. 60 is bigger than 50 so right too?</p>
+<p style="margin: 0; padding: 8px 10px; border-radius: 12px; border: 2px dashed #C9A600; font-size: 14px; line-height: 20px"><b>Group hint · level 1</b> <span style="color: #5B554C">2:38</span><br>After going right at 50, what is the next node you compare 60 with?</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px"><b>Omar</b> <span style="color: #5B554C">2:40</span><br>70! So 60 goes left of 70.</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #5B554C">Whether teachers can post in group chat isn’t decided yet.</p>
+</section>
+<section aria-labelledby="h-act" style="padding: 16px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px">
+<h2 id="h-act" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1">Activity</h2>
+<span><b>Omar</b> is moving 60 · now</span>
+<span><b>Omar</b> took whiteboard control from Alex · 2:39</span>
+<span><b>Lena</b> ran the code · 2:39</span>
+<span><b>Hint sent</b> after the group asked · 2:38</span>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const surf = st.surf || 'board'; const mine = st.mine || {};
+const onBoard = surf === 'board'; const has = !!mine[surf];
+const tab = (on) => 'display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 2px solid ' + (on ? '#1D1B18' : '#E9DFC8') + '; background: ' + (on ? '#FFFFFF' : 'transparent') + '; font-size: 15px; font-weight: 700; cursor: pointer';
+const holder = { board: 'Omar', code: 'Lena' };
+return {
+onBoard, onCode: !onBoard, toBoard: () => this.setState({ surf: 'board' }), toCode: () => this.setState({ surf: 'code' }),
+tabBoard: tab(onBoard), tabCode: tab(!onBoard),
+boardHolder: mine.board ? 'You have control' : 'Omar has control', codeHolder: mine.code ? 'You have control' : 'Lena has control',
+controlText: has ? 'You have ' + (onBoard ? 'whiteboard' : 'Python editor') + ' control. ' + holder[surf] + ' sees “Prof. Chen took control” and can carry on once you hand it back.'
+ : holder[surf] + ' is editing the ' + (onBoard ? 'whiteboard' : 'Python editor') + '. You’re watching. As the teacher you can take control at any time; each surface has its own control.',
+canTake: !has, hasControl: has,
+takeLabel: 'Take ' + (onBoard ? 'whiteboard' : 'editor') + ' control', backLabel: 'Hand back to ' + holder[surf],
+take: () => this.setState({ mine: Object.assign({}, mine, { [surf]: true }) }),
+giveBack: () => this.setState({ mine: Object.assign({}, mine, { [surf]: false }) }),
+frame: has ? '#1D1B18' : '#FF9D77', boardMode: mine.board ? 'YOU’RE EDITING' : 'VIEW ONLY'
+};
+}
+}
+</script>
+</body>
+</html>

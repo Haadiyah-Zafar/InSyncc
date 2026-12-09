@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typography options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;600;700&amp;family=Antonio:wght@600;700&amp;family=Lexend:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 1800px; height: 1400px; box-sizing: border-box; padding: 56px 48px; background: #FFF8E8; color: #1D1B18; font-family: 'Atkinson Hyperlegible', sans-serif; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">REFINE · STEP 1 OF 2</span>
+<h1 style="margin: 0; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 64px; line-height: 1; text-transform: uppercase">Typography: three pairings, same content</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #4A453E; max-width: 1100px">Each column sets the same InSync screen pieces. Compare the big moments, the number shapes, long tutor text and the small meta lines. The Tweaks panel switches every display heading between uppercase and sentence case.</p>
+</header>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+<section style="display: flex; flex-direction: column; gap: 18px; padding: 28px; background: #FFFFFF; border-radius: 24px; font-family: 'Atkinson Hyperlegible', sans-serif">
+<div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 16px; border-bottom: 1px solid #E9DFC8"><b style="font-size: 20px">A · Current</b><span style="font-size: 15px; color: #5B554C">Barlow Condensed 800 + Atkinson Hyperlegible</span><span style="font-size: 15px; color: #5B554C">Sporty, tall, neutral. Body built for low-vision readers.</span></div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 72px; line-height: 0.9; text-transform: {{ tt }}">Good afternoon, Alex.</h2>
+<h3 style="margin: 0; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 44px; line-height: 0.95; text-transform: {{ tt }}">Every value has its place.</h3>
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="position: relative; width: 112px; height: 112px"><svg aria-hidden="true" width="112" height="112" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><polygon points="66,10 116,38 116,94 66,122 16,94 16,38" fill="#D9F0FF" stroke="#D9F0FF" stroke-width="16" stroke-linejoin="round"></polygon></svg><span style="position: absolute; left: 0; top: 0; width: 112px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-family: 'Barlow Condensed'; font-weight: 800; font-size: 44px; line-height: 40px">2/3</b><span style="font-size: 12px">topics opened</span></span></span>
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #FBE4E3; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-family: 'Barlow Condensed'; font-weight: 800; font-size: 44px; line-height: 40px">18</b><span style="font-size: 12px">min elapsed</span></span>
+<b style="font-family: 'Barlow Condensed'; font-weight: 700; font-size: 32px; text-transform: {{ tt }}">Group chat</b>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 28px">This board is yours. Work things out, then circle anything confusing to ask your tutor.</p>
+<p style="margin: 0; font-size: 16px; line-height: 24px; padding: 12px 14px; background: #FFF8E8; border-radius: 14px">Yes. 40 is smaller than 50, so you go left to 30. It’s larger than 30, so you take 30’s right branch. The same comparison happens at every node.</p>
+<span style="font-size: 14px; line-height: 20px; color: #5B554C">Prof. Chen · PDF · added today · 2:41 PM</span>
+<span style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 30px; letter-spacing: 0.04em">Il1 0O rn m</span><span style="font-size: 14px; color: #5B554C">Strong: every shape is distinct</span></span>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid #E9DFC8; font-size: 15px; line-height: 22px"><span><b>Good:</b> the boldest, most readable condensed display here. Body is the safest for accessibility.</span><span><b>Watch:</b> Barlow is common and a little cold. Atkinson’s wide letters take more room in panels.</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 18px; padding: 28px; background: #FFFFFF; border-radius: 24px; font-family: 'Figtree', sans-serif">
+<div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 16px; border-bottom: 1px solid #E9DFC8"><b style="font-size: 20px">B · Warm</b><span style="font-size: 15px; color: #5B554C">Bricolage Grotesque condensed 800 + Figtree</span><span style="font-size: 15px; color: #5B554C">Friendly quirks, rounder rhythm, more personality.</span></div>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 66px; line-height: 0.92; letter-spacing: -0.01em; text-transform: {{ tt }}">Good afternoon, Alex.</h2>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 42px; line-height: 0.95; text-transform: {{ tt }}">Every value has its place.</h3>
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="position: relative; width: 112px; height: 112px"><svg aria-hidden="true" width="112" height="112" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><polygon points="66,10 116,38 116,94 66,122 16,94 16,38" fill="#D9F0FF" stroke="#D9F0FF" stroke-width="16" stroke-linejoin="round"></polygon></svg><span style="position: absolute; left: 0; top: 0; width: 112px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 42px; line-height: 40px">2/3</b><span style="font-size: 12px">topics opened</span></span></span>
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #FBE4E3; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 42px; line-height: 40px">18</b><span style="font-size: 12px">min elapsed</span></span>
+<b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 30px; text-transform: {{ tt }}">Group chat</b>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 28px">This board is yours. Work things out, then circle anything confusing to ask your tutor.</p>
+<p style="margin: 0; font-size: 16px; line-height: 24px; padding: 12px 14px; background: #FFF8E8; border-radius: 14px">Yes. 40 is smaller than 50, so you go left to 30. It’s larger than 30, so you take 30’s right branch. The same comparison happens at every node.</p>
+<span style="font-size: 14px; line-height: 20px; color: #5B554C">Prof. Chen · PDF · added today · 2:41 PM</span>
+<span style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 30px; letter-spacing: 0.04em">Il1 0O rn m</span><span style="font-size: 14px; color: #5B554C">Fair: capital I and small l are close</span></span>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid #E9DFC8; font-size: 15px; line-height: 22px"><span><b>Good:</b> warmest and most “student”. Feels made for InSync rather than borrowed from sport or news.</span><span><b>Watch:</b> less tall than A, so headings wrap sooner. Figtree’s I / l need care in code-adjacent text.</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 18px; padding: 28px; background: #FFFFFF; border-radius: 24px; font-family: 'Lexend', sans-serif">
+<div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 16px; border-bottom: 1px solid #E9DFC8"><b style="font-size: 20px">C · Academic</b><span style="font-size: 15px; color: #5B554C">Antonio 700 + Lexend</span><span style="font-size: 15px; color: #5B554C">Calm, editorial, quietly serious. Body tuned for reading fluency.</span></div>
+<h2 style="margin: 0; font-family: 'Antonio'; font-weight: 700; font-size: 74px; line-height: 0.95; text-transform: {{ tt }}">Good afternoon, Alex.</h2>
+<h3 style="margin: 0; font-family: 'Antonio'; font-weight: 700; font-size: 46px; line-height: 1; text-transform: {{ tt }}">Every value has its place.</h3>
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="position: relative; width: 112px; height: 112px"><svg aria-hidden="true" width="112" height="112" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><polygon points="66,10 116,38 116,94 66,122 16,94 16,38" fill="#D9F0FF" stroke="#D9F0FF" stroke-width="16" stroke-linejoin="round"></polygon></svg><span style="position: absolute; left: 0; top: 0; width: 112px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-family: 'Antonio'; font-weight: 700; font-size: 46px; line-height: 42px">2/3</b><span style="font-size: 11px">topics opened</span></span></span>
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #FBE4E3; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-family: 'Antonio'; font-weight: 700; font-size: 46px; line-height: 42px">18</b><span style="font-size: 11px">min elapsed</span></span>
+<b style="font-family: 'Antonio'; font-weight: 700; font-size: 32px; text-transform: {{ tt }}">Group chat</b>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 28px">This board is yours. Work things out, then circle anything confusing to ask your tutor.</p>
+<p style="margin: 0; font-size: 15px; line-height: 24px; padding: 12px 14px; background: #FFF8E8; border-radius: 14px">Yes. 40 is smaller than 50, so you go left to 30. It’s larger than 30, so you take 30’s right branch. The same comparison happens at every node.</p>
+<span style="font-size: 13px; line-height: 20px; color: #5B554C">Prof. Chen · PDF · added today · 2:41 PM</span>
+<span style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 28px; letter-spacing: 0.04em">Il1 0O rn m</span><span style="font-size: 13px; color: #5B554C">Fair: I and l rely on height</span></span>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid #E9DFC8; font-size: 14px; line-height: 22px"><span><b>Good:</b> most academically credible. Lexend’s open spacing reads calmly in long tutor replies.</span><span><b>Watch:</b> least energetic; big numbers feel thinner. Lexend is wide, so panels hold fewer words per line.</span></div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"displayCase":{"editor":"enum","options":["uppercase","sentence case"],"default":"uppercase","section":"Compare"},"$preview":{"width":1800,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tt: (this.props.displayCase ?? 'uppercase') === 'uppercase' ? 'uppercase' : 'none' };
+}
+}
+</script>
+</body>
+</html>

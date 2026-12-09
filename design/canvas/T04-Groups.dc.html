@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group proposal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html" aria-current="page">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">BST LAB · THU 10 DEC · FROM THE TEACHER ASSISTANT</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">Group proposal</h1></div>
+
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 16px 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06)">
+<span><b>Balanced groups</b> · 3 groups of 3 · sizes differ by at most one</span>
+<span style="font-size: 14px; color: #5B554C">Score = correct answers out of all answers on Binary search trees, across every class. Each student, highest score first, goes to the open group with the lowest total.</span>
+<span style="flex: 1"></span>
+<sc-if value="{{ notPlaced }}" hint-placeholder-val="{{ true }}"><span class="c" style="background: #FFF1A6; box-shadow: inset 0 0 0 1.5px #C9A600">1 student to place</span></sc-if>
+<sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}"><span class="c" style="background: #ECFAB5">Approved</span></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<section aria-label="{{ g.name }}" style="padding: 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">{{ g.name }}</b><span style="font-size: 14px; color: #4A453E">{{ g.meta }}</span></div>
+<sc-for list="{{ g.members }}" as="m" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8"><span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #ECEEFE; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{ m.ini }}</span><b style="flex: 1">{{ m.name }}</b><span style="font-size: 14px; font-family: 'JetBrains Mono', monospace">{{ m.score }}</span></span></sc-for>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}"><span style="padding: 10px 12px; border-radius: 12px; border: 2px dashed #C9A600; color: #5B554C; font-size: 14px">Open place</span></sc-if>
+</section>
+</sc-for>
+</div>
+<sc-if value="{{ notPlaced }}" hint-placeholder-val="{{ true }}"><section aria-labelledby="h-place" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 2px dashed #C9A600">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #EFEAE0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">MT</span>
+<span style="flex: 1 1 320px"><b id="h-place">Mei Tan · no data yet</b><br><span style="font-size: 15px; color: #4A453E">Mei hasn’t answered anything on this topic, so she isn’t treated as weak. You choose her group.</span></span>
+<label for="mei" style="font-weight: 700">Place in</label>
+<select id="mei" class="f" style="width: 180px" onChange="{{ placeMei }}"><option value="">Choose a group</option><option value="1">Group 1 · 1 open</option><option value="2">Group 2 (full)</option><option value="3">Group 3 (full)</option></select>
+</section></sc-if>
+<sc-if value="{{ placeError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 14px; background: #FBE4E3; border: 1px solid #E8A39C; color: #8A1F17"><b>That group is full.</b> Groups 2 and 3 already have 3 students. Put Mei in Group 1, or edit the groups first.</p></sc-if>
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<sc-if value="{{ canApprove }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-pri" onClick="{{ approve }}">Approve groups</button></sc-if>
+<sc-if value="{{ notPlaced }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-pri" disabled>Approve groups</button></sc-if>
+<button type="button" class="b b-sec" onClick="{{ edit }}">Edit</button>
+<span style="font-size: 14px; color: #4A453E">Students get access only after you approve. You can still edit until the session starts; then groups are fixed.</span>
+</div></sc-if>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #ECEEFE"><b>Editing groups.</b><span style="flex: 1 1 300px; color: #3F3B57">Drag a student to another group, or start an empty group by hand. A student can only be in one group per session. Not drawn in detail yet.</span><button type="button" class="b b-sec b-s" onClick="{{ stopEdit }}">Done editing</button></div></sc-if>
+<sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #ECFAB5; border: 1px solid #7FD09F"><b>Groups approved.</b><span>Students see their group when the BST lab starts on Thursday.</span><button type="button" class="b b-txt" onClick="{{ reset }}">Prototype: reset</button></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const g1 = [['Priya Nair', 'PN', '0.87 · 26/30'], ['Amira Khan', 'AK', '0.50 · 10/20']];
+const g2 = [['Sam Okafor', 'SO', '0.76 · 22/29'], ['Noah Lee', 'NL', '0.54 · 13/24'], ['Jordan Price', 'JP', '0.46 · 11/24']];
+const g3 = [['Lena Fischer', 'LF', '0.71 · 20/28'], ['Alex Morgan', 'AM', '0.65 · 15/23'], ['Omar Haddad', 'OH', '0.37 · 7/19']];
+const placed = st.mei === '1';
+if (placed) g1.push(['Mei Tan', 'MT', 'no data']);
+const mk = (name, list, mean) => ({ name, members: list.map(m => ({ name: m[0], ini: m[1], score: m[2] })), open: list.length < 3, meta: list.length + ' students · mean ' + mean });
+const s = st.s || 'pending';
+return {
+groups: [mk('Group 1', g1, placed ? '0.69 (Mei not counted)' : '0.69'), mk('Group 2', g2, '0.59'), mk('Group 3', g3, '0.58')],
+notPlaced: !placed && s !== 'approved', canApprove: placed, placeError: st.mei === '2' || st.mei === '3',
+pending: s === 'pending', editing: s === 'editing', approved: s === 'approved',
+placeMei: (e) => this.setState({ mei: e.target.value }),
+approve: () => this.setState({ s: 'approved' }), edit: () => this.setState({ s: 'editing' }), stopEdit: () => this.setState({ s: 'pending' }), reset: () => this.setState({ s: 'pending', mei: '' })
+};
+}
+}
+</script>
+</body>
+</html>

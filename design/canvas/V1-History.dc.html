@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Session history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+/* Kit states: base look stays in each inline style; these add hover, pressed and focus. */
+.b{cursor:pointer;transition:background-color .12s}
+.b-pri:hover{background:#3A362F !important}.b-pri:active{background:#000000 !important;transform:scale(.98)}
+.b-sec:hover{background:#F4EEE2 !important}.b-sec:active{background:#E9DFC8 !important;transform:scale(.98)}
+.b-qui:hover{background:#FFFDF7 !important;border-color:#B8AC93 !important}.b-qui:active{background:#F4EEE2 !important;transform:scale(.98)}
+.b-tut:hover{background:#EBC400 !important}.b-tut:active{background:#DDB800 !important;transform:scale(.98)}
+.b-sha:hover{background:#F78B62 !important}.b-sha:active{background:#EE7A4F !important;transform:scale(.98)}
+.b-txt:hover{background:#F4EEE2 !important}
+.b:disabled{cursor:not-allowed;transform:none}
+.b:disabled:hover{background:#E9DFC8 !important}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1220px; display: flex; flex-direction: column; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #E9DFC8">
+<a href="V1-Lesson.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">Back to board</a>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 26px; text-transform: uppercase">Binary search trees</span>
+<span style="font-size: 14px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 2px 12px">Only you can see this history</span>
+<span style="flex: 1"></span>
+<a href="V1-Check.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">Check understanding</a>
+<a href="V1-History.dc.html" aria-current="true" class="b b-pri" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #1D1B18; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px">History</a>
+</header>
+<main style="flex: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 36px 28px 56px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">TODAY · STARTED 2:05 PM</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 66px; line-height: 0.92; text-transform: uppercase">What happened this session</h1>
+<p style="margin: 0; color: #4A453E; max-width: 680px">Every tutor suggestion keeps its outcome, so you can see what you approved, what you dismissed and what is still waiting.</p>
+</div>
+<section aria-label="Session summary" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 20px 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06)">
+<div style="position: relative; width: 120px; height: 120px"><svg aria-hidden="true" width="120" height="120" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><polygon points="66,10 116,38 116,94 66,122 16,94 16,38" fill="#D9F0FF" stroke="#D9F0FF" stroke-width="16" stroke-linejoin="round"></polygon></svg><span style="position: absolute; left: 0; top: 0; width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; line-height: 42px">2/3</b><span style="font-size: 13px; line-height: 16px">topics opened</span></span></div>
+<div style="position: relative; width: 120px; height: 120px"><svg aria-hidden="true" width="120" height="120" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><path d="M66 6 C 82 36, 96 50, 126 66 C 96 82, 82 96, 66 126 C 50 96, 36 82, 6 66 C 36 50, 50 36, 66 6 Z" fill="#FFF1A6" stroke="#FFF1A6" stroke-width="10" stroke-linejoin="round"></path></svg><span style="position: absolute; left: 0; top: 0; width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; line-height: 40px">1</b><span style="font-size: 13px; line-height: 16px">approved</span></span></div>
+<div style="position: relative; width: 120px; height: 120px"><svg aria-hidden="true" width="120" height="120" viewBox="0 0 132 132" style="position: absolute; left: 0; top: 0"><g fill="#ECFAB5"><circle cx="66" cy="66" r="52"></circle><circle cx="118" cy="66" r="14"></circle><circle cx="111" cy="92" r="14"></circle><circle cx="92" cy="111" r="14"></circle><circle cx="66" cy="118" r="14"></circle><circle cx="40" cy="111" r="14"></circle><circle cx="21" cy="92" r="14"></circle><circle cx="14" cy="66" r="14"></circle><circle cx="21" cy="40" r="14"></circle><circle cx="40" cy="21" r="14"></circle><circle cx="66" cy="14" r="14"></circle><circle cx="92" cy="21" r="14"></circle><circle cx="111" cy="40" r="14"></circle></g></svg><span style="position: absolute; left: 0; top: 0; width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; line-height: 40px">1</b><span style="font-size: 13px; line-height: 16px">answer waiting</span></span></div>
+<div style="width: 120px; height: 120px; border-radius: 50%; background: #FBE4E3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 40px; line-height: 40px">19</b><span style="font-size: 13px; line-height: 16px">minutes</span></div>
+<p style="flex: 1 1 220px; margin: 0; font-size: 15px; color: #4A453E">These count what you did, not how well you know it. Mastery comes from assessed answers and quizzes.</p>
+</section>
+<section aria-labelledby="h-time" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h2 id="h-time" style="margin: 0 12px 0 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 34px; text-transform: uppercase">Timeline</h2>
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="cursor: pointer; {{ f.style }}">{{ f.label }}</button></sc-for>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 18px; background: #FFFFFF; border-radius: 18px; border: 1px solid #E9DFC8">
+<span style="width: 72px; font-weight: 700; color: #5B554C">{{ r.time }}</span>
+<span style="color: #1D1B18; {{ r.kindStyle }}">{{ r.kind }}</span>
+<span style="flex: 1 1 280px; min-width: 0">{{ r.text }}</span>
+<sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ true }}"><span style="color: #1D1B18; {{ r.badgeStyle }}">{{ r.badge }}</span></sc-if>
+<a href="{{ r.href }}" style="font-size: 15px; font-weight: 700">{{ r.topic }}</a>
+</li>
+</sc-for>
+</ol>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 24px; text-align: center; border: 2px dashed #E9DFC8; border-radius: 18px; color: #4A453E">Nothing of this kind yet this session.</p></sc-if>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+renderVals() {
+const pick = (this.state && this.state.f) || 'All';
+const chip = 'font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; ';
+const kinds = { Session: '#FFF8E8', Tutor: '#F9D000', Board: '#D9F0FF', Check: '#ECFAB5' };
+const badges = { Approved: '#ECFAB5', Dismissed: '#EFEAE0', 'Waiting for tutor': '#F9D000', 'Out of date': '#FBE4E3' };
+const all = [
+['2:05 PM','Session','Session started on the scratch board','','Scratch board','V1-Scratch.dc.html'],
+['2:06 PM','Board','You added a note','','Scratch board','V1-Scratch.dc.html'],
+['2:08 PM','Session','Opened 01 · The tree rule','','01 · The tree rule','V1-Lesson.dc.html'],
+['2:12 PM','Tutor','Asked about node 30 and your note','','01 · The tree rule','V1-Tutor.dc.html'],
+['2:13 PM','Board','Tutor card “40 becomes 30’s right child” added next to node 30','Approved','01 · The tree rule','V1-Tutor.dc.html'],
+['2:15 PM','Board','Tutor suggestion to rewrite your note','Dismissed','01 · The tree rule','V1-Tutor.dc.html'],
+['2:17 PM','Board','A suggestion went out of date after you moved node 30','Out of date','01 · The tree rule','V1-Tutor.dc.html'],
+['2:18 PM','Check','Answered the tree-rule question','Waiting for tutor','01 · The tree rule','V1-Check.dc.html'],
+['2:21 PM','Session','Opened 02 · Find a value','','02 · Find a value','V1-Check.dc.html']
+];
+const map = { All: null, Tutor: ['Tutor'], 'Board changes': ['Board'], Checks: ['Check'] };
+const rows = all.filter(r => !map[pick] || map[pick].includes(r[1])).map(r => ({
+time: r[0], kind: r[1], text: r[2], badge: r[3], hasBadge: !!r[3], topic: r[4], href: r[5],
+kindStyle: chip + 'background: ' + kinds[r[1]],
+badgeStyle: chip + 'background: ' + (badges[r[3]] || '#FFF')
+}));
+const filters = ['All','Tutor','Board changes','Checks'].map(l => ({
+label: l, pressed: l === pick ? 'true' : 'false', pick: () => this.setState({ f: l }),
+style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; ' + (l === pick ? 'background: #1D1B18; color: #FFFFFF; border: 2px solid #1D1B18' : 'background: #FFFFFF; color: #1D1B18; border: 2px solid #E9DFC8')
+}));
+return { rows, filters, noRows: rows.length === 0 };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Component options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}
+.b-pri:hover{background:#3A362F}
+.b-pri:active{background:#000000;transform:translateY(1px)}
+.b-sec{border-color:#1D1B18}
+.b-sec:hover{background:#F4EEE2}
+.b-sec:active{background:#E9DFC8;transform:translateY(1px)}
+.b-tut{background:#F9D000}
+.b-tut:hover{background:#EBC400}
+.b-tut:active{background:#DDB800;transform:translateY(1px)}
+.b-sha{background:#FF9D77}
+.b-sha:hover{background:#F78B62}
+.b-sha:active{background:#EE7A4F;transform:translateY(1px)}
+.b-txt{padding:0 6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.feel-pill .b{border-radius:999px}
+.feel-press .b{border-color:#1D1B18;box-shadow:0 3px 0 #1D1B18;border-radius:12px}
+.feel-press .b:active{transform:translateY(3px);box-shadow:0 0 0 #1D1B18}
+.feel-press .b:disabled{border-color:#B8AC93;box-shadow:none}
+.c{display:inline-flex;align-items:center;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.av{width:32px;height:32px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#1D1B18;box-shadow:inset 0 0 0 1.5px #1D1B18}
+</style>
+</helmet>
+<div style="min-height: 2240px; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<main style="box-sizing: border-box; padding: 56px 48px 64px; display: flex; flex-direction: column; gap: 52px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">REFINE · COMPONENTS · 2 OF 2</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 80px; line-height: 0.9">Three components to choose</h1>
+<p style="margin: 0; max-width: 900px; font-size: 18px; line-height: 28px; color: #4A453E">These three carry most of InSync’s character and its two key rules: you approve every tutor change, and one person edits a shared surface at a time. Pick one option per row, or mix.</p>
+</header>
+<section aria-labelledby="o-sug" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="o-sug" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 44px; line-height: 1"><span style="color: #9A9285">01</span> Tutor suggestion card</h2><span style="font-size: 15px; color: #4A453E">The PT1 approval moment. Every option is clickable: Approve, Dismiss, then Undo.</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch"><div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 1 · V1 NOW</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Dashed note</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">Says the change in words, in a dashed frame that means “not on your board yet”.</span></div>
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); flex: 1; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #F9D000"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1">Tutor</b><span style="margin-left: auto; font-size: 13px; font-weight: 700">Waiting for you</span></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 330px; box-sizing: border-box">
+<p style="margin: 0; padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: #FFF8E8; font-size: 15px; line-height: 22px">40 is smaller than 50, so go left to 30. It’s larger than 30, so it goes on 30’s right.</p>
+<sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}"><section aria-label="Suggested board change" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; border: 2px dashed #C9A600">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em">SUGGESTED CHANGE · ADD 1 CARD</span><span class="c" style="background: #F9D000">{{ chip1 }}</span></span>
+<div style="padding: 10px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E9DFC8; font-size: 15px; line-height: 22px">40 vs 50 → smaller, go left.<br>40 vs 30 → larger, go right.<br><b>40 becomes 30’s right child.</b><br><span style="font-size: 13px; color: #5B554C">Placed next to node 30</span></div>
+<span style="font-size: 14px; color: #4A453E">Your board stays as it is unless you approve.</span>
+</section></sc-if>
+<sc-if value="{{ p1 }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri" onClick="{{ approve1 }}">Approve addition</button><button type="button" class="b b-sec" onClick="{{ dismiss1 }}">Dismiss</button></span></sc-if>
+<sc-if value="{{ a1 }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 14px; border-radius: 14px; background: #ECFAB5; box-shadow: inset 0 0 0 1px #7FD09F"><b>Added to your board.</b><button type="button" class="b b-txt" onClick="{{ reset1 }}" style="min-height: 36px">Undo</button></div></sc-if><sc-if value="{{ d1 }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8; color: #4A453E">Dismissed. Your board is unchanged.<button type="button" class="b b-txt" onClick="{{ reset1 }}" style="min-height: 36px">Show it again</button></div></sc-if>
+</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Works for any change, even ones that are hard to draw.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>You read three lines to picture what will move.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 2</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Now → if you approve</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">A small before-and-after picture of the part of the board that changes, plus one sentence.</span></div>
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); flex: 1; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #F9D000"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1">Tutor</b><span style="margin-left: auto; font-size: 13px; font-weight: 700">Waiting for you</span></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 330px; box-sizing: border-box">
+<p style="margin: 0; padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: #FFF8E8; font-size: 15px; line-height: 22px">40 is smaller than 50, so go left to 30. It’s larger than 30, so it goes on 30’s right.</p>
+<sc-if value="{{ p2 }}" hint-placeholder-val="{{ true }}"><section aria-label="Suggested board change" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; border: 2px dashed #C9A600">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em">SUGGESTED CHANGE · ADD 1 NODE</span><span class="c" style="background: #F9D000">{{ chip2 }}</span></span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px 8px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E9DFC8">
+<span style="display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: 700; color: #5B554C">NOW<svg role="img" aria-label="Before: 50 with children 30 and 70" width="190" height="140" viewBox="0 0 190 140">
+<path d="M95 30 L55 72 M95 30 L135 72" stroke="#1D1B18" stroke-width="2"/>
+
+<g><circle cx="95" cy="28" r="17" fill="#FFFFFF" stroke="#1D1B18" stroke-width="2" /><text x="95" y="33" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="14" fill="#1D1B18">50</text></g><g><circle cx="55" cy="72" r="17" fill="#FFFFFF" stroke="#1D1B18" stroke-width="2" /><text x="55" y="77" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="14" fill="#1D1B18">30</text></g><g><circle cx="135" cy="72" r="17" fill="#FFFFFF" stroke="#1D1B18" stroke-width="2" /><text x="135" y="77" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="14" fill="#1D1B18">70</text></g>
+
+</svg></span>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg>
+<span style="display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: 700; color: #5B554C">IF YOU APPROVE<svg role="img" aria-label="After: 40 added as the right child of 30" width="190" height="140" viewBox="0 0 190 140">
+<path d="M95 30 L55 72 M95 30 L135 72" stroke="#1D1B18" stroke-width="2"/>
+<path d="M55 72 L85 114" stroke="#C9A600" stroke-width="2.5" stroke-dasharray="5 4"/>
+<g><circle cx="95" cy="28" r="17" fill="#FFFFFF" stroke="#1D1B18" stroke-width="2" /><text x="95" y="33" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="14" fill="#1D1B18">50</text></g><g><circle cx="55" cy="72" r="17" fill="#FFFFFF" stroke="#1D1B18" stroke-width="2" /><text x="55" y="77" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="14" fill="#1D1B18">30</text></g><g><circle cx="135" cy="72" r="17" fill="#FFFFFF" stroke="#1D1B18" stroke-width="2" /><text x="135" y="77" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="14" fill="#1D1B18">70</text></g>
+<g><circle cx="88" cy="116" r="17" fill="#FFF1A6" stroke="#C9A600" stroke-width="2.5" stroke-dasharray="5 4"/><text x="88" y="121" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="14" fill="#1D1B18">40</text></g><text x="112" y="121" font-family="Figtree" font-weight="700" font-size="12" fill="#5B554C">new</text>
+</svg></span>
+</div>
+<span style="font-size: 14px; color: #4A453E"><b>40 becomes 30’s right child.</b> Nothing moves until you approve.</span>
+</section></sc-if>
+<sc-if value="{{ p2 }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri" onClick="{{ approve2 }}">Approve addition</button><button type="button" class="b b-sec" onClick="{{ dismiss2 }}">Dismiss</button></span></sc-if>
+<sc-if value="{{ a2 }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 14px; border-radius: 14px; background: #ECFAB5; box-shadow: inset 0 0 0 1px #7FD09F"><b>Added to your board.</b><button type="button" class="b b-txt" onClick="{{ reset2 }}" style="min-height: 36px">Undo</button></div></sc-if><sc-if value="{{ d2 }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8; color: #4A453E">Dismissed. Your board is unchanged.<button type="button" class="b b-txt" onClick="{{ reset2 }}" style="min-height: 36px">Show it again</button></div></sc-if>
+</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>You see the change before agreeing to it: the clearest consent.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>Needs a mini-render of the board; big changes need a fallback to words.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 3 · NEEDS A DECISION</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Pick which changes</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">One suggestion can hold several changes; you tick the ones you want.</span></div>
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); flex: 1; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #F9D000"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1">Tutor</b><span style="margin-left: auto; font-size: 13px; font-weight: 700">Waiting for you</span></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 330px; box-sizing: border-box">
+<p style="margin: 0; padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: #FFF8E8; font-size: 15px; line-height: 22px">40 is smaller than 50, so go left to 30. It’s larger than 30, so it goes on 30’s right.</p>
+<sc-if value="{{ p3 }}" hint-placeholder-val="{{ true }}"><section aria-label="Suggested board changes" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; border: 2px dashed #C9A600">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em">SUGGESTED CHANGES · 2</span><span class="c" style="background: #F9D000">{{ chip3 }}</span></span>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E9DFC8; cursor: pointer"><input type="checkbox" checked="{{ k1 }}" onChange="{{ tk1 }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1D1B18"><span style="font-size: 15px; line-height: 22px"><b>Add node 40</b><br><span style="font-size: 13px; color: #5B554C">As the right child of 30</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px #E9DFC8; cursor: pointer"><input type="checkbox" checked="{{ k2 }}" onChange="{{ tk2 }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1D1B18"><span style="font-size: 15px; line-height: 22px"><b>Add a note card</b><br><span style="font-size: 13px; color: #5B554C">“40 vs 30 → larger, go right.”</span></span></label>
+<span style="font-size: 14px; color: #4A453E">Untick anything you don’t want. Only ticked changes are made.</span>
+</section></sc-if>
+<sc-if value="{{ p3 }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-wrap: wrap; gap: 10px"><sc-if value="{{ canApprove3 }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-pri" onClick="{{ approve3 }}">{{ approveLabel3 }}</button></sc-if><sc-if value="{{ noApprove3 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-pri" disabled>Approve 0 changes</button></sc-if><button type="button" class="b b-sec" onClick="{{ dismiss3 }}">Dismiss</button></span></sc-if>
+<sc-if value="{{ a3 }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 14px; border-radius: 14px; background: #ECFAB5; box-shadow: inset 0 0 0 1px #7FD09F"><b>Added to your board.</b><button type="button" class="b b-txt" onClick="{{ reset3 }}" style="min-height: 36px">Undo</button></div></sc-if><sc-if value="{{ d3 }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8; color: #4A453E">Dismissed. Your board is unchanged.<button type="button" class="b b-txt" onClick="{{ reset3 }}" style="min-height: 36px">Show it again</button></div></sc-if>
+</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Approve part of a suggestion without dismissing the rest.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>Only possible if one approval may cover several changes. That is still open in PT1.</div>
+</div>
+</div></div>
+</section>
+<section aria-labelledby="o-ctl" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="o-ctl" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 44px; line-height: 1"><span style="color: #9A9285">02</span> Edit-control status</h2><span style="font-size: 15px; color: #4A453E">Shared whiteboard only; the Python editor has its own holder. Try Request, then the prototype hand-over.</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch"><div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 1 · V1 NOW</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Status bar</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">A full sentence above the board says who edits and what you can do.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1D1B18" stroke-width="2" style="flex: none"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span style="flex: 1 1 200px; font-size: 15px; line-height: 22px">{{ text1 }}</span>
+<sc-if value="{{ v1 }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-pri b-s" onClick="{{ req1 }}">Request control</button></sc-if>
+<sc-if value="{{ r1 }}" hint-placeholder-val="{{ false }}"><span class="c" style="background: #F9D000">Waiting for Amira</span><button type="button" class="b b-sec b-s" onClick="{{ back1 }}">Cancel</button></sc-if>
+<sc-if value="{{ y1 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-sec b-s" onClick="{{ back1 }}">Hand back</button></sc-if>
+</div>
+<div style="position: relative; height: 150px; border-radius: 18px; border: 3px solid #FF9D77; background-color: #FFFFFF; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 20px 20px"><span class="c" style="position: absolute; left: 12px; bottom: 10px; background: #FBE4E3">SHARED WHITEBOARD</span></div>
+<sc-if value="{{ r1 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-txt" onClick="{{ grant1 }}" style="min-height: 32px; font-size: 13px; color: #5B554C">Prototype: Amira hands over →</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Hardest to miss; reads well with a screen reader.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>Takes a full row above the board.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 2</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Corner chip</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">A small floating chip on the board itself shows the holder and one action.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 214px; border-radius: 18px; border: 3px solid #FF9D77; background-color: #FFFFFF; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 20px 20px"><div role="status" style="position: absolute; right: 10px; top: 10px; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(29,27,24,0.08), 0 6px 16px rgba(29,27,24,0.10)">
+<sc-if value="{{ y2 }}" hint-placeholder-val="{{ false }}"><span class="av" style="background: #D9F0FF">Y</span><b style="font-size: 14px">You’re editing</b><button type="button" class="b b-sec b-s" onClick="{{ back2 }}" style="border-radius: 999px">Hand back</button></sc-if>
+<sc-if value="{{ notYou2 }}" hint-placeholder-val="{{ true }}"><span class="av" style="background: #FF9D77">A</span><b style="font-size: 14px">Amira is editing</b></sc-if>
+<sc-if value="{{ v2 }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-pri b-s" onClick="{{ req2 }}" style="border-radius: 999px">Request</button></sc-if>
+<sc-if value="{{ r2 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-sec b-s" onClick="{{ back2 }}" style="border-radius: 999px">Requested · cancel</button></sc-if>
+</div><span class="c" style="position: absolute; left: 12px; bottom: 10px; background: #FBE4E3">SHARED WHITEBOARD</span></div>
+<sc-if value="{{ r2 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-txt" onClick="{{ grant2 }}" style="min-height: 32px; font-size: 13px; color: #5B554C">Prototype: Amira hands over →</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Saves space and sits where you’re looking.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>Covers part of the board; easier to overlook.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 3 · NEEDS A QUEUE RULE</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Baton and queue</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">Shows the holder, how long they’ve had it, and who is next in line.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div role="status" style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">WHITEBOARD CONTROL</span>
+<div style="display: flex; align-items: center; gap: 10px"><sc-if value="{{ y3 }}" hint-placeholder-val="{{ false }}"><span class="av" style="background: #D9F0FF">Y</span><span><b>You</b><br><span style="font-size: 13px; color: #4A453E">Editing · 0 min</span></span></sc-if><sc-if value="{{ notYou3 }}" hint-placeholder-val="{{ true }}"><span class="av" style="background: #FF9D77">A</span><span><b>Amira</b><br><span style="font-size: 13px; color: #4A453E">Editing · 4 min</span></span></sc-if><span style="flex: 1"></span><span style="font-size: 13px; color: #5B554C; text-align: right">Next<br><b style="color: #1D1B18">{{ next3 }}</b></span></div>
+<span style="display: flex; gap: 8px">
+<sc-if value="{{ v3 }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-pri b-s" onClick="{{ req3 }}">Join the queue</button></sc-if>
+<sc-if value="{{ r3 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-sec b-s" onClick="{{ back3 }}">Leave the queue</button></sc-if>
+<sc-if value="{{ y3 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-sec b-s" onClick="{{ back3 }}">Pass to Noah</button></sc-if>
+</span>
+</div>
+<div style="position: relative; height: 106px; border-radius: 18px; border: 3px solid #FF9D77; background-color: #FFFFFF; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 20px 20px"><span class="c" style="position: absolute; left: 12px; bottom: 10px; background: #FBE4E3">SHARED WHITEBOARD</span></div>
+<sc-if value="{{ r3 }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-txt" onClick="{{ grant3 }}" style="min-height: 32px; font-size: 13px; color: #5B554C">Prototype: Amira hands over →</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Fair turn-taking in groups of 4–6.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>Needs a queue rule. H1 (decided 9 Nov 2026) only says the holder passes control on, it’s released on disconnect, and the teacher can always take it.</div>
+</div>
+</div></div>
+</section>
+<section aria-labelledby="o-btn" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px"><h2 id="o-btn" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 44px; line-height: 1"><span style="color: #9A9285">03</span> Button feel</h2><span style="font-size: 15px; color: #4A453E">Same buttons, three treatments. Hover and press them.</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch"><div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 1 · V1 NOW</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Soft</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">Rounded 14 px, flat fills, a 1 px dip when pressed.</span></div>
+<div class="feel-soft" style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri">Approve addition</button><button type="button" class="b b-sec">Dismiss</button></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-tut"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"/></svg>Ask tutor</button><button type="button" class="b b-sha">Join group</button><button type="button" class="b b-pri" disabled>Submit</button></span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Calm; matches the soft-lift cards you chose.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>The least playful of the three.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 2</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Pill</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">Fully round ends; the same fills.</span></div>
+<div class="feel-pill" style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri">Approve addition</button><button type="button" class="b b-sec">Dismiss</button></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-tut"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"/></svg>Ask tutor</button><button type="button" class="b b-sha">Join group</button><button type="button" class="b b-pri" disabled>Submit</button></span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Friendly; buttons can’t be mistaken for cards.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>Uses more width; long labels look stretched.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">OPTION 3</span><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1">Pressable</b><span style="font-size: 15px; line-height: 22px; color: #4A453E">Ink outline and a hard 3 px shadow that sinks when pressed.</span></div>
+<div class="feel-press" style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri">Approve addition</button><button type="button" class="b b-sec">Dismiss</button></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-tut"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1B18" stroke-width="2"><path d="M3 4h12v8H8l-4 3v-3H3z" stroke-linejoin="round"/></svg>Ask tutor</button><button type="button" class="b b-sha">Join group</button><button type="button" class="b b-pri" disabled>Submit</button></span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px; line-height: 20px">
+<div style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5"><b>Good</b><br>Most tactile and student-like; very clear what is clickable.</div>
+<div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #E9DFC8"><b>Watch</b><br>A hard shadow beside soft-lift cards mixes two looks.</div>
+</div>
+</div></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":2240}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const v = {};
+for (const i of [1, 2, 3]) {
+const s = st['s' + i] || 'pending';
+v['p' + i] = s === 'pending'; v['a' + i] = s === 'approved'; v['d' + i] = s === 'dismissed';
+v['chip' + i] = 'Waiting for you';
+v['approve' + i] = () => this.setState({ ['s' + i]: 'approved' });
+v['dismiss' + i] = () => this.setState({ ['s' + i]: 'dismissed' });
+v['reset' + i] = () => this.setState({ ['s' + i]: 'pending' });
+const c = st['c' + i] || 'viewing';
+v['v' + i] = c === 'viewing'; v['r' + i] = c === 'requested'; v['y' + i] = c === 'you'; v['notYou' + i] = c !== 'you';
+v['req' + i] = () => this.setState({ ['c' + i]: 'requested' });
+v['back' + i] = () => this.setState({ ['c' + i]: 'viewing' });
+v['grant' + i] = () => this.setState({ ['c' + i]: 'you' });
+}
+v.text1 = st.c1 === 'you' ? 'You have whiteboard control. Others can watch and chat while you edit.' : (st.c1 === 'requested' ? 'Request sent. Amira keeps control until she hands it over.' : 'You’re viewing. Amira is editing the whiteboard.');
+v.next3 = st.c3 === 'requested' ? 'You' : (st.c3 === 'you' ? 'Noah' : 'Nobody');
+const k1 = st.k1 ?? true, k2 = st.k2 ?? true, n = (k1 ? 1 : 0) + (k2 ? 1 : 0);
+v.k1 = k1; v.k2 = k2;
+v.tk1 = () => this.setState({ k1: !k1 }); v.tk2 = () => this.setState({ k2: !k2 });
+v.canApprove3 = n > 0; v.noApprove3 = n === 0;
+v.approveLabel3 = n === 2 ? 'Approve both changes' : 'Approve 1 change';
+return v;
+}
+}
+</script>
+</body>
+</html>

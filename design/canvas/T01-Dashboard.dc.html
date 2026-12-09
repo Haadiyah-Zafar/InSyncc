@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1280px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html" aria-current="page">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">TUESDAY 8 DECEMBER · CS-200 · DATA STRUCTURES</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">Good afternoon, Prof. Chen</h1></div>
+
+</header>
+
+<div role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 20px; border-radius: 18px; background: #FFF1A6; border: 1.5px solid #C9A600">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 22 22" fill="none" stroke="#1D1B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M11 6v5l3 2"/></svg>
+<span style="flex: 1 1 400px"><b>Priya Nair is waiting mid-quiz.</b> Question 7 of 10 was generated during her attempt and needs your approval before she sees it.</span>
+<a href="T03-Questions.dc.html" class="b b-pri b-s">Review now</a>
+</div>
+<section aria-labelledby="h-wait" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="h-wait" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Waiting for you</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="T02-Review.dc.html" style="flex: 1 1 220px; display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); text-decoration: none">
+<span style="width: 76px; height: 76px; flex: none; border-radius: 50%; background: #ECEEFE; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 36px">4</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 18px">Recommendations</b><span style="font-size: 14px; line-height: 20px; color: #4A453E">1 has waited over a day</span></span></a>
+<a href="T03-Questions.dc.html" style="flex: 1 1 220px; display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); text-decoration: none">
+<span style="width: 76px; height: 76px; flex: none; border-radius: 50%; background: #FFF1A6; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 36px">3</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 18px">Quiz questions</b><span style="font-size: 14px; line-height: 20px; color: #4A453E">1 needed now · 2 for Thursday’s quiz</span></span></a>
+<a href="T04-Groups.dc.html" style="flex: 1 1 220px; display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); text-decoration: none">
+<span style="width: 76px; height: 76px; flex: none; border-radius: 50%; background: #FBE4E3; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 36px">1</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 18px">Group proposal</b><span style="font-size: 14px; line-height: 20px; color: #4A453E">BST lab · Thu 10 Dec · 1 student to place</span></span></a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B554C">Nothing here reaches students until you approve it. Items waiting more than a day also send you a reminder.</p>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-labelledby="h-topic" style="flex: 2 1 620px; padding: 22px 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px"><h2 id="h-topic" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Binary search trees</h2><span style="font-size: 14px; color: #4A453E">Current topic · 9 enrolled students · students per concept state</span></div>
+<table><thead><tr><th>CONCEPT</th><th>SPREAD</th><th><span class="c" style="background: #ECFAB5">Strong</span></th><th><span class="c" style="background: #FFF1A6">Developing</span></th><th><span class="c" style="background: #FBE4E3">Weak</span></th><th><span class="c" style="background: #EFEAE0">Unassessed</span></th></tr></thead><tbody>
+<tr><td style="font-weight: 700">Insert position</td><td><span aria-hidden="true" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; min-width: 220px"><span style="flex: 4; background: #7FD09F"></span><span style="flex: 1; background: #F9D000"></span><span style="flex: 3; background: #FF9D77"></span><span style="flex: 1; background: #E9DFC8"></span></span></td><td>4</td><td>1</td><td>3</td><td>1</td></tr>
+<tr><td style="font-weight: 700">Search path</td><td><span aria-hidden="true" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; min-width: 220px"><span style="flex: 1; background: #7FD09F"></span><span style="flex: 4; background: #F9D000"></span><span style="flex: 3; background: #FF9D77"></span><span style="flex: 1; background: #E9DFC8"></span></span></td><td>1</td><td>4</td><td>3</td><td>1</td></tr>
+<tr><td style="font-weight: 700">In-order traversal</td><td><span aria-hidden="true" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; min-width: 220px"><span style="flex: 4; background: #7FD09F"></span><span style="flex: 1; background: #F9D000"></span><span style="flex: 1; background: #FF9D77"></span><span style="flex: 3; background: #E9DFC8"></span></span></td><td>4</td><td>1</td><td>1</td><td>3</td></tr>
+</tbody></table>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #5B554C">Strong is 0.70 or above, weak 0.50 or below, from each student’s correct answers on that concept. Fewer than two answers is marked low evidence. Unassessed means no answers yet, not a weak result.</p>
+<a href="T07-Insights.dc.html" style="align-self: flex-start; font-weight: 700">See every student and concept →</a>
+</section>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<section aria-labelledby="h-live" style="padding: 22px 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 10px">
+<h2 id="h-live" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Live now</h2>
+<p style="margin: 0; padding: 14px; border: 2px dashed #E9DFC8; border-radius: 14px; color: #4A453E">No session is running. Next: <b>BST lab, Thu 10 Dec</b>. Its groups are waiting for your approval.</p>
+<span style="display: flex; flex-wrap: wrap; gap: 10px"><a href="T11-Session.dc.html" class="b b-pri b-s">Set up the session</a><a href="T04-Groups.dc.html" class="b b-sec b-s">Review groups</a></span>
+</section>
+<section aria-labelledby="h-flag" style="padding: 22px 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 10px">
+<h2 id="h-flag" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">Material gaps</h2>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #4A453E">Students asked the tutor about <b>AVL rotations</b> twice, and your materials for this topic don’t cover it. Nobody was marked off-topic.</p>
+<a href="T08-Materials.dc.html" class="b b-qui b-s" style="align-self: flex-start">Open materials</a>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

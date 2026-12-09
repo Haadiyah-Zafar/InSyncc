@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz question review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,textarea,input,select{font-family:inherit}
+a{color:#1D1B18}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:0 20px;border:2px solid transparent;border-radius:14px;font-size:16px;font-weight:700;line-height:1;color:#1D1B18;background:transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+.b-pri{background:#1D1B18;color:#FFFFFF}.b-pri:hover{background:#3A362F}.b-pri:active{background:#000000;transform:scale(.98)}
+.b-sec{border-color:#1D1B18}.b-sec:hover{background:#F4EEE2}.b-sec:active{background:#E9DFC8;transform:scale(.98)}
+.b-qui{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E9DFC8}.b-qui:hover{background:#FFFDF7;box-shadow:inset 0 0 0 1px #B8AC93}
+.b-txt{min-height:36px;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.b-txt:hover{background:#F4EEE2}
+.b:disabled{background:#E9DFC8;color:#7A7266;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+.c{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:20px;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.f{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border:1px solid #B8AC93;border-radius:12px;background:#FFFFFF;font-size:16px;color:#1D1B18}
+.f:focus{border-color:#1D1B18;outline:3px solid #009EF4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;color:#F3EEE4;text-decoration:none;font-weight:700}
+.nv:hover{background:#4D4868;color:#FFFFFF}
+.nv[aria-current="page"]{background:#ECEEFE;color:#1D1B18}
+.row:hover{background:#FFFDF7}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;letter-spacing:0.06em;color:#5B554C;font-weight:700;padding:10px 12px;border-bottom:1px solid #E9DFC8}
+td{padding:12px;border-bottom:1px solid #F0E9DA;vertical-align:middle}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 1600px; display: flex; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<nav aria-label="Teacher" style="flex: 0 0 248px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; background: #3F3B57; color: #F3EEE4">
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; padding: 6px 14px 18px">InSync</span>
+<label for="cls" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #C9C3DE; padding: 0 14px">CLASS</label>
+<select id="cls" style="margin: 0 0 14px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #ECEEFE; font-weight: 700; font-size: 15px"><option>CS-200 · Data Structures</option><option>CS-150 · Programming Fundamentals</option></select>
+<a class="nv" href="T01-Dashboard.dc.html">Dashboard</a>
+<a class="nv" href="T02-Review.dc.html">Recommendations<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">4</span></a>
+<a class="nv" href="T03-Questions.dc.html" aria-current="page">Quiz questions<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">3</span></a>
+<a class="nv" href="T04-Groups.dc.html">Group proposals<span style="margin-left: auto; min-width: 24px; text-align: center; font-size: 12px; background: #F9D000; color: #1D1B18; border-radius: 999px; padding: 0 8px">1</span></a>
+<a class="nv" href="T05-Class.dc.html">Class · students</a>
+<a class="nv" href="T11-Session.dc.html">Sessions</a>
+<a class="nv" href="T06-Observe.dc.html">Live groups</a>
+<a class="nv" href="T07-Insights.dc.html">Insights</a>
+<a class="nv" href="T08-Materials.dc.html">Materials</a>
+<a class="nv" href="T09-Quizzes.dc.html">Quizzes</a>
+<span style="flex: 1"></span>
+<span style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #5A5476"><span style="width: 36px; height: 36px; border-radius: 50%; background: #ECEEFE; color: #1D1B18; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">LC</span><span style="line-height: 20px"><b>Prof. L. Chen</b><br><a href="T-SignIn.dc.html" style="color: #C9C3DE; font-size: 14px">Sign out</a></span></span>
+</nav>
+<main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">REVIEW · CS-200 · AI-DRAFTED QUESTIONS</span><h1 style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 52px; line-height: 0.95">Quiz questions</h1></div>
+
+</header>
+
+<article aria-label="Generated during Priya Nair’s attempt" style="padding: 22px 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px"><span class="c" style="background: #F9D000">Needed now</span><b>Generated during Priya Nair’s attempt</b><span style="font-size: 14px; color: #5B554C">BST search quiz · question 7 of 10 · Hard · concept: Search path · v1</span></div>
+<p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #FFF1A6; border: 1.5px solid #C9A600; font-size: 15px">Priya is waiting. No approved Hard question was left for this concept, and no nearby level had one either. Her answers so far are saved.</p>
+<p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 600">You search for 65 in a BST whose root is 50, with 70 as its right child. Which node do you visit third?</p>
+<ol type="A" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">A. 50</li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">B. 70</li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid #2E9E5B; background: #F3FBE4">C. 70’s left child<span class="c" style="margin-left: auto; background: #ECFAB5">Correct answer · hidden from students</span></li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">D. 70’s right child</li></ol>
+<sc-if value="{{ q1Pending }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri" onClick="{{ q1Approve }}">Approve</button><button type="button" class="b b-sec" onClick="{{ q1Edit }}">Edit</button><button type="button" class="b b-txt" onClick="{{ q1Reject }}">Reject</button></div></sc-if>
+<sc-if value="{{ q1Editing }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FFF8E8"><label for="q1-ed" style="font-weight: 700">Question text</label><textarea id="q1-ed" rows="2" class="f" style="padding: 10px 14px; min-height: 0">You search for 65 in a BST whose root is 50, with 70 as its right child. Which node do you visit third?</textarea><span style="font-size: 13px; color: #5B554C">Saving makes version 2. Students only ever see an approved version.</span><span style="display: flex; gap: 10px"><button type="button" class="b b-pri b-s" onClick="{{ q1Approve }}">Save as v2 and approve</button><button type="button" class="b b-sec b-s" onClick="{{ q1Reset }}">Cancel</button></span></div></sc-if>
+<sc-if value="{{ q1Approved }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5; border: 1px solid #7FD09F"><b>Approved.</b> {{ q1ApprovedText }}</div></sc-if>
+<sc-if value="{{ q1Rejected }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; color: #4A453E"><b style="color: #1D1B18">Rejected and discarded.</b> {{ q1RejectedText }}</div></sc-if>
+</article>
+<section aria-labelledby="h-thu" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px"><h2 id="h-thu" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1">For Thursday’s quiz</h2><span style="font-size: 14px; color: #4A453E">BST lab quiz · 10 questions set by you · 8 approved, 2 to review</span></div>
+<article aria-label="Question 9" style="padding: 22px 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px"><span class="c" style="background: #EFEAE0">Draft</span><b>Question 9</b><span style="font-size: 14px; color: #5B554C">Medium · concept: Insert position · v1</span></div>
+
+<p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 600">You insert 45 into a BST with root 50 and left child 30. Where does 45 go?</p>
+<ol type="A" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">A. Left child of 30</li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid #2E9E5B; background: #F3FBE4">B. Right child of 30<span class="c" style="margin-left: auto; background: #ECFAB5">Correct answer · hidden from students</span></li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">C. Right child of 50</li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">D. It replaces 30</li></ol>
+<sc-if value="{{ q2Pending }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri" onClick="{{ q2Approve }}">Approve</button><button type="button" class="b b-sec" onClick="{{ q2Edit }}">Edit</button><button type="button" class="b b-txt" onClick="{{ q2Reject }}">Reject</button></div></sc-if>
+<sc-if value="{{ q2Editing }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FFF8E8"><label for="q2-ed" style="font-weight: 700">Question text</label><textarea id="q2-ed" rows="2" class="f" style="padding: 10px 14px; min-height: 0">You insert 45 into a BST with root 50 and left child 30. Where does 45 go?</textarea><span style="font-size: 13px; color: #5B554C">Saving makes version 2. Students only ever see an approved version.</span><span style="display: flex; gap: 10px"><button type="button" class="b b-pri b-s" onClick="{{ q2Approve }}">Save as v2 and approve</button><button type="button" class="b b-sec b-s" onClick="{{ q2Reset }}">Cancel</button></span></div></sc-if>
+<sc-if value="{{ q2Approved }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5; border: 1px solid #7FD09F"><b>Approved.</b> {{ q2ApprovedText }}</div></sc-if>
+<sc-if value="{{ q2Rejected }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; color: #4A453E"><b style="color: #1D1B18">Rejected and discarded.</b> {{ q2RejectedText }}</div></sc-if>
+</article>
+<article aria-label="Question 10" style="padding: 22px 24px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 8px 24px rgba(29,27,24,0.06); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px"><span class="c" style="background: #EFEAE0">Draft</span><b>Question 10</b><span style="font-size: 14px; color: #5B554C">Easy · concept: In-order traversal · v1</span></div>
+
+<p style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 600">In what order does an in-order traversal visit the values in a BST?</p>
+<ol type="A" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid #2E9E5B; background: #F3FBE4">A. Smallest to largest<span class="c" style="margin-left: auto; background: #ECFAB5">Correct answer · hidden from students</span></li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">B. Largest to smallest</li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">C. Level by level from the root</li><li style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E9DFC8">D. The order they were inserted</li></ol>
+<sc-if value="{{ q3Pending }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-pri" onClick="{{ q3Approve }}">Approve</button><button type="button" class="b b-sec" onClick="{{ q3Edit }}">Edit</button><button type="button" class="b b-txt" onClick="{{ q3Reject }}">Reject</button></div></sc-if>
+<sc-if value="{{ q3Editing }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FFF8E8"><label for="q3-ed" style="font-weight: 700">Question text</label><textarea id="q3-ed" rows="2" class="f" style="padding: 10px 14px; min-height: 0">In what order does an in-order traversal visit the values in a BST?</textarea><span style="font-size: 13px; color: #5B554C">Saving makes version 2. Students only ever see an approved version.</span><span style="display: flex; gap: 10px"><button type="button" class="b b-pri b-s" onClick="{{ q3Approve }}">Save as v2 and approve</button><button type="button" class="b b-sec b-s" onClick="{{ q3Reset }}">Cancel</button></span></div></sc-if>
+<sc-if value="{{ q3Approved }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 14px; background: #ECFAB5; border: 1px solid #7FD09F"><b>Approved.</b> {{ q3ApprovedText }}</div></sc-if>
+<sc-if value="{{ q3Rejected }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; color: #4A453E"><b style="color: #1D1B18">Rejected and discarded.</b> {{ q3RejectedText }}</div></sc-if>
+</article>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const v = {};
+for (const k of ['q1', 'q2', 'q3']) { const s = st[k] || 'pending';
+v[k + 'Pending'] = s === 'pending'; v[k + 'Editing'] = s === 'editing'; v[k + 'Approved'] = s === 'approved'; v[k + 'Rejected'] = s === 'rejected';
+v[k + 'Approve'] = () => this.setState({ [k]: 'approved' }); v[k + 'Edit'] = () => this.setState({ [k]: 'editing' });
+v[k + 'Reject'] = () => this.setState({ [k]: 'rejected' }); v[k + 'Reset'] = () => this.setState({ [k]: 'pending' }); }
+v.q1ApprovedText = 'Priya sees question 7 now and her quiz carries on.';
+v.q1RejectedText = 'Priya’s quiz carries on with the nearest approved question. If there is none, she keeps waiting for another question.';
+v.q2ApprovedText = 'It joins Thursday’s quiz.';
+v.q2RejectedText = 'Thursday’s quiz needs one more approved question.';
+v.q3ApprovedText = 'It joins Thursday’s quiz.';
+v.q3RejectedText = 'Thursday’s quiz needs one more approved question.';
+return v;
+}
+}
+</script>
+</body>
+</html>

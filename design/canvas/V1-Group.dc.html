@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+/* Kit states: base look stays in each inline style; these add hover, pressed and focus. */
+.b{cursor:pointer;transition:background-color .12s}
+.b-pri:hover{background:#3A362F !important}.b-pri:active{background:#000000 !important;transform:scale(.98)}
+.b-sec:hover{background:#F4EEE2 !important}.b-sec:active{background:#E9DFC8 !important;transform:scale(.98)}
+.b-qui:hover{background:#FFFDF7 !important;border-color:#B8AC93 !important}.b-qui:active{background:#F4EEE2 !important;transform:scale(.98)}
+.b-tut:hover{background:#EBC400 !important}.b-tut:active{background:#DDB800 !important;transform:scale(.98)}
+.b-sha:hover{background:#F78B62 !important}.b-sha:active{background:#EE7A4F !important;transform:scale(.98)}
+.b-txt:hover{background:#F4EEE2 !important}
+.b:disabled{cursor:not-allowed;transform:none}
+.b:disabled:hover{background:#E9DFC8 !important}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 960px; display: flex; flex-direction: column; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 24px; background: #FFFFFF; border-bottom: 3px solid #FF9D77">
+<a href="V1-Home.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px">Leave activity</a>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 26px; text-transform: uppercase">Build a binary search tree</span>
+<span style="font-size: 14px; font-weight: 700; background: #FBE4E3; border: 1px solid #FF9D77; border-radius: 999px; padding: 1px 12px">Shared · everyone in Group Maple sees changes</span>
+<span style="flex: 1"></span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FBE4E3; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 28px">18</span><span style="font-size: 14px; line-height: 18px">min<br>elapsed</span></span>
+<a href="V1-Lesson.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid #009EF4; text-decoration: none; font-weight: 700">My personal board</a>
+</header>
+<div style="flex: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px">
+<aside aria-label="People and activity" style="flex: 1 1 240px; max-width: 280px; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="h-people" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #FFFFFF; border-radius: 20px">
+<h2 id="h-people" style="margin: 0; font-size: 13px; letter-spacing: 0.08em; color: #5B554C">GROUP MAPLE · 4 HERE</h2>
+<span style="display: flex; align-items: center; gap: 10px"><span style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: #009EF4; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">AM<span style="position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 50%; background: #2E9E5B; border: 2px solid #FFFFFF"></span></span><span style="display: flex; flex-direction: column; line-height: 20px"><b>Alex Morgan (you)</b><span style="font-size: 14px; color: #4A453E">Active · viewing</span></span></span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: #FF9D77; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">AK<span style="position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 50%; background: #2E9E5B; border: 2px solid #FFFFFF"></span></span><span style="display: flex; flex-direction: column; line-height: 20px"><b>Amira Khan</b><span style="font-size: 14px; color: #4A453E">Active · editing whiteboard</span></span></span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: #7FD09F; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">NL<span style="position: absolute; right: -2px; bottom: -2px; width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; border: 2px solid #7A7266"></span></span><span style="display: flex; flex-direction: column; line-height: 20px"><b>Noah Lee</b><span style="font-size: 14px; color: #4A453E">Away · 4 min</span></span></span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #ECEEFE; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">PC</span><span style="display: flex; flex-direction: column; line-height: 20px"><b>Prof. Chen</b><span style="font-size: 14px; color: #4A453E">Teacher · viewing only</span></span></span>
+</section>
+<section aria-labelledby="h-feed" style="display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #FFFFFF; border-radius: 20px">
+<h2 id="h-feed" style="margin: 0; font-size: 13px; letter-spacing: 0.08em; color: #5B554C">LIVE ACTIVITY</h2>
+<ol aria-live="polite" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 20px">
+<li><b>Amira</b> is moving 60 <span style="color: #5B554C">· now</span></li>
+<li><b>Amira</b> took whiteboard control from Noah <span style="color: #5B554C">· 2:39</span></li>
+<li><b>Noah</b> placed 70 to the right of 50 <span style="color: #5B554C">· 2:36</span></li>
+<li><b>You</b> placed 30 to the left of 50 <span style="color: #5B554C">· 2:34</span></li>
+<li><b>Noah</b> placed the root, 50 <span style="color: #5B554C">· 2:30</span></li>
+</ol>
+</section>
+</aside>
+<section aria-label="Shared workspace" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div role="tablist" aria-label="Shared surfaces" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" role="tab" aria-selected="true" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 2px solid #1D1B18; background: #FFFFFF; font-size: 15px; font-weight: 700">Whiteboard <span style="font-size: 12px; background: #FBE4E3; border-radius: 999px; padding: 0 8px">{{ boardHolder }}</span></button>
+<button type="button" role="tab" aria-selected="false" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 2px solid #E9DFC8; background: transparent; font-size: 15px; font-weight: 700">Python editor <span style="font-size: 12px; background: #EFEAE0; border-radius: 999px; padding: 0 8px">Free · nobody editing</span></button>
+</div>
+<div style="position: relative">
+<div role="status" aria-label="Whiteboard control" style="position: absolute; right: 14px; top: 14px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(29,27,24,0.08), 0 6px 16px rgba(29,27,24,0.12)">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{ controlText }}</span>
+<span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; box-shadow: inset 0 0 0 1.5px #1D1B18; background: {{ holderColor }}">{{ holderInitials }}</span>
+<b aria-hidden="true" style="font-size: 14px; padding-right: 4px">{{ holderLabel }}</b>
+<sc-if value="{{ isViewing }}" hint-placeholder-val="{{ true }}"><button type="button" class="b b-pri" onClick="{{ request }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 700; border: 0; background: #1D1B18; color: #FFFFFF">Request control</button></sc-if>
+<sc-if value="{{ isRequested }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-sec" onClick="{{ cancel }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 700; border: 2px solid #1D1B18; background: transparent">Requested · cancel</button></sc-if>
+<sc-if value="{{ isYou }}" hint-placeholder-val="{{ false }}"><button type="button" class="b b-sec" onClick="{{ cancel }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 700; border: 2px solid #1D1B18; background: transparent">Hand back</button></sc-if>
+</div>
+<div style="position: relative; height: 560px; overflow: auto; border-radius: 20px; border: 3px solid #FF9D77; background-color: #FFFFFF; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 24px 24px">
+<div style="position: relative; width: 700px; height: 540px">
+<span style="position: absolute; left: 16px; top: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; background: #FBE4E3; border-radius: 999px; padding: 2px 10px">SHARED BOARD</span>
+<svg aria-hidden="true" width="700" height="540" viewBox="0 0 700 540" style="position: absolute; left: 0; top: 0"><g stroke="#1D1B18" stroke-width="2.5" fill="none"><path d="M465 145 L355 275"/><path d="M465 145 L575 275"/></g><path d="M575 275 L520 395" stroke="#FF9D77" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/></svg>
+<div style="position: absolute; left: 24px; top: 52px; width: 230px; box-sizing: border-box; padding: 14px; background: #FFFFFF; border: 1px solid #E9DFC8; border-radius: 16px; box-shadow: 0 6px 16px rgba(29,27,24,0.08)"><span style="display: inline-block; font-size: 12px; font-weight: 700; background: #ECEEFE; border-radius: 999px; padding: 0 8px; margin-bottom: 6px">Challenge · Prof. Chen</span><p style="margin: 0; font-size: 15px">Build a BST from <b>50, 30, 70, 60</b>. Explain each placement in chat.</p></div>
+<span style="position: absolute; left: 420px; top: 100px; width: 90px; height: 90px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 4px solid #7FD09F; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">50</span><span style="position: absolute; left: 512px; top: 92px; font-size: 12px; font-weight: 700; background: #7FD09F; border-radius: 6px; padding: 0 6px">Noah</span>
+<span style="position: absolute; left: 310px; top: 230px; width: 90px; height: 90px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 4px solid #009EF4; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">30</span><span style="position: absolute; left: 262px; top: 222px; font-size: 12px; font-weight: 700; background: #009EF4; border-radius: 6px; padding: 0 6px">You</span>
+<span style="position: absolute; left: 530px; top: 230px; width: 90px; height: 90px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 4px solid #7FD09F; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">70</span><span style="position: absolute; left: 622px; top: 222px; font-size: 12px; font-weight: 700; background: #7FD09F; border-radius: 6px; padding: 0 6px">Noah</span>
+<span style="position: absolute; left: 470px; top: 380px; width: 90px; height: 90px; box-sizing: border-box; border-radius: 50%; background: #FBE4E3; border: 4px dashed #FF9D77; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 34px">60</span>
+<svg aria-hidden="true" width="22" height="26" viewBox="0 0 22 26" style="position: absolute; left: 548px; top: 440px"><path d="M2 2 L2 22 L8 16 L13 25 L17 23 L12 14 L20 14 Z" fill="#FF9D77" stroke="#1D1B18" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<span style="position: absolute; left: 568px; top: 462px; font-size: 13px; font-weight: 700; background: #FF9D77; border-radius: 8px; padding: 1px 8px">Amira · editing</span>
+<svg aria-hidden="true" width="22" height="26" viewBox="0 0 22 26" style="position: absolute; left: 120px; top: 300px"><path d="M2 2 L2 22 L8 16 L13 25 L17 23 L12 14 L20 14 Z" fill="#ECEEFE" stroke="#1D1B18" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<span style="position: absolute; left: 140px; top: 322px; font-size: 13px; font-weight: 700; background: #ECEEFE; border-radius: 8px; padding: 1px 8px">Prof. Chen · viewing</span>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A453E">Outline colour shows who placed each item, and every item also carries a name tag. Your personal board stays private — nothing here is copied into it.</p>
+</section>
+<aside aria-labelledby="h-chat" style="flex: 1 1 340px; max-width: 400px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 12px 32px rgba(29,27,24,0.10); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #E9DFC8"><h2 id="h-chat" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 30px; text-transform: uppercase">Group chat</h2><span style="margin-left: auto; font-size: 13px; color: #5B554C">Seen by everyone here</span></div>
+<div role="log" aria-label="Group chat messages" style="flex: 1; min-height: 420px; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px">
+<sc-if value="{{ chatEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px; border: 2px dashed #E9DFC8; border-radius: 18px"><b style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-size: 26px; text-transform: uppercase">No messages yet</b><span style="color: #4A453E">Say hi, or explain where you would put the first value.</span></div></sc-if>
+<sc-for list="{{ messages }}" as="m" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px">
+<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{ m.avatarStyle }}">{{ m.initials }}</span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px"><b>{{ m.name }}</b> <span style="color: #5B554C">{{ m.time }}</span></span><p style="margin: 0; padding: 8px 12px; border-radius: 4px 14px 14px 14px; {{ m.bubbleStyle }}">{{ m.text }}</p></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 20px; border-top: 1px solid #E9DFC8">
+<label for="msg" style="font-weight: 700">Message Group Maple</label>
+<span style="display: flex; gap: 8px"><textarea id="msg" rows="2" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Explain your placement…" style="flex: 1; resize: none; padding: 10px 12px; border: 1px solid #B8AC93; border-radius: 12px; font-size: 15px"></textarea>
+<sc-if value="{{ canSend }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ send }}" class="b b-sha" style="min-width: 76px; border: 0; border-radius: 12px; background: #FF9D77; font-size: 15px; font-weight: 700; cursor: pointer">Send</button></sc-if>
+<sc-if value="{{ cannotSend }}" hint-placeholder-val="{{ true }}"><button type="button" disabled style="min-width: 76px; border: 0; border-radius: 12px; background: #EFEAE0; color: #7A7266; font-size: 15px; font-weight: 700; cursor: not-allowed">Send</button></sc-if></span>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"control":{"editor":"enum","options":["viewing","requested","you"],"default":"viewing","section":"Prototype state"},"chatEmpty":{"editor":"boolean","default":false,"section":"Prototype state"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const c = st.c || this.props.control || 'viewing';
+const empty = !st.sent && (this.props.chatEmpty ?? false);
+const people = {
+Amira: ['AK', '#FF9D77'], Noah: ['NL', '#7FD09F'], You: ['AM', '#009EF4'], 'Group hint': ['?', '#F9D000']
+};
+const base = [
+['Amira', '2:34 PM', 'I think we should start by comparing 60 with the root.'],
+['Noah', '2:35 PM', 'Right, then we follow the branch from there. What do you think?'],
+['Group hint', '2:38 PM', 'Before deciding where 60 belongs, compare it with the root. What happens after that first comparison?'],
+['You', '2:40 PM', '60 > 50 so right, then 60 < 70 so it goes left of 70.']
+].concat(st.sent || []);
+const messages = empty ? [] : base.map(m => ({
+name: m[0] === 'Group hint' ? 'Group hint · for everyone' : m[0], time: m[1], text: m[2], initials: people[m[0]][0],
+avatarStyle: 'background: ' + people[m[0]][1],
+bubbleStyle: m[0] === 'Group hint' ? 'background: #FFF8E8; border: 2px dashed #C9A600' : (m[0] === 'You' ? 'background: #D9F0FF' : 'background: #FFF8E8')
+}));
+const draft = st.draft ?? '';
+return {
+boardHolder: c === 'you' ? 'You have control' : 'Amira has control',
+controlText: c === 'you' ? 'You have whiteboard control. Others can watch and chat while you edit.' : (c === 'requested' ? 'Request sent. Amira keeps control until she hands it over.' : 'You’re viewing. One person edits the whiteboard at a time — Amira has it now.'),
+holderInitials: c === 'you' ? 'AM' : 'AK', holderColor: c === 'you' ? '#D9F0FF' : '#FF9D77', holderLabel: c === 'you' ? 'You’re editing' : 'Amira is editing',
+isViewing: c === 'viewing', isRequested: c === 'requested', isYou: c === 'you',
+request: () => this.setState({ c: 'requested' }), cancel: () => this.setState({ c: 'viewing' }),
+chatEmpty: empty, messages, draft, canSend: draft.trim().length > 0, cannotSend: draft.trim().length === 0,
+onDraft: (e) => this.setState({ draft: e.target.value }),
+send: () => this.setState({ draft: '', sent: (st.sent || []).concat([['You', 'Just now', draft.trim()]]) })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start a personal session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D1B18}a:hover{color:#000}
+button,a,textarea,input{font-family:inherit}
+:focus-visible{outline:3px solid #009EF4;outline-offset:2px}
+/* Kit states: base look stays in each inline style; these add hover, pressed and focus. */
+.b{cursor:pointer;transition:background-color .12s}
+.b-pri:hover{background:#3A362F !important}.b-pri:active{background:#000000 !important;transform:scale(.98)}
+.b-sec:hover{background:#F4EEE2 !important}.b-sec:active{background:#E9DFC8 !important;transform:scale(.98)}
+.b-qui:hover{background:#FFFDF7 !important;border-color:#B8AC93 !important}.b-qui:active{background:#F4EEE2 !important;transform:scale(.98)}
+.b-tut:hover{background:#EBC400 !important}.b-tut:active{background:#DDB800 !important;transform:scale(.98)}
+.b-sha:hover{background:#F78B62 !important}.b-sha:active{background:#EE7A4F !important;transform:scale(.98)}
+.b-txt:hover{background:#F4EEE2 !important}
+.b:disabled{cursor:not-allowed;transform:none}
+.b:disabled:hover{background:#E9DFC8 !important}
+/* Motion: Calm everywhere; Soft spring only when a tutor suggestion arrives (decided 9 Dec 2026). */
+:root{--m-quick:160ms;--m-std:240ms;--m-ease:cubic-bezier(.2,.7,.2,1);--m-spring:cubic-bezier(.34,1.5,.64,1);--m-spring-dur:340ms;--m-rise:8px}
+@keyframes m-enter{from{opacity:0;transform:translateY(var(--m-rise))}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-spring-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes m-ring{0%{box-shadow:0 0 0 4px #F9D000,0 0 0 4px rgba(249,208,0,.9)}100%{box-shadow:0 0 0 4px #F9D000,0 0 0 20px rgba(249,208,0,0)}}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+main{animation:m-enter var(--m-std) var(--m-ease) both}
+[role="status"],[role="alert"],[role="alertdialog"],.m-in{animation:m-enter var(--m-std) var(--m-ease) both}
+.m-suggest{animation:m-spring-in var(--m-spring-dur) var(--m-spring) both}
+.m-applied{animation:m-ring calc(var(--m-std) * 2.4) var(--m-ease) both}
+.m-spin{animation:m-spin .9s linear infinite}
+.b{transition:background-color var(--m-quick) var(--m-ease),box-shadow var(--m-quick) var(--m-ease),transform var(--m-quick) var(--m-ease)}
+@media (prefers-reduced-motion: reduce){main,[role="status"],[role="alert"],[role="alertdialog"],.m-in,.m-suggest,.m-applied{animation:m-fade 120ms linear both}.m-spin{animation:none}.b:active{transform:none !important}}
+</style>
+</helmet>
+<div style="min-height: 960px; display: flex; flex-direction: column; background: #FFF8E8; font-family: 'Figtree', system-ui, sans-serif; color: #1D1B18; font-size: 16px; line-height: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 28px; background: #FFFFFF; border-bottom: 1px solid #E9DFC8">
+<a href="V1-Home.dc.html" class="b b-qui" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #E9DFC8; text-decoration: none; font-weight: 700; font-size: 15px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4 6 9l5 5"/></svg>Home</a>
+<span style="font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 700; font-size: 26px; text-transform: uppercase">Personal session</span>
+<span style="font-size: 14px; font-weight: 700; background: #D9F0FF; border-radius: 999px; padding: 2px 12px">Only you can see this board</span>
+</header>
+<main style="flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; padding: 56px 28px; background-image: radial-gradient(#E3D8BF 1.2px, transparent 1.2px); background-size: 24px 24px">
+<section aria-labelledby="h-start" style="flex: 1 1 520px; max-width: 620px; display: flex; flex-direction: column; gap: 24px; padding: 40px; background: #FFFFFF; border-radius: 28px; box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 12px 32px rgba(29,27,24,0.08)">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5B554C">DATA STRUCTURES · BINARY SEARCH TREES</span>
+<h1 id="h-start" style="margin: 0; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 78px; line-height: 0.9; text-transform: uppercase">Ready when you are.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #4A453E">This board is yours. Work things out, then circle anything confusing to ask your tutor. The tutor can suggest additions, but <b>nothing goes on your board until you approve it.</b></p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #D9F0FF; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 28px">1</span><span><b>Pick a topic</b> or start on a blank scratch board.</span></li>
+<li style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #D9F0FF; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 28px">2</span><span><b>Work on the board</b> with notes, code cards, shapes and the pen.</span></li>
+<li style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #F9D000; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque'; font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 800; font-size: 28px">3</span><span><b>Ask + circle</b> what’s unclear. Review the tutor’s suggestion, then approve or dismiss.</span></li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="V1-Scratch.dc.html" class="b b-pri" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px; background: #1D1B18; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none">Start session</a>
+<a href="V1-History.dc.html" class="b b-sec" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 14px; border: 2px solid #1D1B18; font-weight: 700; text-decoration: none; font-size: 17px">See past sessions</a>
+</div>
+<p style="margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #FFF8E8; font-size: 14px; line-height: 20px; color: #4A453E"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#5B554C" stroke-width="2" style="flex: none; margin-top: 1px"><circle cx="9" cy="9" r="7"/><path d="M9 8v5M9 5v.5" stroke-linecap="round"/></svg>Sample session: lesson content is authored for the demo, and your work is kept only while this page stays open.</p>
+</section>
+<aside aria-label="Mascot placeholder" style="flex: 0 1 300px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px; border: 2px dashed #B8AC93; border-radius: 28px; text-align: center; color: #5B554C">
+<svg aria-hidden="true" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#B8AC93" stroke-width="3" stroke-dasharray="6 6"><rect x="16" y="16" width="88" height="88" rx="32"/></svg>
+<b style="color: #1D1B18">Mascot slot · optional</b>
+<span style="font-size: 14px; line-height: 20px">Not part of V1. If approved later, a welcome pose could sit here. The screen works without it.</span>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
